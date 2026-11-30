@@ -1,0 +1,29 @@
+:root {
+  /* Backgrounds */
+  --color-bg: #1B1D1D;
+  --color-surface: #252828;
+  --color-elevated: #343838;
+
+  /* Brand */
+  --color-accent: #03C39A;
+  --color-accent-dark: #087B64;
+
+  /* Typography */
+  --color-text: #F5F6F4;
+  --color-text-secondary: #C4CAC7;
+  --color-text-muted: #858E89;
+
+  /* Foundations */
+  --color-border: #454B48;
+  --font-display: "Moralana", Georgia, serif;
+  --font-body: "IRANSansX", sans-serif;
+
+  --radius: 0px;
+  --container-max: 1600px;
+  --space-section: 144px;
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-normal: 300ms;
+  --motion-slow: 650ms;
+}
