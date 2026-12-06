@@ -1,0 +1,52 @@
+{
+  "samples": [
+    {
+      "state": "intro",
+      "portrait": {
+        "transform": "matrix(0.9629, 0, 0, 0.9629, -18.5673, 0)",
+        "filter": "blur(2.5994px)",
+        "opacity": "0.8143"
+      },
+      "lightOpacity": "0.2046",
+      "char": {
+        "transform": "matrix(1, 0, 0, 1, 0, -45.9914)",
+        "filter": "blur(10px)",
+        "opacity": "0"
+      },
+      "word": {
+        "filter": "blur(7px)",
+        "opacity": "0"
+      }
+    },
+    {
+      "state": "intro",
+      "portrait": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "filter": "blur(0px)",
+        "opacity": "1"
+      },
+      "lightOpacity": "0.8785",
+      "char": {
+        "transform": "matrix(1, 0, 0, 1, 0, -6.3323)",
+        "filter": "blur(1.3768px)",
+        "opacity": "0.8623"
+      },
+      "word": {
+        "filter": "blur(7px)",
+        "opacity": "0"
+      }
+    },
+    {
+      "state": "complete",
+      "portrait": {
+        "transform": "none",
+        "filter": "none",
+        "opacity": "1"
+      },
+      "lightOpacity": "1",
+      "char": null,
+      "word": null
+    }
+  ],
+  "errors": []
+}

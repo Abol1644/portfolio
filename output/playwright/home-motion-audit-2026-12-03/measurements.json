@@ -1,0 +1,3158 @@
+{
+  "exportPlatform": "Linux",
+  "browser": "159.0.8154.6",
+  "intro1440": {
+    "02-portrait-entrance-1440": {
+      "ms": 540,
+      "intro": "intro",
+      "overlay": true,
+      "portraitOpacity": 0.4138,
+      "portraitTransform": "matrix(1.0205, 0, 0, 1.0205, -58.6182, 0)",
+      "lightScale": 0.65,
+      "glassOpacity": 0,
+      "viewBox": "0 0 1224 100",
+      "pathContours": 1,
+      "actionOpacity": 0,
+      "gap": -18.551025390625,
+      "nameMasks": 2,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    },
+    "03-portrait-reveal-1440": {
+      "ms": 685,
+      "intro": "intro",
+      "overlay": false,
+      "portraitOpacity": 0.6651,
+      "portraitTransform": "matrix(1.0117, 0, 0, 1.0117, -33.4878, 0)",
+      "lightScale": 0.6501,
+      "glassOpacity": 0,
+      "viewBox": "0 0 1224 100",
+      "pathContours": 1,
+      "actionOpacity": 0,
+      "gap": -18.551025390625,
+      "nameMasks": 2,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    },
+    "04-ascii-sweep-1440": {
+      "ms": 1790,
+      "intro": "intro",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 0.896277,
+      "sweep": "active",
+      "glassOpacity": 0,
+      "viewBox": "0 0 1224 100",
+      "pathContours": 1,
+      "actionOpacity": 0,
+      "gap": -18.551025390625,
+      "nameMasks": 2,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    },
+    "05-typography-1440": {
+      "ms": 2040,
+      "intro": "intro",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 0.961083,
+      "sweep": "active",
+      "glassOpacity": 0,
+      "viewBox": "0 0 1224 100",
+      "pathContours": 1,
+      "actionOpacity": 0,
+      "gap": -18.551025390625,
+      "nameMasks": 2,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    },
+    "06-capsule-formation-1440": {
+      "ms": 3220,
+      "intro": "intro",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 1,
+      "viewBox": "0 0 1224 100",
+      "pathContours": 1,
+      "actionOpacity": 0,
+      "gap": -38.694091796875,
+      "nameMasks": 2,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    },
+    "07-liquid-separation-1440": {
+      "ms": 3730,
+      "intro": "intro",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 1,
+      "viewBox": "0 0 1224 100",
+      "pathContours": 1,
+      "actionOpacity": 0.1408,
+      "gap": 13.793212890625,
+      "nameMasks": 2,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    },
+    "08-separated-lobes-1440": {
+      "ms": 4215,
+      "intro": "intro",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 0.2256,
+      "viewBox": "0 0 1224 100",
+      "pathContours": 3,
+      "actionOpacity": 1,
+      "gap": 345.503662109375,
+      "nameMasks": 2,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    },
+    "09-settled-1440": {
+      "ms": 4480,
+      "intro": "complete",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "none",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 0,
+      "viewBox": null,
+      "actionOpacity": 1,
+      "gap": 347.4375,
+      "nameMasks": 0,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    },
+    "10-ascii-hover-1440": {
+      "intro": "complete",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "none",
+      "lightScale": 1,
+      "sweep": "complete",
+      "raf": "idle",
+      "glassOpacity": 0,
+      "viewBox": null,
+      "actionOpacity": 1,
+      "gap": 347.4375,
+      "nameMasks": 0,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    }
+  },
+  "intro1280": {
+    "11-liquid-before-resize-1280": {
+      "ms": 3700,
+      "intro": "intro",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 1,
+      "viewBox": "0 0 1088 100",
+      "pathContours": 1,
+      "actionOpacity": 0,
+      "gap": -14.857666015625,
+      "nameMasks": 2,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    },
+    "12-liquid-resize-fallback-980": {
+      "intro": "complete",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "none",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 0,
+      "viewBox": null,
+      "actionOpacity": 1,
+      "gap": 161.140625,
+      "nameMasks": 0,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    }
+  },
+  "native1440x900dpr1": {
+    "samples": {
+      "0": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 1,
+        "portraitTransform": "none",
+        "lightScale": 1,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 0,
+        "contrast": {}
+      },
+      "1": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 10,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 900,
+        "contrast": {
+          "#projects h2": 14.72,
+          "#projects .section-label": 4.9,
+          "#projects li a span:first-child": 5.6,
+          "#projects li a span:nth-child(2)": 14.72,
+          "#about .section-label": 4.9,
+          "#about h2": 14.72
+        },
+        "rows": {
+          "size": [
+            1440,
+            900
+          ],
+          "rows": [
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ]
+          ]
+        }
+      },
+      "0.25": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.8,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -6)",
+        "lightScale": 2.111111,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 225,
+        "contrast": {
+          "#projects h2": 8.38,
+          "#projects .section-label": 6.18
+        },
+        "rows": {
+          "size": [
+            1440,
+            900
+          ],
+          "rows": [
+            [
+              [
+                7,
+                29,
+                33
+              ],
+              [
+                6,
+                50,
+                48
+              ],
+              [
+                5,
+                47,
+                42
+              ]
+            ],
+            [
+              [
+                3,
+                165,
+                132
+              ],
+              [
+                6,
+                84,
+                73
+              ],
+              [
+                6,
+                73,
+                65
+              ]
+            ],
+            [
+              [
+                6,
+                47,
+                46
+              ],
+              [
+                6,
+                82,
+                71
+              ],
+              [
+                6,
+                72,
+                64
+              ]
+            ],
+            [
+              [
+                6,
+                47,
+                46
+              ],
+              [
+                6,
+                81,
+                70
+              ],
+              [
+                6,
+                71,
+                63
+              ]
+            ],
+            [
+              [
+                6,
+                44,
+                44
+              ],
+              [
+                5,
+                76,
+                67
+              ],
+              [
+                5,
+                67,
+                60
+              ]
+            ],
+            [
+              [
+                6,
+                43,
+                42
+              ],
+              [
+                5,
+                72,
+                64
+              ],
+              [
+                5,
+                65,
+                58
+              ]
+            ]
+          ]
+        }
+      },
+      "0.35": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.4,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -18)",
+        "lightScale": 2.555556,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 315,
+        "contrast": {
+          "#projects h2": 7.81,
+          "#projects .section-label": 5.25,
+          "#projects li a span:first-child": 5.55,
+          "#projects li a span:nth-child(2)": 10.86
+        }
+      },
+      "0.4": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.2,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -24)",
+        "lightScale": 2.777778,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 360,
+        "contrast": {
+          "#projects h2": 7.74,
+          "#projects .section-label": 5.61,
+          "#projects li a span:first-child": 6.17,
+          "#projects li a span:nth-child(2)": 10.39
+        }
+      },
+      "0.45": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 3,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 405,
+        "contrast": {
+          "#projects h2": 7.85,
+          "#projects .section-label": 7.68,
+          "#projects li a span:first-child": 8.74,
+          "#projects li a span:nth-child(2)": 10.22
+        }
+      },
+      "0.5": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 3.636364,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 450,
+        "contrast": {
+          "#projects h2": 5.47,
+          "#projects .section-label": 7.33,
+          "#projects li a span:first-child": 8.18,
+          "#projects li a span:nth-child(2)": 7.26
+        },
+        "rows": {
+          "size": [
+            1440,
+            900
+          ],
+          "rows": [
+            [
+              [
+                21,
+                92,
+                82
+              ],
+              [
+                25,
+                111,
+                97
+              ],
+              [
+                24,
+                106,
+                93
+              ]
+            ],
+            [
+              [
+                22,
+                97,
+                85
+              ],
+              [
+                28,
+                123,
+                106
+              ],
+              [
+                26,
+                114,
+                99
+              ]
+            ],
+            [
+              [
+                21,
+                87,
+                78
+              ],
+              [
+                24,
+                104,
+                91
+              ],
+              [
+                23,
+                100,
+                88
+              ]
+            ],
+            [
+              [
+                20,
+                87,
+                78
+              ],
+              [
+                23,
+                102,
+                90
+              ],
+              [
+                23,
+                99,
+                87
+              ]
+            ],
+            [
+              [
+                21,
+                85,
+                77
+              ],
+              [
+                23,
+                100,
+                88
+              ],
+              [
+                23,
+                96,
+                85
+              ]
+            ],
+            [
+              [
+                20,
+                84,
+                75
+              ],
+              [
+                23,
+                98,
+                86
+              ],
+              [
+                22,
+                94,
+                84
+              ]
+            ]
+          ]
+        }
+      },
+      "0.53": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.018182,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 477,
+        "contrast": {
+          "#projects h2": 4.25,
+          "#projects .section-label": 5.66,
+          "#projects li a span:first-child": 6.34,
+          "#projects li a span:nth-child(2)": 5.61
+        }
+      },
+      "0.55": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.272727,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 495,
+        "contrast": {
+          "#projects h2": 3.76,
+          "#projects .section-label": 4.69,
+          "#projects li a span:first-child": 5.26,
+          "#projects li a span:nth-child(2)": 4.65
+        }
+      },
+      "0.56": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.4,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 504,
+        "contrast": {
+          "#projects h2": 3.54,
+          "#projects .section-label": 4.26,
+          "#projects li a span:first-child": 4.78,
+          "#projects li a span:nth-child(2)": 4.22
+        }
+      },
+      "0.565": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.470708,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 509,
+        "contrast": {
+          "#projects h2": 3.42,
+          "#projects .section-label": 4.03,
+          "#projects li a span:first-child": 4.52,
+          "#projects li a span:nth-child(2)": 3.99
+        },
+        "rows": {
+          "size": [
+            1440,
+            900
+          ],
+          "rows": [
+            [
+              [
+                61,
+                136,
+                123
+              ],
+              [
+                69,
+                153,
+                136
+              ],
+              [
+                69,
+                153,
+                136
+              ]
+            ],
+            [
+              [
+                62,
+                139,
+                125
+              ],
+              [
+                69,
+                153,
+                136
+              ],
+              [
+                69,
+                153,
+                136
+              ]
+            ],
+            [
+              [
+                57,
+                126,
+                114
+              ],
+              [
+                64,
+                143,
+                129
+              ],
+              [
+                63,
+                139,
+                125
+              ]
+            ],
+            [
+              [
+                56,
+                125,
+                113
+              ],
+              [
+                64,
+                142,
+                127
+              ],
+              [
+                62,
+                138,
+                124
+              ]
+            ],
+            [
+              [
+                55,
+                122,
+                111
+              ],
+              [
+                62,
+                138,
+                124
+              ],
+              [
+                60,
+                134,
+                121
+              ]
+            ],
+            [
+              [
+                54,
+                120,
+                109
+              ],
+              [
+                61,
+                135,
+                122
+              ],
+              [
+                59,
+                132,
+                119
+              ]
+            ]
+          ]
+        }
+      },
+      "0.568": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.49899,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 511,
+        "contrast": {
+          "#projects h2": 3.37,
+          "#projects .section-label": 3.94,
+          "#projects li a span:first-child": 4.42,
+          "#projects li a span:nth-child(2)": 3.91
+        }
+      },
+      "0.57": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.527273,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 513,
+        "contrast": {
+          "#projects h2": 5.35,
+          "#projects .section-label": 4.57,
+          "#projects li a span:first-child": 3.79,
+          "#projects li a span:nth-child(2)": 3.94
+        }
+      },
+      "0.575": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.59798,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 518,
+        "contrast": {
+          "#projects h2": 5.66,
+          "#projects .section-label": 4.84,
+          "#projects li a span:first-child": 3.99,
+          "#projects li a span:nth-child(2)": 4.16
+        }
+      },
+      "0.58": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.654545,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 522,
+        "contrast": {
+          "#projects h2": 5.92,
+          "#projects .section-label": 5.06,
+          "#projects li a span:first-child": 4.17,
+          "#projects li a span:nth-child(2)": 4.34
+        },
+        "rows": {
+          "size": [
+            1440,
+            900
+          ],
+          "rows": [
+            [
+              [
+                73,
+                147,
+                133
+              ],
+              [
+                79,
+                159,
+                143
+              ],
+              [
+                79,
+                159,
+                143
+              ]
+            ],
+            [
+              [
+                74,
+                149,
+                135
+              ],
+              [
+                79,
+                159,
+                143
+              ],
+              [
+                79,
+                159,
+                143
+              ]
+            ],
+            [
+              [
+                67,
+                136,
+                123
+              ],
+              [
+                76,
+                153,
+                138
+              ],
+              [
+                74,
+                149,
+                134
+              ]
+            ],
+            [
+              [
+                67,
+                135,
+                123
+              ],
+              [
+                75,
+                152,
+                137
+              ],
+              [
+                73,
+                148,
+                133
+              ]
+            ],
+            [
+              [
+                66,
+                133,
+                121
+              ],
+              [
+                74,
+                149,
+                134
+              ],
+              [
+                72,
+                145,
+                131
+              ]
+            ],
+            [
+              [
+                65,
+                131,
+                119
+              ],
+              [
+                72,
+                146,
+                132
+              ],
+              [
+                71,
+                142,
+                129
+              ]
+            ]
+          ]
+        }
+      },
+      "0.6": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.909091,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 540,
+        "contrast": {
+          "#projects h2": 6.9,
+          "#projects .section-label": 6.25,
+          "#projects li a span:first-child": 5.14,
+          "#projects li a span:nth-child(2)": 5.3
+        }
+      },
+      "0.62": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.163636,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 558,
+        "contrast": {
+          "#projects h2": 7.82,
+          "#projects .section-label": 7.79,
+          "#projects li a span:first-child": 6.42,
+          "#projects li a span:nth-child(2)": 6.62
+        }
+      },
+      "0.65": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.545455,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 585,
+        "contrast": {
+          "#projects h2": 9.45,
+          "#projects .section-label": 9.45,
+          "#projects li a span:first-child": 9.09,
+          "#projects li a span:nth-child(2)": 9.37
+        }
+      },
+      "0.67": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.8,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 603,
+        "contrast": {
+          "#projects h2": 10.72,
+          "#projects .section-label": 10.72,
+          "#projects li a span:first-child": 10.72,
+          "#projects li a span:nth-child(2)": 10.72
+        }
+      },
+      "0.7": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.181818,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 630,
+        "contrast": {
+          "#projects h2": 12.23,
+          "#projects .section-label": 8.72,
+          "#projects li a span:first-child": 9.1,
+          "#projects li a span:nth-child(2)": 12.23
+        }
+      },
+      "0.72": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.436364,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 648,
+        "contrast": {
+          "#projects h2": 13.2,
+          "#projects .section-label": 6.93,
+          "#projects li a span:first-child": 7.56,
+          "#projects li a span:nth-child(2)": 13.2
+        }
+      },
+      "0.75": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.818182,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 675,
+        "contrast": {
+          "#projects h2": 14.72,
+          "#projects .section-label": 4.9,
+          "#projects li a span:first-child": 5.6,
+          "#projects li a span:nth-child(2)": 14.72
+        },
+        "rows": {
+          "size": [
+            1440,
+            900
+          ],
+          "rows": [
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "intro": "complete",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 0,
+      "viewBox": null,
+      "actionOpacity": 1,
+      "gap": 347.4375,
+      "nameMasks": 0,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    }
+  },
+  "native1280x800dpr1": {
+    "samples": {
+      "0": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 1,
+        "portraitTransform": "none",
+        "lightScale": 1,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 0,
+        "contrast": {}
+      },
+      "1": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 10,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 800,
+        "contrast": {
+          "#projects h2": 14.72,
+          "#projects .section-label": 4.9,
+          "#projects li a span:first-child": 5.6,
+          "#projects li a span:nth-child(2)": 14.72
+        }
+      },
+      "0.25": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.8,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -6)",
+        "lightScale": 2.111111,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 200,
+        "contrast": {
+          "#projects h2": 8.53,
+          "#projects .section-label": 6.17
+        }
+      },
+      "0.35": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.4,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -18)",
+        "lightScale": 2.555556,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 280,
+        "contrast": {
+          "#projects h2": 7.92,
+          "#projects .section-label": 5.24,
+          "#projects li a span:nth-child(2)": 10.98
+        }
+      },
+      "0.4": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.2,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -24)",
+        "lightScale": 2.777778,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 320,
+        "contrast": {
+          "#projects h2": 7.84,
+          "#projects .section-label": 5.6,
+          "#projects li a span:first-child": 6.24,
+          "#projects li a span:nth-child(2)": 10.5
+        }
+      },
+      "0.45": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 3,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 360,
+        "contrast": {
+          "#projects h2": 7.93,
+          "#projects .section-label": 7.66,
+          "#projects li a span:first-child": 8.83,
+          "#projects li a span:nth-child(2)": 10.31
+        }
+      },
+      "0.5": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 3.636364,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 400,
+        "contrast": {
+          "#projects h2": 5.54,
+          "#projects .section-label": 7.31,
+          "#projects li a span:first-child": 8.27,
+          "#projects li a span:nth-child(2)": 7.34
+        }
+      },
+      "0.53": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.018182,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 424,
+        "contrast": {
+          "#projects h2": 4.25,
+          "#projects .section-label": 5.65,
+          "#projects li a span:first-child": 6.41,
+          "#projects li a span:nth-child(2)": 5.66
+        }
+      },
+      "0.55": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.272727,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 440,
+        "contrast": {
+          "#projects h2": 3.76,
+          "#projects .section-label": 4.68,
+          "#projects li a span:first-child": 5.33,
+          "#projects li a span:nth-child(2)": 4.7
+        }
+      },
+      "0.56": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.4,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 448,
+        "contrast": {
+          "#projects h2": 3.54,
+          "#projects .section-label": 4.25,
+          "#projects li a span:first-child": 4.84,
+          "#projects li a span:nth-child(2)": 4.26
+        }
+      },
+      "0.565": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.463636,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 452,
+        "contrast": {
+          "#projects h2": 3.43,
+          "#projects .section-label": 4.04,
+          "#projects li a span:first-child": 4.6,
+          "#projects li a span:nth-child(2)": 4.06
+        }
+      },
+      "0.568": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.495455,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 454,
+        "contrast": {
+          "#projects h2": 3.38,
+          "#projects .section-label": 3.94,
+          "#projects li a span:first-child": 4.49,
+          "#projects li a span:nth-child(2)": 3.96
+        }
+      },
+      "0.57": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.527273,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 456,
+        "contrast": {
+          "#projects h2": 5.3,
+          "#projects .section-label": 4.54,
+          "#projects li a span:first-child": 3.97,
+          "#projects li a span:nth-child(2)": 4.12
+        }
+      },
+      "0.575": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.590909,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 460,
+        "contrast": {
+          "#projects h2": 5.57,
+          "#projects .section-label": 4.78,
+          "#projects li a span:first-child": 4.17,
+          "#projects li a span:nth-child(2)": 4.34
+        }
+      },
+      "0.58": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.654545,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 464,
+        "contrast": {
+          "#projects h2": 5.87,
+          "#projects .section-label": 5.03,
+          "#projects li a span:first-child": 4.39,
+          "#projects li a span:nth-child(2)": 4.57
+        }
+      },
+      "0.6": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.909091,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 480,
+        "contrast": {
+          "#projects h2": 6.9,
+          "#projects .section-label": 6.21,
+          "#projects li a span:first-child": 5.43,
+          "#projects li a span:nth-child(2)": 5.31
+        }
+      },
+      "0.62": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.163636,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 496,
+        "contrast": {
+          "#projects h2": 7.82,
+          "#projects .section-label": 7.73,
+          "#projects li a span:first-child": 6.26,
+          "#projects li a span:nth-child(2)": 6.53
+        }
+      },
+      "0.65": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.545455,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 520,
+        "contrast": {
+          "#projects h2": 9.45,
+          "#projects .section-label": 9.45,
+          "#projects li a span:first-child": 8.81,
+          "#projects li a span:nth-child(2)": 9.11
+        }
+      },
+      "0.67": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.8,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 536,
+        "contrast": {
+          "#projects h2": 10.72,
+          "#projects .section-label": 10.72,
+          "#projects li a span:first-child": 10.72,
+          "#projects li a span:nth-child(2)": 10.72
+        }
+      },
+      "0.7": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.181818,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 560,
+        "contrast": {
+          "#projects h2": 12.23,
+          "#projects .section-label": 8.72,
+          "#projects li a span:first-child": 9.1,
+          "#projects li a span:nth-child(2)": 12.23
+        }
+      },
+      "0.72": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.436364,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 576,
+        "contrast": {
+          "#projects h2": 13.2,
+          "#projects .section-label": 6.93,
+          "#projects li a span:first-child": 7.56,
+          "#projects li a span:nth-child(2)": 13.2
+        }
+      },
+      "0.75": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.818182,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 282.640625,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 600,
+        "contrast": {
+          "#projects h2": 14.72,
+          "#projects .section-label": 4.9,
+          "#projects li a span:first-child": 5.6,
+          "#projects li a span:nth-child(2)": 14.72
+        }
+      }
+    },
+    "reverse": {
+      "intro": "complete",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 0,
+      "viewBox": null,
+      "actionOpacity": 1,
+      "gap": 282.640625,
+      "nameMasks": 0,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    }
+  },
+  "native1600x1000dpr0.9": {
+    "samples": {
+      "0": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 1,
+        "portraitTransform": "none",
+        "lightScale": 1,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 0,
+        "contrast": {}
+      },
+      "1": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 10,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 1000,
+        "contrast": {
+          "#projects h2": 14.72,
+          "#projects .section-label": 4.9,
+          "#projects li a span:first-child": 5.6,
+          "#projects li a span:nth-child(2)": 14.72,
+          "#about .section-label": 4.9,
+          "#about h2": 14.72
+        },
+        "rows": {
+          "size": [
+            1440,
+            900
+          ],
+          "rows": [
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                23,
+                37,
+                35
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ],
+            [
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ],
+              [
+                246,
+                247,
+                242
+              ]
+            ]
+          ]
+        }
+      },
+      "0.25": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.8,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -6)",
+        "lightScale": 2.111111,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 250,
+        "contrast": {
+          "#projects h2": 8.27,
+          "#projects .section-label": 6.2
+        }
+      },
+      "0.35": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.4,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -18)",
+        "lightScale": 2.555556,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 350,
+        "contrast": {
+          "#projects h2": 7.73,
+          "#projects .section-label": 5.27,
+          "#projects li a span:first-child": 5.5,
+          "#projects li a span:nth-child(2)": 10.86
+        }
+      },
+      "0.4": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.2,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -24)",
+        "lightScale": 2.777778,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 400,
+        "contrast": {
+          "#projects h2": 7.67,
+          "#projects .section-label": 5.63,
+          "#projects li a span:first-child": 6.12,
+          "#projects li a span:nth-child(2)": 10.39
+        }
+      },
+      "0.45": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 3,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 450,
+        "contrast": {
+          "#projects h2": 7.78,
+          "#projects .section-label": 7.69,
+          "#projects li a span:first-child": 8.67,
+          "#projects li a span:nth-child(2)": 10.21
+        }
+      },
+      "0.5": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 3.636364,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 500,
+        "contrast": {
+          "#projects h2": 5.43,
+          "#projects .section-label": 7.34,
+          "#projects li a span:first-child": 8.1,
+          "#projects li a span:nth-child(2)": 7.26
+        },
+        "rows": {
+          "size": [
+            1440,
+            900
+          ],
+          "rows": [
+            [
+              [
+                21,
+                92,
+                82
+              ],
+              [
+                25,
+                111,
+                97
+              ],
+              [
+                24,
+                106,
+                93
+              ]
+            ],
+            [
+              [
+                22,
+                97,
+                85
+              ],
+              [
+                28,
+                123,
+                106
+              ],
+              [
+                26,
+                114,
+                99
+              ]
+            ],
+            [
+              [
+                21,
+                87,
+                78
+              ],
+              [
+                24,
+                104,
+                91
+              ],
+              [
+                23,
+                100,
+                88
+              ]
+            ],
+            [
+              [
+                20,
+                87,
+                78
+              ],
+              [
+                23,
+                102,
+                90
+              ],
+              [
+                23,
+                99,
+                87
+              ]
+            ],
+            [
+              [
+                21,
+                85,
+                77
+              ],
+              [
+                23,
+                100,
+                88
+              ],
+              [
+                23,
+                96,
+                85
+              ]
+            ],
+            [
+              [
+                20,
+                84,
+                75
+              ],
+              [
+                23,
+                98,
+                86
+              ],
+              [
+                22,
+                94,
+                84
+              ]
+            ]
+          ]
+        }
+      },
+      "0.53": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.018182,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 530,
+        "contrast": {
+          "#projects h2": 4.25,
+          "#projects .section-label": 5.67,
+          "#projects li a span:first-child": 6.27,
+          "#projects li a span:nth-child(2)": 5.6
+        }
+      },
+      "0.55": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.272727,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 550,
+        "contrast": {
+          "#projects h2": 3.76,
+          "#projects .section-label": 4.7,
+          "#projects li a span:first-child": 5.21,
+          "#projects li a span:nth-child(2)": 4.65
+        }
+      },
+      "0.56": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.4,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 560,
+        "contrast": {
+          "#projects h2": 3.54,
+          "#projects .section-label": 4.27,
+          "#projects li a span:first-child": 4.73,
+          "#projects li a span:nth-child(2)": 4.22
+        }
+      },
+      "0.565": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.463636,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 565,
+        "contrast": {
+          "#projects h2": 3.43,
+          "#projects .section-label": 4.06,
+          "#projects li a span:first-child": 4.5,
+          "#projects li a span:nth-child(2)": 4.01
+        }
+      },
+      "0.568": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.501818,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 568,
+        "contrast": {
+          "#projects h2": 3.37,
+          "#projects .section-label": 3.94,
+          "#projects li a span:first-child": 4.37,
+          "#projects li a span:nth-child(2)": 3.9
+        }
+      },
+      "0.57": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.527273,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 570,
+        "contrast": {
+          "#projects h2": 5.39,
+          "#projects .section-label": 4.6,
+          "#projects li a span:first-child": 3.88,
+          "#projects li a span:nth-child(2)": 4
+        }
+      },
+      "0.575": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.590909,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 575,
+        "contrast": {
+          "#projects h2": 5.67,
+          "#projects .section-label": 4.83,
+          "#projects li a span:first-child": 4.08,
+          "#projects li a span:nth-child(2)": 4.2
+        }
+      },
+      "0.58": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.654545,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 580,
+        "contrast": {
+          "#projects h2": 5.97,
+          "#projects .section-label": 5.09,
+          "#projects li a span:first-child": 4.3,
+          "#projects li a span:nth-child(2)": 4.43
+        }
+      },
+      "0.6": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.909091,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 600,
+        "contrast": {
+          "#projects h2": 6.9,
+          "#projects .section-label": 6.29,
+          "#projects li a span:first-child": 5.31,
+          "#projects li a span:nth-child(2)": 5.47
+        }
+      },
+      "0.62": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.163636,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 620,
+        "contrast": {
+          "#projects h2": 7.82,
+          "#projects .section-label": 7.82,
+          "#projects li a span:first-child": 6.63,
+          "#projects li a span:nth-child(2)": 6.48
+        }
+      },
+      "0.65": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.545455,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 650,
+        "contrast": {
+          "#projects h2": 9.45,
+          "#projects .section-label": 9.45,
+          "#projects li a span:first-child": 8.73,
+          "#projects li a span:nth-child(2)": 8.98
+        }
+      },
+      "0.67": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.8,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 670,
+        "contrast": {
+          "#projects h2": 10.72,
+          "#projects .section-label": 10.72,
+          "#projects li a span:first-child": 10.72,
+          "#projects li a span:nth-child(2)": 10.72
+        }
+      },
+      "0.7": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.181818,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 700,
+        "contrast": {
+          "#projects h2": 12.23,
+          "#projects .section-label": 8.72,
+          "#projects li a span:first-child": 9.1,
+          "#projects li a span:nth-child(2)": 12.23
+        }
+      },
+      "0.72": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.436364,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 720,
+        "contrast": {
+          "#projects h2": 13.2,
+          "#projects .section-label": 6.93,
+          "#projects li a span:first-child": 7.56,
+          "#projects li a span:nth-child(2)": 13.2
+        }
+      },
+      "0.75": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.818182,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 412.234375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 750,
+        "contrast": {
+          "#projects h2": 14.72,
+          "#projects .section-label": 4.9,
+          "#projects li a span:first-child": 5.6,
+          "#projects li a span:nth-child(2)": 14.72
+        }
+      }
+    },
+    "reverse": {
+      "intro": "complete",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 0,
+      "viewBox": null,
+      "actionOpacity": 1,
+      "gap": 412.234375,
+      "nameMasks": 0,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    }
+  },
+  "native1440x900dpr0.9": {
+    "samples": {
+      "0": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 1,
+        "portraitTransform": "none",
+        "lightScale": 1,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 0,
+        "contrast": {}
+      },
+      "1": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 10,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 900,
+        "contrast": {
+          "#projects h2": 14.72,
+          "#projects .section-label": 4.9,
+          "#projects li a span:first-child": 5.6,
+          "#projects li a span:nth-child(2)": 14.72,
+          "#about .section-label": 4.9,
+          "#about h2": 14.72
+        }
+      },
+      "0.25": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.8,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -6)",
+        "lightScale": 2.111111,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 225,
+        "contrast": {
+          "#projects h2": 8.38,
+          "#projects .section-label": 6.18
+        }
+      },
+      "0.35": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.4,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -18)",
+        "lightScale": 2.555556,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 315,
+        "contrast": {
+          "#projects h2": 7.81,
+          "#projects .section-label": 5.25,
+          "#projects li a span:first-child": 5.55,
+          "#projects li a span:nth-child(2)": 10.86
+        }
+      },
+      "0.4": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0.2,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -24)",
+        "lightScale": 2.777778,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 360,
+        "contrast": {
+          "#projects h2": 7.74,
+          "#projects .section-label": 5.61,
+          "#projects li a span:first-child": 6.17,
+          "#projects li a span:nth-child(2)": 10.39
+        }
+      },
+      "0.45": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 3,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 405,
+        "contrast": {
+          "#projects h2": 7.85,
+          "#projects .section-label": 7.68,
+          "#projects li a span:first-child": 8.74,
+          "#projects li a span:nth-child(2)": 10.22
+        }
+      },
+      "0.5": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 3.636364,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 450,
+        "contrast": {
+          "#projects h2": 5.47,
+          "#projects .section-label": 7.33,
+          "#projects li a span:first-child": 8.18,
+          "#projects li a span:nth-child(2)": 7.26
+        }
+      },
+      "0.53": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.018182,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 477,
+        "contrast": {
+          "#projects h2": 4.25,
+          "#projects .section-label": 5.66,
+          "#projects li a span:first-child": 6.34,
+          "#projects li a span:nth-child(2)": 5.61
+        }
+      },
+      "0.55": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.272727,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 495,
+        "contrast": {
+          "#projects h2": 3.76,
+          "#projects .section-label": 4.69,
+          "#projects li a span:first-child": 5.26,
+          "#projects li a span:nth-child(2)": 4.65
+        }
+      },
+      "0.56": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.4,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 504,
+        "contrast": {
+          "#projects h2": 3.54,
+          "#projects .section-label": 4.26,
+          "#projects li a span:first-child": 4.78,
+          "#projects li a span:nth-child(2)": 4.22
+        }
+      },
+      "0.565": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.470708,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 509,
+        "contrast": {
+          "#projects h2": 3.42,
+          "#projects .section-label": 4.03,
+          "#projects li a span:first-child": 4.52,
+          "#projects li a span:nth-child(2)": 3.99
+        }
+      },
+      "0.568": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.49899,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 511,
+        "contrast": {
+          "#projects h2": 3.37,
+          "#projects .section-label": 3.94,
+          "#projects li a span:first-child": 4.42,
+          "#projects li a span:nth-child(2)": 3.91
+        }
+      },
+      "0.57": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.527273,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 513,
+        "contrast": {
+          "#projects h2": 5.35,
+          "#projects .section-label": 4.57,
+          "#projects li a span:first-child": 3.79,
+          "#projects li a span:nth-child(2)": 3.94
+        }
+      },
+      "0.575": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.59798,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 518,
+        "contrast": {
+          "#projects h2": 5.66,
+          "#projects .section-label": 4.84,
+          "#projects li a span:first-child": 3.99,
+          "#projects li a span:nth-child(2)": 4.16
+        }
+      },
+      "0.58": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.654545,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 522,
+        "contrast": {
+          "#projects h2": 5.92,
+          "#projects .section-label": 5.06,
+          "#projects li a span:first-child": 4.17,
+          "#projects li a span:nth-child(2)": 4.34
+        }
+      },
+      "0.6": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 4.909091,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 540,
+        "contrast": {
+          "#projects h2": 6.9,
+          "#projects .section-label": 6.25,
+          "#projects li a span:first-child": 5.14,
+          "#projects li a span:nth-child(2)": 5.3
+        }
+      },
+      "0.62": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.163636,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 558,
+        "contrast": {
+          "#projects h2": 7.82,
+          "#projects .section-label": 7.79,
+          "#projects li a span:first-child": 6.42,
+          "#projects li a span:nth-child(2)": 6.62
+        }
+      },
+      "0.65": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.545455,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 585,
+        "contrast": {
+          "#projects h2": 9.45,
+          "#projects .section-label": 9.45,
+          "#projects li a span:first-child": 9.09,
+          "#projects li a span:nth-child(2)": 9.37
+        }
+      },
+      "0.67": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 5.8,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 603,
+        "contrast": {
+          "#projects h2": 10.72,
+          "#projects .section-label": 10.72,
+          "#projects li a span:first-child": 10.72,
+          "#projects li a span:nth-child(2)": 10.72
+        }
+      },
+      "0.7": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.181818,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 630,
+        "contrast": {
+          "#projects h2": 12.23,
+          "#projects .section-label": 8.72,
+          "#projects li a span:first-child": 9.1,
+          "#projects li a span:nth-child(2)": 12.23
+        }
+      },
+      "0.72": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.436364,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 648,
+        "contrast": {
+          "#projects h2": 13.2,
+          "#projects .section-label": 6.93,
+          "#projects li a span:first-child": 7.56,
+          "#projects li a span:nth-child(2)": 13.2
+        }
+      },
+      "0.75": {
+        "intro": "complete",
+        "overlay": false,
+        "portraitOpacity": 0,
+        "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+        "lightScale": 6.818182,
+        "sweep": "complete",
+        "glassOpacity": 0,
+        "viewBox": null,
+        "actionOpacity": 1,
+        "gap": 347.4375,
+        "nameMasks": 0,
+        "xOverflow": 0,
+        "scrollMode": "native",
+        "scrollY": 675,
+        "contrast": {
+          "#projects h2": 14.72,
+          "#projects .section-label": 4.9,
+          "#projects li a span:first-child": 5.6,
+          "#projects li a span:nth-child(2)": 14.72
+        }
+      }
+    },
+    "reverse": {
+      "intro": "complete",
+      "overlay": false,
+      "portraitOpacity": 1,
+      "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+      "lightScale": 1,
+      "sweep": "complete",
+      "glassOpacity": 0,
+      "viewBox": null,
+      "actionOpacity": 1,
+      "gap": 347.4375,
+      "nameMasks": 0,
+      "xOverflow": 0,
+      "scrollMode": "native",
+      "scrollY": 0
+    }
+  },
+  "combined": {
+    "intro": "complete",
+    "overlay": false,
+    "portraitOpacity": 0,
+    "portraitTransform": "matrix(1, 0, 0, 1, 0, -30)",
+    "lightScale": 6.804041,
+    "sweep": "complete",
+    "glassOpacity": 0,
+    "viewBox": null,
+    "actionOpacity": 1,
+    "gap": 347.4375,
+    "nameMasks": 0,
+    "xOverflow": 0,
+    "scrollMode": "lenis",
+    "scrollY": 674
+  },
+  "combinedReverse": {
+    "intro": "complete",
+    "overlay": false,
+    "portraitOpacity": 1,
+    "portraitTransform": "matrix(1, 0, 0, 1, 0, 0)",
+    "lightScale": 1.004938,
+    "sweep": "complete",
+    "glassOpacity": 0,
+    "viewBox": null,
+    "actionOpacity": 1,
+    "gap": 347.4375,
+    "nameMasks": 0,
+    "xOverflow": 0,
+    "scrollMode": "lenis",
+    "scrollY": 1
+  },
+  "projectRoutes": {
+    "orbit-store": 200,
+    "tisheh-manager": 200,
+    "janatahrir": 200,
+    "codex-cos-team": 200
+  },
+  "projectClickThroughAndReturn": true,
+  "mobile": {
+    "intro": "complete",
+    "overlay": false,
+    "portraitOpacity": 1,
+    "portraitTransform": "none",
+    "lightScale": 1,
+    "glassOpacity": 0,
+    "viewBox": null,
+    "actionOpacity": 1,
+    "gap": -370,
+    "nameMasks": 0,
+    "xOverflow": 0,
+    "scrollMode": "native",
+    "scrollY": 0
+  },
+  "profile1440x900cpu1": {
+    "count": 256,
+    "median": 16.699999999999818,
+    "p95": 16.799999999999955,
+    "max": 16.800000000000182,
+    "longTasks": [],
+    "motionFrames": 35,
+    "minControlGap": 8.8970947265625,
+    "canvasPixels": 541053
+  },
+  "profile1280x800cpu1": {
+    "count": 257,
+    "median": 16.699999999999818,
+    "p95": 16.700000000000728,
+    "max": 16.800000000000182,
+    "longTasks": [],
+    "motionFrames": 35,
+    "minControlGap": 4.0262451171875,
+    "canvasPixels": 427344
+  },
+  "profile1280x800cpu4": {
+    "count": 219,
+    "median": 16.699999999999818,
+    "p95": 33.399999999999636,
+    "max": 33.40000000000009,
+    "longTasks": [],
+    "motionFrames": 35,
+    "minControlGap": 4.0262451171875,
+    "canvasPixels": 427344
+  },
+  "errors": []
+}
