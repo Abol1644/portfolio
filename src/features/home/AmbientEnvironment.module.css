@@ -1,6 +1,36 @@
+.home {
+  --projects-green: #03c39a;
+  --projects-green-ink: #000;
+}
+.home[data-projects-scene] {
+  overflow: clip;
+}
+/* A refresh can cancel a smooth hash scroll while the new pin is settling. */
+:global(
+  html:is([data-intro='boot'], [data-intro='waiting'], [data-intro='intro'])
+):has(.home[data-projects-scene]) {
+  scroll-behavior: auto;
+}
+.home[data-projects-tone='dark'] {
+  --projects-scene-ink: var(--projects-green-ink);
+}
+.home[data-projects-tone='light'] {
+  --projects-scene-ink: #fff;
+}
+.home[data-projects-scene] :global(.about-section) {
+  position: relative;
+}
+.home[data-projects-tone] :global(.about-section) {
+  color: var(--projects-scene-ink);
+  --text-secondary: var(--projects-scene-ink);
+  --accent: var(--projects-scene-ink);
+}
 .environment {
   position: relative;
   isolation: isolate;
+}
+.home[data-projects-covered] .light {
+  display: none;
 }
 .light {
   --light-color: 3 195 154;
@@ -26,6 +56,14 @@
     rgb(var(--light-color) / var(--light-intensity)) var(--light-core),
     transparent var(--light-radius)
   );
+}
+.projectsSurface {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: var(--projects-green);
+  opacity: 0;
 }
 @media (max-width: 700px) {
   .light {

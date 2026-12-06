@@ -147,6 +147,10 @@ test('touch-capable devices retain native scroll in preview', async ({
     timeout: 7000,
   })
   expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0)
+  await expect(page.locator('main')).not.toHaveAttribute(
+    'data-projects-scene',
+    /.*/,
+  )
   await expect(page.locator('html')).not.toHaveAttribute(
     'data-scroll-mode',
     'lenis',

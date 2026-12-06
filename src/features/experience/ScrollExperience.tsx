@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { scrollConfig } from './scrollConfig'
 import { createHomeScenes } from './scrollScenes'
 import { createLightTransition } from './lightTransition'
+import { createProjectsScene } from './projectsScene'
 
 /** Home-only enhancement; native scrolling is the default and failure path. */
 export function ScrollExperience() {
@@ -14,9 +15,8 @@ export function ScrollExperience() {
       query.get(scrollConfig.previewParameter) === scrollConfig.previewValue
     const wantsLight =
       query.get(scrollConfig.light.parameter) === scrollConfig.light.value
-    if (!wantsSmooth && !wantsLight) return
-
     const media = matchMedia(scrollConfig.media)
+    const projectsHeight = matchMedia(scrollConfig.projectsHeight)
     let disposed = false
     let generation = 0
     let stop: (() => void) | undefined
@@ -26,9 +26,11 @@ export function ScrollExperience() {
       stop = undefined
       delete root.dataset.scrollMode
       if (!media.matches || navigator.maxTouchPoints > 0 || disposed) return
+      const wantsProjects = !wantsLight && projectsHeight.matches
+      if (!wantsSmooth && !wantsLight && !wantsProjects) return
 
       void Promise.all([
-        wantsSmooth ? import('lenis') : Promise.resolve(null),
+        wantsSmooth ? import('lenis').catch(() => null) : Promise.resolve(null),
         import('gsap'),
         import('gsap/ScrollTrigger'),
       ])
@@ -41,7 +43,7 @@ export function ScrollExperience() {
           let active = true
           let tick: ((time: number) => void) | undefined
           let unsubscribe: (() => void) | undefined
-          let restoreLight: (() => void) | undefined
+          let restoreScene: (() => void) | undefined
           const scenes = createHomeScenes(ScrollTrigger)
           const refresh = () => {
             if (!active || frame) return
@@ -60,8 +62,8 @@ export function ScrollExperience() {
             window.removeEventListener('load', refresh)
             if (tick) gsap.ticker.remove(tick)
             unsubscribe?.()
+            restoreScene?.()
             scenes.dispose()
-            restoreLight?.()
             lenis?.destroy()
             delete root.dataset.scrollMode
             delete root.dataset.scrollTestProgress
@@ -94,6 +96,13 @@ export function ScrollExperience() {
                 },
               })
             }
+            if (wantsProjects) {
+              restoreScene = createProjectsScene(
+                gsap,
+                scenes,
+                current === 1 ? location.hash : '',
+              )
+            }
             refresh()
             if (document.readyState !== 'complete')
               window.addEventListener('load', refresh, { once: true })
@@ -102,17 +111,17 @@ export function ScrollExperience() {
               const state = root.dataset.intro ?? ''
               if (['boot', 'waiting', 'intro'].includes(state)) return false
               observer?.disconnect()
-              if (wantsLight && state !== 'failed') {
+              if (state !== 'failed') {
                 try {
-                  restoreLight = createLightTransition(gsap, scenes)
+                  restoreScene = createLightTransition(gsap, scenes)
                 } catch {
-                  restoreLight?.()
+                  restoreScene?.()
                 }
               }
               refresh()
               return true
             }
-            if (!finishIntro()) {
+            if (wantsLight && !finishIntro()) {
               observer = new MutationObserver(() => {
                 finishIntro()
               })
@@ -132,10 +141,12 @@ export function ScrollExperience() {
     }
     configure()
     media.addEventListener('change', configure)
+    if (!wantsLight) projectsHeight.addEventListener('change', configure)
     return () => {
       disposed = true
       generation++
       media.removeEventListener('change', configure)
+      projectsHeight.removeEventListener('change', configure)
       stop?.()
     }
   }, [])

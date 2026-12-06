@@ -256,7 +256,8 @@
   display: grid;
   justify-items: center;
   gap: 0.35rem;
-  color: var(--text-secondary);
+  color: var(--projects-scene-ink, var(--text-secondary));
+  --accent: var(--projects-scene-ink, var(--hero-accent));
   text-decoration: none;
   font-size: 0.62rem;
   letter-spacing: 0.24em;

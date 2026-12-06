@@ -10,6 +10,8 @@
 **Release target:** Portfolio V1 public launch  
 **Current gate:** P00 — protect and verify baseline
 
+**Selected Projects:** Phase 01 implemented on Home. Phase 02 accordion and carousel are pending.
+
 > This is the execution plan reflecting the eight owner-approved product decisions of 2026-12-05, not authorization to implement all phases. The owner approves creative/product decisions and publication; the manager authorizes one bounded worker task at a time. The 2026-12-05 read-only Codex audit is the factual baseline. All future completion claims require evidence. No fresh repository tests were performed in preparing this document.
 
 ## 1. Product brief
@@ -81,7 +83,7 @@ Retain current slugs and public links unless the owner explicitly approves a mig
 | ----- | -------------------------------------------------------------- | ------------------------------------------------------------- | ----------- |
 | P00   | Protected baseline + fresh verification                        | Audit                                                         | READY       |
 | P01   | Visual decisions + desktop intro/artwork/navigation acceptance | P00                                                           | NOT STARTED |
-| P02   | Scroll transition and complete desktop Home interaction        | P01                                                           | NOT STARTED |
+| P02   | Scroll transition and complete desktop Home interaction        | P01                                                           | PARTIAL     |
 | P03   | Bilingual foundations + responsive desktop adaptation          | P02 behavior decisions; locale contract approval              | NOT STARTED |
 | P04   | Selected work and reusable visual showcase system              | P03 locale/responsive foundations; approved content structure | NOT STARTED |
 | P05   | Four complete bilingual visual showcases                       | P04; approved evidence/media                                  | NOT STARTED |
@@ -162,20 +164,25 @@ Use `docs/HOME-REVIEW.md`, `docs/HOME-MOTION-AUDIT.md`, `docs/MOTION-SPEC.md`, d
 
 Compare existing native, Lenis, light-transition-only and combined previews on the same Home route. Evaluate feel, keyboard scrolling, touch/trackpad, anchors, browser back restoration, reduced motion and performance. Native scroll remains default until explicit acceptance. If Lenis is selected, keep native fallback and avoid competing RAF/ScrollTrigger ownership.
 
-### P02-B — Dark-to-light transition
+### P02-B — Projects environment and scroll choreography (Selected Projects Phase 01)
 
-- Approve target background/ink colors, transition start/end, curve, portrait/typography departure and work-section arrival. Preserve intended independent ambient layer.
-- Resolve reported small-text contrast dip. Sample actual composited foreground/background across progress, including the crossover, on relevant text/controls: target WCAG 2.2 AA contrast (4.5:1 normal text, 3:1 qualifying large text, applicable non-text contrast 3:1).
-- Keep content legible throughout reverse scroll, resize, refresh at mid-scroll, reduced motion and direct anchor entry. Avoid flash, stuck theme, layout shift and conflicting scroll controllers.
-- If a continuous blend cannot meet accessibility, use approved discrete ink switch, backing surface or other legible treatment. Do not ship an inaccessible transition simply for visual continuity.
+- Implemented. The Hero glow expands into a viewport-wide `#03C39A` surface, with a staged heading and row reveal, a desktop pin, and a return to the original page palette after release. The sequence reverses with scroll.
+- Native scrolling remains the default. Pinning requires a fine, hover-capable pointer, a viewport at least 901 × 760 CSS pixels, and motion permission. Touch-capable devices and reduced-motion, short, narrow, or script-free layouts use the static green section and its existing links.
+- The earlier light-transition preview is still available via its existing query parameter and runs separately from the green sequence.
 
 ### P02-C — Work arrival and optional indicator
 
-- Establish Home section spacing, selected-work arrival and scroll/anchor behavior. Keep the hero-to-work handoff readable even without animated effects.
+- Selected Projects Phase 01 establishes the work arrival, anchors, and one normalized scroll segment for each existing project. The rows retain their current content and links.
 - Decide whether scroll progress indicators are included; do not build by default. If approved, keep indicators unobtrusive and accessible.
 - Once selected behavior passes, remove or isolate non-release preview flags through a scoped task; retain review evidence. No accidental experiment exposure in production.
 
 **Gate G02:** Owner selects production scroll configuration and approves complete forward/reverse visual sequence; contrast checks pass, native/reduced-motion fallback works, no blocked scroll or broken anchors. Desktop motion is frozen except regression fixes.
+
+#### Selected Projects Phase 02 integration
+
+- In a client component, subscribe with `useSyncExternalStore(subscribeToActiveProject, getActiveProject, () => null)`. Both functions are exported by `src/features/experience/projectsScene.ts`, and `#projects[data-active-project]` mirrors the current slug.
+- Drive the accordion and stacked image carousel from that slug. Scroll progress is normalized across the pin and split into four equal intervals in project data order. A segment start selects its project in either scroll direction. The snapshot is `null` before and after the pin and in static layouts.
+- Phase 02 should provide its own accessible accordion interaction in static layouts and let the existing Home controller own the desktop pin and scroll boundaries. If expansion changes the pinned geometry, keep it within the panel or request a ScrollTrigger refresh after it settles.
 
 ## 7. P03 — Bilingual foundations and responsive desktop adaptation
 
@@ -438,13 +445,16 @@ conflicts; any owner approvals needed; actual commands run and results.
 
 ## 18. Progress log and evidence index
 
-| Date       | Event                                                         | Evidence / status                                                                                                                                    |
-| ---------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Historical Home integration/motion verification               | Docs report 45/48 Playwright and 6 Vitest; counts require fresh reconciliation                                                                       |
-| 2026-12-05 | Read-only project audit                                       | Codex status report accepted as reported baseline, no fresh tests                                                                                    |
-| 2026-12-05 | Manager roadmap v1.0 drafted                                  | P00-A ready; creative and publication decisions pending                                                                                              |
-| 2026-12-05 | Owner confirmed eight product decisions; roadmap v1.1 updated | Bilingual scope, positioning, design, responsive approach, showcases, contact, hosting and complete V1 launch approved; implementation gates pending |
+| Date       | Event                                                         | Evidence / status                                                                                                                                                                        |
+| ---------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Historical Home integration/motion verification               | Docs report 45/48 Playwright and 6 Vitest; counts require fresh reconciliation                                                                                                           |
+| 2026-12-05 | Read-only project audit                                       | Codex status report accepted as reported baseline, no fresh tests                                                                                                                        |
+| 2026-12-05 | Manager roadmap v1.0 drafted                                  | P00-A ready; creative and publication decisions pending                                                                                                                                  |
+| 2026-12-05 | Owner confirmed eight product decisions; roadmap v1.1 updated | Bilingual scope, positioning, design, responsive approach, showcases, contact, hosting and complete V1 launch approved; implementation gates pending                                     |
+| 2026-12-06 | Selected Projects Phase 01 implemented                        | Typecheck, lint, Vitest, static build and 47 Playwright tests passed. Home and all four project routes loaded under `/portfolio/`. The Windows export still returned four prefetch 404s. |
 
 Existing repository references (as reported, not reopened by the manager): `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/TECH-STACK.md`, `docs/HOME-REVIEW.md`, `docs/HOME-MOTION-AUDIT.md`, `docs/MOTION-SPEC.md`, prior `docs/ROADMAP.md`, `design/handoff/PHASE-02-REPORT.md`, `src/app/page.tsx`, `src/app/projects/[slug]/page.tsx`, `src/data/projects.ts`, `src/features/experience/`, `src/features/home/PortraitReveal.tsx`, `tests/e2e/`.
 
-**Current status:** Audit accepted · P00-A ready · Next: checkpoint review and local recovery commit · Approved: eight product-scope decisions · Pending: checkpoint write approval, locale contract/font pairing, detailed visual/content decisions and final publication authorization.
+Selected Projects Phase 01 also passed 18 checks across Chromium, Firefox, and WebKit against the static export. The sampled scroll cue and project numbers stayed above 4.5:1 at the palette crossover.
+
+**Current status:** Selected Projects Phase 01 implemented. Its Phase 02 accordion and carousel are pending. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.

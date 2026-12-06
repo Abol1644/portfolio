@@ -3,10 +3,11 @@ import { ProjectList } from '@/features/home/ProjectList'
 import { AmbientEnvironment } from '@/features/home/AmbientEnvironment'
 import { LoadingExperience } from '@/features/experience/LoadingExperience'
 import { ScrollExperience } from '@/features/experience/ScrollExperience'
+import environment from '@/features/home/AmbientEnvironment.module.css'
 
 export default function HomePage() {
   return (
-    <main>
+    <main className={environment.home}>
       <LoadingExperience />
       <ScrollExperience />
       <AmbientEnvironment>

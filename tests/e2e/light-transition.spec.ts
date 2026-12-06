@@ -22,14 +22,18 @@ const scrollToProgress = (
     progress,
   )
 
-test('default remains unchanged', async ({ page }) => {
+test('default uses the green Projects sequence without enabling the light preview', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('./')
   await expect(page.locator('html')).toHaveAttribute('data-intro', 'complete', {
     timeout: 7000,
   })
   await expect(page.locator(scene)).toHaveCount(0)
-  await scrollToProgress(page, 0.8)
   expect(await scale(page)).toBe(1)
+  await scrollToProgress(page, 0.8)
+  await expect.poll(() => scale(page)).toBeCloseTo(4, 1)
 })
 
 for (const query of [
@@ -157,6 +161,10 @@ test('work text stays legible at the light crossover and restores on reverse', a
   await expect(label).toHaveCSS('color', baseline)
   await page.goto('./')
   await expect(page.locator(scene)).toHaveCount(0)
+  await expect(page.locator('main')).toHaveAttribute(
+    'data-projects-scene',
+    'active',
+  )
   await expect(label).toHaveCSS('color', baseline)
 })
 
