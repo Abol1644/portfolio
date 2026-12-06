@@ -1,0 +1,39 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.6 Arial,
+    sans-serif;
+  background: #03c39a;
+  color: #06120f;
+}
+main {
+  width: min(90%, 900px);
+  margin: 40px auto;
+  min-height: 170vh;
+}
+h1 {
+  font:
+    italic 40px Georgia,
+    serif;
+}
+.gallery {
+  margin: 32px 0;
+  height: 420px;
+}
+.gallery > div {
+  height: 100%;
+}
+button {
+  font: inherit;
+}
+@media (max-width: 700px) {
+  .gallery {
+    height: 290px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+}

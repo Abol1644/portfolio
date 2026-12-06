@@ -7,7 +7,10 @@
   --projects-scene-ink: var(--projects-green-ink);
 }
 :global(main[data-projects-scene]) .section {
-  min-height: 100svh;
+  height: 100svh;
+  min-height: 900px;
+  padding: 2rem 0;
+  --showcase-height: clamp(240px, calc(100svh - 620px), 380px);
 }
 .content {
   width: min(85%, 1600px);
@@ -19,7 +22,7 @@
     transparent
   );
 }
-.content a:focus-visible {
+.content :is(a, button):focus-visible {
   outline-color: var(--projects-scene-ink, var(--accent));
 }
 .heading :global(.section-label) {
@@ -47,7 +50,19 @@
   padding: 0;
   margin: 0;
 }
+.rowHeading {
+  margin: 0;
+  font: inherit;
+}
 .link {
+  appearance: none;
+  width: 100%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  border: 0;
   display: grid;
   grid-template-columns: 4rem 1fr auto;
   align-items: center;
@@ -78,5 +93,86 @@
   }
   .link {
     grid-template-columns: 2rem 1fr auto;
+  }
+}
+
+.link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.rowArrow {
+  transition: transform 0.3s;
+}
+.link[aria-expanded='true'] .rowArrow {
+  transform: rotate(135deg);
+}
+.panel {
+  height: 0;
+  overflow: clip;
+}
+.panel[aria-hidden='true'] {
+  pointer-events: none;
+}
+.panelContent {
+  height: var(--showcase-height, 320px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: 0.75rem 0 2rem;
+  padding-inline-start: 5rem;
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-width: 0;
+}
+.category {
+  margin: 0 0 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.description {
+  margin: 0 0 1.5rem;
+  max-width: 40ch;
+  line-height: 1.6;
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+}
+.cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  min-height: 44px;
+}
+.cta svg {
+  width: 1rem;
+}
+.section:dir(rtl) .cta svg,
+.section:dir(rtl) .rowArrow {
+  transform: scaleX(-1);
+}
+.section:dir(rtl) .link[aria-expanded='true'] .rowArrow {
+  transform: scaleX(-1) rotate(135deg);
+}
+@media (max-width: 700px) {
+  .panelContent {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 0.5rem 0 2rem;
+    padding-inline-start: 3rem;
+  }
+  .description {
+    font-size: 0.95rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rowArrow {
+    transition: none;
   }
 }

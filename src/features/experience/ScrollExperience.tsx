@@ -101,6 +101,10 @@ export function ScrollExperience() {
                 gsap,
                 scenes,
                 current === 1 ? location.hash : '',
+                lenis
+                  ? (top) =>
+                      lenis?.scrollTo(top, { immediate: true, force: true })
+                  : undefined,
               )
             }
             refresh()

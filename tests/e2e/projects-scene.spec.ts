@@ -122,7 +122,7 @@ test('four equal segments pin and release continuously in either direction', asy
   await expect(section).toHaveCSS('position', 'fixed')
   await scrollTo(page, end + 2)
   await expect(section).toHaveCSS('position', 'relative')
-  await expect(section).not.toHaveAttribute('data-active-project', /.*/)
+  await expect(section).toHaveAttribute('data-active-project', 'codex-cos-team')
   expect((await section.boundingBox())!.y).toBeCloseTo(-2)
   await scrollTo(page, end + 200)
   await expect
@@ -170,6 +170,7 @@ for (const viewport of [
       'rgb(3, 195, 154)',
     )
     await expect(page.locator(trackSelector)).toHaveCSS('padding-bottom', '0px')
+    await page.getByRole('button', { name: /Codex CoS Team/ }).click()
     await expect(
       page.getByRole('link', { name: /Codex CoS Team/ }),
     ).toHaveAttribute('href', /\/projects\/codex-cos-team\/$/)

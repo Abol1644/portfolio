@@ -8,11 +8,19 @@ export default defineConfig({
   use: {
     baseURL,
     ...devices['Desktop Chrome'],
+    launchOptions: { executablePath: process.env.PORTFOLIO_TEST_BROWSER_PATH },
   },
-  webServer: {
-    command: 'npm run dev',
-    url: baseURL,
-    reuseExistingServer: true,
-    timeout: 120000,
-  },
+  webServer: [
+    {
+      command: 'npm run dev',
+      url: baseURL,
+      reuseExistingServer: true,
+      timeout: 120000,
+    },
+    {
+      command: 'node tests/fixtures/serve.mjs',
+      url: 'http://localhost:3100',
+      reuseExistingServer: true,
+    },
+  ],
 })

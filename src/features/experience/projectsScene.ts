@@ -19,14 +19,30 @@ export function subscribeToActiveProject(listener: () => void) {
   }
 }
 
-function publishActiveProject(
-  projectsSection: HTMLElement,
-  slug: ProjectSlug | null,
-) {
-  if (activeProject === slug) return
-  if (slug) projectsSection.dataset.activeProject = slug
-  else delete projectsSection.dataset.activeProject
+let navigateToProject: ((slug: ProjectSlug) => void) | undefined
 
+/** One command path: scroll owns desktop selection; the same store owns fallback selection. */
+export function selectProject(slug: ProjectSlug) {
+  if (navigateToProject) navigateToProject(slug)
+  else publishActiveProject(activeProject === slug ? null : slug)
+}
+
+export function publishActiveProject(slug: ProjectSlug | null) {
+  if (activeProject === slug) return
+  const projectsSection = document.querySelector<HTMLElement>('#projects')
+  if (projectsSection) {
+    const closingPanel = projectsSection.querySelector<HTMLElement>(
+      `[data-project-panel="${activeProject}"]`,
+    )
+    if (closingPanel?.contains(document.activeElement)) {
+      closingPanel
+        .closest('li')
+        ?.querySelector('button')
+        ?.focus({ preventScroll: true })
+    }
+    if (slug) projectsSection.dataset.activeProject = slug
+    else delete projectsSection.dataset.activeProject
+  }
   activeProject = slug
   subscribers.forEach((listener) => listener())
 }
@@ -38,6 +54,7 @@ export function createProjectsScene(
   gsap: typeof Gsap,
   scenes: ReturnType<typeof createHomeScenes>,
   initialHash: string,
+  setScroll = (top: number) => window.scrollTo({ top, behavior: 'instant' }),
 ) {
   const main = document.querySelector<HTMLElement>('main')
   const hero = main?.querySelector('#home')
@@ -68,14 +85,55 @@ export function createProjectsScene(
   const preserveAboutAnchor =
     location.hash === '#about' && aboutTop < window.innerHeight
   const context = gsap.context(() => {}, main)
+  let navigation: ReturnType<typeof gsap.to> | undefined
+  let expectedScroll: number | undefined
+  const interrupt = () => {
+    navigation?.kill()
+    navigation = undefined
+    expectedScroll = undefined
+  }
+  const interruptKey = (event: KeyboardEvent) => {
+    if (
+      [
+        'ArrowDown',
+        'ArrowUp',
+        'PageDown',
+        'PageUp',
+        'Home',
+        'End',
+        ' ',
+      ].includes(event.key)
+    )
+      interrupt()
+  }
+  const checkExternalScroll = () => {
+    if (
+      navigation &&
+      expectedScroll !== undefined &&
+      Math.abs(window.scrollY - expectedScroll) > 3
+    )
+      interrupt()
+  }
+  window.addEventListener('scroll', checkExternalScroll, { passive: true })
+  window.addEventListener('wheel', interrupt, { passive: true })
+  window.addEventListener('touchstart', interrupt, { passive: true })
+  window.addEventListener('pointerdown', interrupt, { passive: true })
+  window.addEventListener('keydown', interruptKey)
   const restore = () => {
+    interrupt()
+    navigateToProject = undefined
+    window.removeEventListener('scroll', checkExternalScroll)
+    window.removeEventListener('wheel', interrupt)
+    window.removeEventListener('touchstart', interrupt)
+    window.removeEventListener('pointerdown', interrupt)
+    window.removeEventListener('keydown', interruptKey)
     context.revert()
     surface.style.removeProperty('opacity')
     delete main.dataset.projectsScene
     delete main.dataset.projectsCovered
     delete main.dataset.projectsTone
     track.classList.remove('pin-spacer', 'pin-spacer-home:projects-pin')
-    publishActiveProject(section, null)
+    publishActiveProject(null)
   }
 
   try {
@@ -116,8 +174,40 @@ export function createProjectsScene(
         pin: section,
         pinSpacer: track,
         start: 'top top',
-        end: () => `+=${window.innerHeight * 0.32 * projects.length}`,
+        end: () => `+=${window.innerHeight * 0.85 * projects.length}`,
+        onRefreshInit: interrupt,
       })
+
+      navigateToProject = (slug) => {
+        interrupt()
+        const index = projects.findIndex((project) => project.slug === slug)
+        const position = { y: window.scrollY }
+        expectedScroll = position.y
+        const target =
+          pin.start + ((index + 0.5) * (pin.end - pin.start)) / projects.length
+        navigation = gsap.to(position, {
+          y: target,
+          duration: 0.72,
+          ease: 'power2.inOut',
+          onUpdate: () => {
+            // Native scrollbar or script writes can arrive before their scroll event.
+            // Check before writing so the next animation frame cannot undo them.
+            if (
+              expectedScroll !== undefined &&
+              Math.abs(window.scrollY - expectedScroll) > 3
+            ) {
+              interrupt()
+              return
+            }
+            expectedScroll = position.y
+            setScroll(position.y)
+            scenes.update()
+          },
+          onComplete: () => {
+            navigation = undefined
+          },
+        })
+      }
 
       const render = (scene: ScrollTrigger) => {
         const scroll = scene.scroll()
@@ -149,10 +239,15 @@ export function createProjectsScene(
         // Each project owns one quarter of the pin, including the start of its segment.
         const progress = normalize(pin.start, pin.end, scroll)
         const project =
-          progress >= 0 && progress < 1
-            ? projects[Math.floor(progress * projects.length)]
+          progress >= 0 && exited < 1
+            ? projects[
+                Math.min(
+                  projects.length - 1,
+                  Math.floor(progress * projects.length),
+                )
+              ]
             : undefined
-        publishActiveProject(section, project?.slug ?? null)
+        publishActiveProject(project?.slug ?? null)
       }
 
       const sequence = scenes.register('projects-sequence', {

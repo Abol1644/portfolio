@@ -1,4 +1,24 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+// Native keyboard scrolling can still be in flight when an early position assertion passes.
+async function settleKeyboardScroll(page: Page, key: string) {
+  await page.keyboard.press(key)
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        let last = scrollY
+        let stable = 0
+        const check = () => {
+          const current = scrollY
+          stable = current === last ? stable + 1 : 0
+          last = current
+          if (stable >= 8) resolve()
+          else requestAnimationFrame(check)
+        }
+        requestAnimationFrame(check)
+      }),
+  )
+}
 
 const preview = './?smooth-scroll=1&scroll-test=1'
 
@@ -24,23 +44,23 @@ test('preview coordinates Lenis and a scoped ScrollTrigger, then cleans up on na
   await expect(root).toHaveAttribute('data-intro', 'complete', {
     timeout: 7000,
   })
-  await page.keyboard.press('End')
+  await settleKeyboardScroll(page, 'End')
   await expect
     .poll(() => page.evaluate(() => window.scrollY))
     .toBeGreaterThan(500)
-  await page.keyboard.press('Home')
+  await settleKeyboardScroll(page, 'Home')
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(10)
-  await page.keyboard.press('PageDown')
+  await settleKeyboardScroll(page, 'PageDown')
   await expect
     .poll(() => page.evaluate(() => window.scrollY))
     .toBeGreaterThan(100)
-  await page.keyboard.press('PageUp')
+  await settleKeyboardScroll(page, 'PageUp')
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50)
-  await page.keyboard.press('Space')
+  await settleKeyboardScroll(page, 'Space')
   await expect
     .poll(() => page.evaluate(() => window.scrollY))
     .toBeGreaterThan(100)
-  await page.keyboard.press('Home')
+  await settleKeyboardScroll(page, 'Home')
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(10)
   await page.mouse.wheel(0, 450)
   await expect
@@ -57,6 +77,7 @@ test('preview coordinates Lenis and a scoped ScrollTrigger, then cleans up on na
   await expect(page).not.toHaveURL(/#projects$/)
   await page.goForward()
   await expect(page).toHaveURL(/#projects$/)
+  await page.getByRole('button', { name: /Orbit Store/i }).click()
   await page.getByRole('link', { name: /Orbit Store/i }).click()
   await expect(root).not.toHaveAttribute('data-scroll-mode', 'lenis')
   await expect(root).not.toHaveClass(/\blenis\b/)

@@ -96,6 +96,7 @@ for (const query of [
     await expect.poll(() => scale(page)).toBeCloseTo(1, 1)
     await expect(page.locator('[data-home-header]')).toBeVisible()
     await page.getByRole('link', { name: 'Projects', exact: true }).click()
+    await page.getByRole('button', { name: /Orbit Store/i }).click()
     await page.getByRole('link', { name: /Orbit Store/i }).click()
     await expect(page.locator(scene)).toHaveCount(0)
     await expect(page.locator('.pin-spacer')).toHaveCount(0)

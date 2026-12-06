@@ -4,6 +4,7 @@ import type { ScrollTrigger } from 'gsap/ScrollTrigger'
 export function createHomeScenes(plugin: typeof ScrollTrigger) {
   const owned: ScrollTrigger[] = []
   return {
+    update: () => plugin.update(),
     register(name: string, vars: ScrollTrigger.StaticVars) {
       const scene = plugin.create({ ...vars, id: `home:${name}` })
       owned.push(scene)

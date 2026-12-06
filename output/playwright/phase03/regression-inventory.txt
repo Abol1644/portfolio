@@ -1,0 +1,66 @@
+Listing tests:
+  header.spec.ts:3:1 › header is immediately usable and has no liquid animation during the intro
+  header.spec.ts:38:1 › header remains usable without JavaScript
+  home.spec.ts:3:1 › hero and project navigation work
+  home.spec.ts:20:3 › hero fits and portrait loads at 1440px
+  home.spec.ts:20:3 › hero fits and portrait loads at 390px
+  home.spec.ts:38:1 › loader waits for portrait decoding, exits and unmounts
+  home.spec.ts:87:1 › loader times out when decoding stalls
+  home.spec.ts:99:1 › failed decoding and reduced motion recover
+  home.spec.ts:116:1 › reduced motion interrupts the intro and restores unsplit content
+  home.spec.ts:139:1 › light extends below the hero without intercepting interaction
+  home.spec.ts:156:1 › page remains usable without JavaScript
+  home.spec.ts:168:1 › home hydrates without browser errors
+  home.spec.ts:176:1 › prepaint loader fails open when app scripts cannot initialize
+  home.spec.ts:201:1 › navigation interrupts the intro and returning home remains usable
+  home.spec.ts:217:1 › split text keeps its accessible name and reverts after the master intro
+  home.spec.ts:258:1 › font readiness timeout leaves static text readable
+  landing-behavior.spec.ts:4:3 › portrait, glow and split text actually animate at /
+  landing-behavior.spec.ts:4:3 › portrait, glow and split text actually animate at /portfolio/
+  landing-behavior.spec.ts:70:1 › logo reveals the real name, remains hoverable and restores without moving navigation
+  landing-behavior.spec.ts:121:1 › Download serves the supplied PDF and the hero has no CTA buttons
+  light-transition.spec.ts:25:1 › default uses the green Projects sequence without enabling the light preview
+  light-transition.spec.ts:43:3 › light preview progresses and reverses ?light-transition=1
+  light-transition.spec.ts:43:3 › light preview progresses and reverses ?smooth-scroll=1&light-transition=1
+  light-transition.spec.ts:106:1 › early scroll is synchronized after intro
+  light-transition.spec.ts:115:1 › work text stays legible at the light crossover and restores on reverse
+  light-transition.spec.ts:172:1 › disabling motion restores the baseline after the scene has progressed
+  light-transition.spec.ts:186:1 › missing scene target leaves the baseline usable
+  light-transition.spec.ts:206:3 › light preview is disabled for reduced
+  light-transition.spec.ts:206:3 › light preview is disabled for narrow
+  portrait.spec.ts:3:1 › portrait follows the cursor, replaces the photo with registered ASCII, and restores on leave
+  portrait.spec.ts:115:1 › portrait cancels the effect on motion preference change and touch remains static
+  project-carousel.spec.ts:6:3 › carousel handles 0 assets without duplicates
+  project-carousel.spec.ts:6:3 › carousel handles 1 assets without duplicates
+  project-carousel.spec.ts:6:3 › carousel handles 2 assets without duplicates
+  project-carousel.spec.ts:6:3 › carousel handles 4 assets without duplicates
+  project-carousel.spec.ts:29:1 › carousel controls, rapid interruption, keyboard, per-instance retention and RTL
+  project-carousel.spec.ts:73:1 › pointer drag, touch swipe and vertical scrolling coexist
+  project-polish.spec.ts:15:1 › accordion turnover promptly reveals new content and clears the old content without changing pin geometry
+  project-polish.spec.ts:60:1 › project-sized carousel frames preserve image proportions without a letterbox-sized shadow
+  project-polish.spec.ts:96:1 › scroll cue and project numbers retain contrast on both sides of the environment crossover
+  project-polish.spec.ts:174:1 › favicon is explicitly declared and loads on Home and the existing project route
+  project-polish.spec.ts:193:1 › manual accordion follows Enter, Space and Tab order with inactive content excluded
+  project-showcase.spec.ts:5:1 › shared scroll selection, repeated row clicks, interruption and fixed pin measurements
+  project-showcase.spec.ts:100:3 › mobile uses manual accordion and accessible CTAs without overflow
+  project-showcase.spec.ts:100:3 › short uses manual accordion and accessible CTAs without overflow
+  project-showcase.spec.ts:100:3 › reduced uses manual accordion and accessible CTAs without overflow
+  project-showcase.spec.ts:153:1 › project links and direct loads preserve all four static routes
+  project-showcase.spec.ts:173:1 › row navigation uses the existing Lenis preview without competing scroll state
+  projects-scene.spec.ts:60:1 › the glow hands off to viewport green and the heading and rows reveal in order
+  projects-scene.spec.ts:104:1 › four equal segments pin and release continuously in either direction
+  projects-scene.spec.ts:158:3 › Projects are static and linked at 390×844
+  projects-scene.spec.ts:158:3 › Projects are static and linked at 1440×700
+  projects-scene.spec.ts:180:1 › motion changes remove and rebuild the pin without leaving stale styles
+  projects-scene.spec.ts:211:1 › direct Projects and About anchors reach the right scene
+  scroll.spec.ts:25:1 › native scrolling remains the default
+  scroll.spec.ts:37:1 › preview coordinates Lenis and a scoped ScrollTrigger, then cleans up on navigation
+  scroll.spec.ts:88:3 › preview falls back to native scrolling for reduced
+  scroll.spec.ts:88:3 › preview falls back to native scrolling for narrow
+  scroll.spec.ts:113:1 › failed preview initialization leaves native scrolling available
+  scroll.spec.ts:136:1 › switching motion preference disposes and restores the preview controller
+  scroll.spec.ts:153:1 › touch-capable devices retain native scroll in preview
+  typography.spec.ts:7:3 › local typography loads and preserves the intro at 1440px
+  typography.spec.ts:7:3 › local typography loads and preserves the intro at 390px
+  typography.spec.ts:59:1 › SplitText waits for fonts, keeps name overhangs visible and splits copy by word
+Total: 64 tests in 11 files

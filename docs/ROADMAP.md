@@ -10,7 +10,7 @@
 **Release target:** Portfolio V1 public launch  
 **Current gate:** P00 — protect and verify baseline
 
-**Selected Projects:** Phase 01 implemented on Home. Phase 02 accordion and carousel are pending.
+**Selected Projects:** Phases 01/02 retained; bounded Phase 03 final integration and motion polish technically verified. Real screenshots are missing for all four projects; content completion and owner visual acceptance remain pending. The portfolio-wide P03 localization phase is separate and remains outside this task.
 
 > This is the execution plan reflecting the eight owner-approved product decisions of 2026-12-05, not authorization to implement all phases. The owner approves creative/product decisions and publication; the manager authorizes one bounded worker task at a time. The 2026-12-05 read-only Codex audit is the factual baseline. All future completion claims require evidence. No fresh repository tests were performed in preparing this document.
 
@@ -167,12 +167,12 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 ### P02-B — Projects environment and scroll choreography (Selected Projects Phase 01)
 
 - Implemented. The Hero glow expands into a viewport-wide `#03C39A` surface, with a staged heading and row reveal, a desktop pin, and a return to the original page palette after release. The sequence reverses with scroll.
-- Native scrolling remains the default. Pinning requires a fine, hover-capable pointer, a viewport at least 901 × 760 CSS pixels, and motion permission. Touch-capable devices and reduced-motion, short, narrow, or script-free layouts use the static green section and its existing links.
+- Native scrolling remains the default. Phase 01 used a 901 × 760 minimum. Phase 02 now requires a fine, hover-capable pointer, a viewport at least 901 × 900 CSS pixels, and motion permission to fit the preserved rows and reserved expansion area. Touch-capable devices and reduced-motion, short, narrow, or script-free layouts use the natural green section with manual accordion buttons and dedicated-route CTAs.
 - The earlier light-transition preview is still available via its existing query parameter and runs separately from the green sequence.
 
 ### P02-C — Work arrival and optional indicator
 
-- Selected Projects Phase 01 establishes the work arrival, anchors, and one normalized scroll segment for each existing project. The rows retain their current content and links.
+- Selected Projects Phase 01 establishes the work arrival, anchors, and one normalized scroll segment for each existing project. Phase 02 preserves their numbering, typography, spacing and separators while introducing row buttons and explicit project CTAs.
 - Decide whether scroll progress indicators are included; do not build by default. If approved, keep indicators unobtrusive and accessible.
 - Once selected behavior passes, remove or isolate non-release preview flags through a scoped task; retain review evidence. No accidental experiment exposure in production.
 
@@ -180,9 +180,21 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 
 #### Selected Projects Phase 02 integration
 
-- In a client component, subscribe with `useSyncExternalStore(subscribeToActiveProject, getActiveProject, () => null)`. Both functions are exported by `src/features/experience/projectsScene.ts`, and `#projects[data-active-project]` mirrors the current slug.
-- Drive the accordion and stacked image carousel from that slug. Scroll progress is normalized across the pin and split into four equal intervals in project data order. A segment start selects its project in either scroll direction. The snapshot is `null` before and after the pin and in static layouts.
-- Phase 02 should provide its own accessible accordion interaction in static layouts and let the existing Home controller own the desktop pin and scroll boundaries. If expansion changes the pinned geometry, keep it within the panel or request a ScrollTrigger refresh after it settles.
+- Implemented: the client accordion uses `useSyncExternalStore` with the existing controller's active-project store. Scroll and row clicks share that state; natural layouts use the same store for manual exclusive expansion and collapse. No second scroll controller was added.
+- Four equal pinned segments follow the existing project order, each spanning 0.85 viewport heights. Clicking a row navigates to its segment center through an interruptible GSAP tween, including the existing Lenis preview. Wheel, touch, pointer, scroll keys, native external scroll changes, refresh and disposal cancel navigation. The final project remains open through the original exit sequence.
+- Pinned outer geometry and the expansion area have stable dimensions. Panel changes do not refresh ScrollTrigger. A local ResizeObserver handles intrinsic content-size changes without observing animated panel heights. Short, narrow, touch-capable and reduced-motion layouts scroll naturally.
+- The reusable carousel supports zero/one/two/many images, controls, indicators, keyboard, RTL, pointer drag and touch swipe. It does not autoplay, clone images or capture vertical scrolling. Mounted instances retain their selected slide across accordion changes during a Home visit.
+- **Media gap:** no actual project screenshots were found for Orbit Store, Tisheh Manager, Janatahrir or Codex CoS Team. Their data arrays remain empty and their panels show an honest missing-media message. Carousel captures use an isolated, visibly labeled test fixture outside the exported app. Real-media visual verification is pending.
+- Evidence and changed-file details: [Selected Projects Phase 02 report](SELECTED-PROJECTS-PHASE-02.md). Owner visual acceptance is not claimed. The subsequent bounded Selected Projects Phase 03 refinement is recorded below.
+
+#### Selected Projects Phase 03 — final integration and motion polish
+
+- **TECHNICALLY VERIFIED (2026-12-06).** This bounded refinement is separate from the portfolio-wide P03 localization phase below. No broader mobile redesign, full localization, dedicated-page changes, dependencies, refactor or deployment.
+- Reviewed the continuous forward/reverse Hero-to-Projects-to-exit sequence through recorded browser playback frames and transient captures. Preserved the existing controller, shared state, project order, pin geometry, scroll segments and environment timing.
+- Corrected the scroll cue's fallback contrast (sampled 4.32:1 → 7.19:1), made accordion turnover more immediate without changing outer geometry, fitted carousel shadows to intrinsic image bounds, and added the automatically declared static SVG favicon. Dense palette sampling has a minimum after ratio of approximately 4.64:1 at sampled positions.
+- TypeScript, lint, formatting, 6 unit tests and static production build passed. Five targeted polish checks passed. The full 64-test Chromium regression ran once after refinement and its completed passed status was recovered after the chat interruption; three focused production-export checks also passed. All four static project routes and `/portfolio/icon.svg` return 200.
+- [Phase 03 report and before/after evidence](SELECTED-PROJECTS-PHASE-03.md); [exact project media integration instructions](PROJECT-MEDIA.md).
+- **Content pending:** every production image array remains empty. Test imagery stays isolated. Real screenshots, real-media visual checks and owner acceptance are still required; technical verification does not complete those gates.
 
 ## 7. P03 — Bilingual foundations and responsive desktop adaptation
 
@@ -453,8 +465,12 @@ conflicts; any owner approvals needed; actual commands run and results.
 | 2026-12-05 | Owner confirmed eight product decisions; roadmap v1.1 updated | Bilingual scope, positioning, design, responsive approach, showcases, contact, hosting and complete V1 launch approved; implementation gates pending                                     |
 | 2026-12-06 | Selected Projects Phase 01 implemented                        | Typecheck, lint, Vitest, static build and 47 Playwright tests passed. Home and all four project routes loaded under `/portfolio/`. The Windows export still returned four prefetch 404s. |
 
+Selected Projects Phase 02 interaction code reached **TECHNICALLY VERIFIED** on 2026-12-06: TypeScript, lint, formatting, 6 unit tests, the production static build, all 59 development Chromium browser tests, and 12 production-export showcase tests passed. Home and all four project URLs returned HTTP 200 under `/portfolio/`. Production route smoke observed no JavaScript runtime errors or failed application-resource/prefetch responses; the browser's implicit `/favicon.ico` request still returned a pre-existing 404. See [the Phase 02 implementation report](SELECTED-PROJECTS-PHASE-02.md) for changed files, captures and preview instructions. All four screenshot sets remain missing; fixture images are test-only. Owner visual acceptance is pending. Phase 03 was not started.
+
+Selected Projects Phase 03 final integration and motion polish reached **TECHNICALLY VERIFIED** on 2026-12-06. Scoped fixes, checks, before/after captures, recovered regression evidence and content handoff are recorded in [the Phase 03 report](SELECTED-PROJECTS-PHASE-03.md). This is separate from the portfolio-wide P03 locale/responsive phase. All four projects still need approved screenshots; owner visual acceptance is pending. No deployment was performed.
+
 Existing repository references (as reported, not reopened by the manager): `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/TECH-STACK.md`, `docs/HOME-REVIEW.md`, `docs/HOME-MOTION-AUDIT.md`, `docs/MOTION-SPEC.md`, prior `docs/ROADMAP.md`, `design/handoff/PHASE-02-REPORT.md`, `src/app/page.tsx`, `src/app/projects/[slug]/page.tsx`, `src/data/projects.ts`, `src/features/experience/`, `src/features/home/PortraitReveal.tsx`, `tests/e2e/`.
 
 Selected Projects Phase 01 also passed 18 checks across Chromium, Firefox, and WebKit against the static export. The sampled scroll cue and project numbers stayed above 4.5:1 at the palette crossover.
 
-**Current status:** Selected Projects Phase 01 implemented. Its Phase 02 accordion and carousel are pending. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.
+**Current status:** Selected Projects Phases 01/02 retained; bounded Phase 03 refinement is technically verified. Real project media, content completion and owner visual acceptance remain pending. The broader portfolio-wide P03 localization phase has not been started by this task. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.
