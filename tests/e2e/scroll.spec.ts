@@ -1,0 +1,155 @@
+import { expect, test } from '@playwright/test'
+
+const preview = './?smooth-scroll=1&scroll-test=1'
+
+test('native scrolling remains the default', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.locator('html')).not.toHaveAttribute(
+    'data-scroll-mode',
+    'lenis',
+  )
+  await page.mouse.wheel(0, 500)
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(100)
+})
+
+test('preview coordinates Lenis and a scoped ScrollTrigger, then cleans up on navigation', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(preview)
+  const root = page.locator('html')
+  await expect(root).toHaveAttribute('data-scroll-mode', 'lenis')
+  await expect(root).toHaveAttribute('data-intro', 'complete', {
+    timeout: 7000,
+  })
+  await page.keyboard.press('End')
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(500)
+  await page.keyboard.press('Home')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(10)
+  await page.keyboard.press('PageDown')
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(100)
+  await page.keyboard.press('PageUp')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50)
+  await page.keyboard.press('Space')
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(100)
+  await page.keyboard.press('Home')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(10)
+  await page.mouse.wheel(0, 450)
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(100)
+  await expect
+    .poll(async () =>
+      Number(await root.getAttribute('data-scroll-test-progress')),
+    )
+    .toBeGreaterThan(0.05)
+  await page.getByRole('link', { name: 'Projects', exact: true }).click()
+  await expect(page).toHaveURL(/#projects$/)
+  await page.goBack()
+  await expect(page).not.toHaveURL(/#projects$/)
+  await page.goForward()
+  await expect(page).toHaveURL(/#projects$/)
+  await page.getByRole('link', { name: /Orbit Store/i }).click()
+  await expect(root).not.toHaveAttribute('data-scroll-mode', 'lenis')
+  await expect(root).not.toHaveClass(/\blenis\b/)
+  await expect(root).not.toHaveAttribute('data-scroll-test-progress')
+})
+
+for (const mode of ['reduced', 'narrow'] as const) {
+  test(`preview falls back to native scrolling for ${mode}`, async ({
+    page,
+  }) => {
+    if (mode === 'reduced') await page.emulateMedia({ reducedMotion: 'reduce' })
+    else await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(preview)
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-intro',
+      'complete',
+      { timeout: 7000 },
+    )
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-scroll-mode',
+      'lenis',
+    )
+    await page.mouse.wheel(0, 400)
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(50)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(page.viewportSize()!.width)
+  })
+}
+
+test('failed preview initialization leaves native scrolling available', async ({
+  page,
+}) => {
+  let blocked = 0
+  await page.route(/lenis.*\.js(?:\?.*)?$/, (route) => {
+    blocked++
+    return route.abort()
+  })
+  await page.goto(preview)
+  await expect(page.locator('html')).toHaveAttribute('data-intro', 'complete', {
+    timeout: 7000,
+  })
+  await expect(page.locator('html')).not.toHaveAttribute(
+    'data-scroll-mode',
+    'lenis',
+  )
+  expect(blocked).toBeGreaterThan(0)
+  await page.mouse.wheel(0, 400)
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(50)
+})
+
+test('switching motion preference disposes and restores the preview controller', async ({
+  page,
+}) => {
+  await page.goto(preview)
+  const root = page.locator('html')
+  await expect(root).toHaveAttribute('data-scroll-mode', 'lenis')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(root).not.toHaveAttribute('data-scroll-mode', 'lenis')
+  await expect(root).not.toHaveClass(/\blenis\b/)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(root).toHaveAttribute('data-scroll-mode', 'lenis')
+  await page.mouse.wheel(0, 300)
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(50)
+})
+
+test('touch-capable devices retain native scroll in preview', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    hasTouch: true,
+  })
+  const page = await context.newPage()
+  await page.goto(
+    new URL(
+      preview,
+      process.env.PORTFOLIO_TEST_BASE_URL ?? 'http://localhost:3000/portfolio/',
+    ).href,
+  )
+  await expect(page.locator('html')).toHaveAttribute('data-intro', 'complete', {
+    timeout: 7000,
+  })
+  expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0)
+  await expect(page.locator('html')).not.toHaveAttribute(
+    'data-scroll-mode',
+    'lenis',
+  )
+  await context.close()
+})

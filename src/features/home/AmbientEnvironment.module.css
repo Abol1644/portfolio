@@ -1,0 +1,36 @@
+.environment {
+  position: relative;
+  isolation: isolate;
+}
+.light {
+  --light-color: 3 195 154;
+  --light-intensity: 0.49;
+  --light-bottom: -30%;
+  --light-width: 65%;
+  --light-height: 75%;
+  --light-radius: 68%;
+  --light-core: 0%;
+  --light-scale: 1;
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: var(--light-bottom);
+  width: var(--light-width);
+  height: var(--light-height);
+  margin-inline: auto;
+  transform: scale(var(--light-scale));
+  background: radial-gradient(
+    ellipse,
+    rgb(var(--light-color) / var(--light-intensity)) var(--light-core),
+    transparent var(--light-radius)
+  );
+}
+@media (max-width: 700px) {
+  .light {
+    --light-width: 90%;
+    --light-bottom: -5%;
+    --light-height: 40%;
+  }
+}

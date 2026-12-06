@@ -1,22 +1,30 @@
-import Link from 'next/link'
-import { projects } from '@/data/projects'
+import { Hero } from '@/features/home/Hero'
+import { ProjectList } from '@/features/home/ProjectList'
+import { AmbientEnvironment } from '@/features/home/AmbientEnvironment'
+import { LoadingExperience } from '@/features/experience/LoadingExperience'
+import { ScrollExperience } from '@/features/experience/ScrollExperience'
 
 export default function HomePage() {
   return (
-    <main className="home">
-      <p className="section-label">Portfolio · 2026</p>
-      <h1>Welcome to my portfolio.</h1>
-      <p className="intro">A selection of projects I have built and worked on.</p>
-      <p className="section-label">Selected projects</p>
-      <ul className="project-list">
-        {projects.map((project) => (
-          <li key={project.slug}>
-            <Link className="project-link" href={`/projects/${project.slug}/`}>
-              <span>{project.title}</span><span aria-hidden="true">↗</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <main>
+      <LoadingExperience />
+      <ScrollExperience />
+      <AmbientEnvironment>
+        <Hero />
+      </AmbientEnvironment>
+      <ProjectList />
+      <section
+        className="about-section"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <p className="section-label">About</p>
+        <h2 id="about-title">Design, code, and curiosity.</h2>
+        <p>
+          I am Abolfazl, a designer and frontend developer interested in
+          building thoughtful digital experiences.
+        </p>
+      </section>
     </main>
   )
 }
