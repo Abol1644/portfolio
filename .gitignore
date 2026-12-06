@@ -4,3 +4,11 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Playwright artifacts
+test-results/
+playwright-report/
+
+# Local browser tooling state and temporary diagnostics
+.playwright-mcp/
+.taste-skill/

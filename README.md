@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+In development, Home is available at `http://localhost:3000/`; `/portfolio/` remains an alias. The production static export keeps its `/portfolio` base path for GitHub Pages.
+
 ## Production build
 
 ```bash
