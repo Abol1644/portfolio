@@ -1,5 +1,7 @@
 # Repository guidance
 
+Use `main` for ongoing development and owner review. Create another branch only when the owner explicitly requests one. Pushing `main` triggers the GitHub Pages deployment workflow.
+
 Preserve existing user changes and original files in `design/`. Do not launch FigCraft for implementation. The browser is the visual review environment. The app is a static Next.js export served under `/portfolio/`; preserve `basePath`, trailing slashes, existing project routes and data. Use feature-based modules, server components by default, CSS Modules and scoped tokens. Do not add Three.js, React Three Fiber, Framer Motion, Lucide, Supabase or GSAP Flip. Install dependencies only when required. Never ship unlicensed fonts. See `docs/` for the stack, architecture, motion plan and phase status.
 
 <!-- BEGIN:nextjs-agent-rules -->

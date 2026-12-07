@@ -10,7 +10,7 @@
 **Release target:** Portfolio V1 public launch  
 **Current gate:** P00 — protect and verify baseline
 
-**Selected Projects:** Phases 01/02 retained; bounded Phase 03 final integration and motion polish technically verified. Real screenshots are missing for all four projects; content completion and owner visual acceptance remain pending. The portfolio-wide P03 localization phase is separate and remains outside this task.
+**Selected Projects:** Phases 01/02 and bounded Phase 03 implementation are technically verified (`124c0af` and descendants). The owner authorized consolidation into `main` on 2026-12-07, including the production acceptance gate and evidence. Use `main` for review and ongoing development. Real media and owner visual acceptance remain pending. The portfolio-wide P03 localization phase is separate.
 
 > This is the execution plan reflecting the eight owner-approved product decisions of 2026-12-05, not authorization to implement all phases. The owner approves creative/product decisions and publication; the manager authorizes one bounded worker task at a time. The 2026-12-05 read-only Codex audit is the factual baseline. All future completion claims require evidence. No fresh repository tests were performed in preparing this document.
 
@@ -195,6 +195,14 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 - TypeScript, lint, formatting, 6 unit tests and static production build passed. Five targeted polish checks passed. The full 64-test Chromium regression ran once after refinement and its completed passed status was recovered after the chat interruption; three focused production-export checks also passed. All four static project routes and `/portfolio/icon.svg` return 200.
 - [Phase 03 report and before/after evidence](SELECTED-PROJECTS-PHASE-03.md); [exact project media integration instructions](PROJECT-MEDIA.md).
 - **Content pending:** every production image array remains empty. Test imagery stays isolated. Real screenshots, real-media visual checks and owner acceptance are still required; technical verification does not complete those gates.
+
+#### Projects interaction acceptance follow-up — 2026-12-07
+
+- **Root cause confirmed: revision mismatch.** The owner reviewed `0656296` using `npm run dev`. That revision contains the Phase 01 scroll publisher but no accordion consumer/panel markup; its rows are dedicated-page links. The completed implementation had been pushed separately as `124c0af` on `work`, while `main` stayed at `0656296`.
+- Reproduced both reported failures in an isolated production export of `0656296` under `/portfolio/`. The same real-wheel/click reproduction on `124c0af` expands all four projects with zero images and retains the Home URL on row clicks. No runtime patch, pinning/environment change, merge or deployment was needed or performed.
+- Added `npm run test:projects:export`: fresh production build, isolated static server, no development-server reuse or media fixtures. Four acceptance cases passed with real wheel, click and keyboard input, covering forward/reverse expansion, full-row selection, all four CTAs, visible metadata/description/empty states, zero screenshots, mobile/short/reduced fallbacks and Hero/environment readiness and release.
+- The new gate intentionally fails against the old export because its row buttons are missing. Earlier passing tests applied to the completed branch, not the owner's older checkout. Branch/revision handoff and artifact provenance were the missing acceptance step.
+- [Root-cause report, recordings, screenshots and review commands](PROJECTS-INTERACTION-HOTFIX.md). Owner visual acceptance remains pending review of the completed revision; media/content acceptance remains pending. The owner subsequently authorized including this verification tooling in the consolidation into `main`.
 
 ## 7. P03 — Bilingual foundations and responsive desktop adaptation
 
@@ -469,8 +477,12 @@ Selected Projects Phase 02 interaction code reached **TECHNICALLY VERIFIED** on 
 
 Selected Projects Phase 03 final integration and motion polish reached **TECHNICALLY VERIFIED** on 2026-12-06. Scoped fixes, checks, before/after captures, recovered regression evidence and content handoff are recorded in [the Phase 03 report](SELECTED-PROJECTS-PHASE-03.md). This is separate from the portfolio-wide P03 locale/responsive phase. All four projects still need approved screenshots; owner visual acceptance is pending. No deployment was performed.
 
+On 2026-12-07 the owner reported missing expansion and direct row navigation while reviewing `0656296`. Production reproduction confirmed both behaviors in that Phase 01 revision; the completed `124c0af` revision on `work` passed four new fresh-export acceptance cases. An expected-failing negative control rejects the old artifact. [Investigation and evidence](PROJECTS-INTERACTION-HOTFIX.md). Application runtime code is unchanged; no merge or deployment was performed. Owner re-review of the completed revision remains pending.
+
+On 2026-12-07 the owner authorized consolidating all completed implementation and acceptance work into `main`, and requested a single development branch. `main` is the review/development branch going forward; pushing it triggers the existing GitHub Pages deployment workflow. Owner visual and real-media acceptance remain pending. Historical branch references above document the revision mismatch that prompted this change.
+
 Existing repository references (as reported, not reopened by the manager): `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/TECH-STACK.md`, `docs/HOME-REVIEW.md`, `docs/HOME-MOTION-AUDIT.md`, `docs/MOTION-SPEC.md`, prior `docs/ROADMAP.md`, `design/handoff/PHASE-02-REPORT.md`, `src/app/page.tsx`, `src/app/projects/[slug]/page.tsx`, `src/data/projects.ts`, `src/features/experience/`, `src/features/home/PortraitReveal.tsx`, `tests/e2e/`.
 
 Selected Projects Phase 01 also passed 18 checks across Chromium, Firefox, and WebKit against the static export. The sampled scroll cue and project numbers stayed above 4.5:1 at the palette crossover.
 
-**Current status:** Selected Projects Phases 01/02 retained; bounded Phase 03 refinement is technically verified. Real project media, content completion and owner visual acceptance remain pending. The broader portfolio-wide P03 localization phase has not been started by this task. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.
+**Current status:** Selected Projects implementation (`124c0af` and descendants) is technically verified with a fresh production acceptance gate and consolidated for review on `main` at the owner’s request. The 2026-12-07 review failures came from the earlier `0656296` checkout, and review of the completed revision is still required. Real project media, content completion and owner visual acceptance remain pending. The broader portfolio-wide P03 localization phase has not been started by this task. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.

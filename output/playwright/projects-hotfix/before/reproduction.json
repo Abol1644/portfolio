@@ -1,0 +1,37 @@
+{
+  "url": "http://localhost:3002/portfolio/",
+  "mode": "before",
+  "initialURL": "http://localhost:3002/portfolio/",
+  "observations": [
+    {
+      "position": "fixed",
+      "active": "orbit-store",
+      "panels": 0,
+      "buttons": 0,
+      "url": "http://localhost:3002/portfolio/"
+    },
+    {
+      "position": "fixed",
+      "active": "tisheh-manager",
+      "panels": 0,
+      "buttons": 0,
+      "url": "http://localhost:3002/portfolio/"
+    },
+    {
+      "position": "fixed",
+      "active": "janatahrir",
+      "panels": 0,
+      "buttons": 0,
+      "url": "http://localhost:3002/portfolio/"
+    },
+    {
+      "position": "fixed",
+      "active": "codex-cos-team",
+      "panels": 0,
+      "buttons": 0,
+      "url": "http://localhost:3002/portfolio/"
+    }
+  ],
+  "afterRowClickURL": "http://localhost:3002/portfolio/projects/orbit-store/",
+  "rowTag": "a"
+}

@@ -10,8 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "format": "prettier --write package.json postcss.config.mjs \"src/app/{globals.css,layout.tsx,page.tsx}\" \"src/features/**/*.{ts,tsx,css}\" \"docs/*.md\" AGENTS.md vitest.config.mts playwright.config.ts \"tests/**/*.ts\"",
-    "format:check": "prettier --check package.json postcss.config.mjs \"src/app/{globals.css,layout.tsx,page.tsx}\" \"src/features/**/*.{ts,tsx,css}\" \"docs/*.md\" AGENTS.md vitest.config.mts playwright.config.ts \"tests/**/*.ts\""
+    "format": "prettier --write package.json postcss.config.mjs \"src/app/{globals.css,layout.tsx,page.tsx}\" \"src/features/**/*.{ts,tsx,css}\" \"docs/*.md\" AGENTS.md vitest.config.mts playwright.config.ts playwright.projects-export.config.ts \"scripts/*.mjs\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check package.json postcss.config.mjs \"src/app/{globals.css,layout.tsx,page.tsx}\" \"src/features/**/*.{ts,tsx,css}\" \"docs/*.md\" AGENTS.md vitest.config.mts playwright.config.ts playwright.projects-export.config.ts \"scripts/*.mjs\" \"tests/**/*.ts\"",
+    "test:projects:export": "playwright test --config playwright.projects-export.config.ts"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",

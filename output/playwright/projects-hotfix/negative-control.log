@@ -1,0 +1,48 @@
+
+> portfolio@1.0.0 test:projects:export
+> playwright test --config playwright.projects-export.config.ts --grep production wheel --output=test-results/projects-export-negative
+
+
+Running 1 test using 1 worker
+
+(node:4854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/production/projects-acceptance.spec.ts:121:1 › production wheel scrolling, reverse scrolling, entire-row clicks and CTA navigation with zero media (10.4s)
+
+
+  1) tests/production/projects-acceptance.spec.ts:121:1 › production wheel scrolling, reverse scrolling, entire-row clicks and CTA navigation with zero media
+
+    Error: expect(locator).toBeAttached() failed
+
+    Locator: getByRole('button', { name: /Orbit Store/ })
+    Expected: attached
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeAttached" getByRole('button', { name: /Orbit Store/ }) with timeout 5000ms
+      - waiting for getByRole('button', { name: /Orbit Store/ })
+
+
+      101 |     name: new RegExp(projects[index].title),
+      102 |   })
+    > 103 |   await expect(row).toBeAttached()
+          |                     ^
+      104 |   for (let step = 0; step < 60; step++) {
+      105 |     const expanded = (await row.getAttribute('aria-expanded')) === 'true'
+      106 |     const pinned = await page
+        at wheelToProject (/workspace/portfolio/tests/production/projects-acceptance.spec.ts:103:21)
+        at /workspace/portfolio/tests/production/projects-acceptance.spec.ts:148:13
+
+    Error Context: test-results/projects-export-negative/projects-acceptance-produc-6cb73--navigation-with-zero-media/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/projects-export-negative/projects-acceptance-produc-6cb73--navigation-with-zero-media/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/projects-export-negative/projects-acceptance-produc-6cb73--navigation-with-zero-media/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/production/projects-acceptance.spec.ts:121:1 › production wheel scrolling, reverse scrolling, entire-row clicks and CTA navigation with zero media

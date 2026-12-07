@@ -1,0 +1,25 @@
+
+> portfolio@1.0.0 test:projects:export
+> playwright test --config playwright.projects-export.config.ts
+
+[WebServer] (node:5141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5165) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5205) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5206) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5233) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:5246) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/production/projects-acceptance.spec.ts:121:1 › production wheel scrolling, reverse scrolling, entire-row clicks and CTA navigation with zero media (41.5s)
+  ✓  2 tests/production/projects-acceptance.spec.ts:220:3 › production mobile fallback keeps descriptions, metadata, empty state and CTA accessible (9.9s)
+  ✓  3 tests/production/projects-acceptance.spec.ts:220:3 › production short fallback keeps descriptions, metadata, empty state and CTA accessible (10.0s)
+  ✓  4 tests/production/projects-acceptance.spec.ts:220:3 › production reduced fallback keeps descriptions, metadata, empty state and CTA accessible (1.8s)
+
+  4 passed (1.2m)
