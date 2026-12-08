@@ -1,0 +1,24 @@
+Technology Core mark sources
+
+Devicon v2.17.0 — Figma, the four Adobe apps, HTML5, CSS3, JavaScript,
+TypeScript, React, Next.js, Vite, Material UI, Zustand, Supabase, Git,
+GitHub, Vitest, and Playwright. The Zustand artwork was rasterized at 96 px.
+https://github.com/devicons/devicon/tree/v2.17.0/icons
+License: devicon-MIT.txt
+
+HeroUI — symbol extracted from the project's documentation wordmark.
+https://github.com/heroui-inc/heroui/blob/main/apps/docs/components/heroui-logo.tsx
+License: heroui-MIT.txt
+
+TanStack Query — emblem cropped from the project's React Query artwork.
+https://github.com/TanStack/query/blob/main/media/logo-light.png
+License: tanstack-query-MIT.txt
+
+Simple Icons v16.40.0 — GSAP and WebGL marks in display colors.
+https://github.com/simple-icons/simple-icons/tree/16.40.0/icons
+License: simple-icons-CC0.txt
+WebGL and the WebGL logo are trademarks of the Khronos Group Inc.
+
+W3C SVG Logo — distributed under CC BY-SA 4.0, unchanged.
+https://www.w3.org/2009/08/svg-logos.html
+https://creativecommons.org/licenses/by-sa/4.0/

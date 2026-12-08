@@ -4,6 +4,7 @@ import { AmbientEnvironment } from '@/features/home/AmbientEnvironment'
 import { LoadingExperience } from '@/features/experience/LoadingExperience'
 import { ScrollExperience } from '@/features/experience/ScrollExperience'
 import environment from '@/features/home/AmbientEnvironment.module.css'
+import { TechnologyCoreSection } from '@/features/technology-core/TechnologyCoreSection'
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
         <Hero />
       </AmbientEnvironment>
       <ProjectList />
+      <TechnologyCoreSection />
       <section
         className="about-section"
         id="about"

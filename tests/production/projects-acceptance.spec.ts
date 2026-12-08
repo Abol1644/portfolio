@@ -153,7 +153,19 @@ test('production wheel scrolling, reverse scrolling, entire-row clicks and CTA n
       )
       await capture(`forward-${projects[index].slug}`)
     }
-    await page.mouse.wheel(0, 1700)
+    // Toolkit now sits between Projects and About; retain the About/release
+    // assertions while traversing the actual intervening content with wheel input.
+    for (let step = 0; step < 40; step++) {
+      if (
+        await page.locator('#about h2').evaluate((node) => {
+          const box = node.getBoundingClientRect()
+          return box.top >= 0 && box.bottom <= innerHeight
+        })
+      )
+        break
+      await page.mouse.wheel(0, 180)
+      await page.waitForTimeout(70)
+    }
     await expect(page.locator('#about h2')).toBeInViewport()
     await expect(page.locator('[data-projects-surface]')).toHaveCSS(
       'opacity',

@@ -54,7 +54,8 @@ export function createProjectsScene(
   gsap: typeof Gsap,
   scenes: ReturnType<typeof createHomeScenes>,
   initialHash: string,
-  setScroll = (top: number) => window.scrollTo({ top, behavior: 'instant' }),
+  setScroll: (top: number, refresh?: boolean) => void = (top) =>
+    window.scrollTo({ top, behavior: 'instant' }),
 ) {
   const main = document.querySelector<HTMLElement>('main')
   const hero = main?.querySelector('#home')
@@ -63,6 +64,7 @@ export function createProjectsScene(
   const track = main?.querySelector<HTMLElement>('[data-projects-track]')
   const section = track?.querySelector<HTMLElement>('#projects')
   const about = main?.querySelector<HTMLElement>('#about')
+  const toolkit = main?.querySelector<HTMLElement>('#technology-core')
   const [heading, ...rows] =
     section?.querySelectorAll('[data-projects-reveal]') ?? []
   if (
@@ -84,6 +86,11 @@ export function createProjectsScene(
   const aboutTop = about.getBoundingClientRect().top
   const preserveAboutAnchor =
     location.hash === '#about' && aboutTop < window.innerHeight
+  const toolkitTop = toolkit?.getBoundingClientRect().top
+  const preserveToolkitAnchor =
+    location.hash === '#technology-core' &&
+    toolkitTop !== undefined &&
+    toolkitTop < window.innerHeight
   const context = gsap.context(() => {}, main)
   let navigation: ReturnType<typeof gsap.to> | undefined
   let expectedScroll: number | undefined
@@ -132,6 +139,7 @@ export function createProjectsScene(
     delete main.dataset.projectsScene
     delete main.dataset.projectsCovered
     delete main.dataset.projectsTone
+    delete main.dataset.projectsRestored
     track.classList.remove('pin-spacer', 'pin-spacer-home:projects-pin')
     publishActiveProject(null)
   }
@@ -215,6 +223,10 @@ export function createProjectsScene(
         const exited = clamp(0, 1, normalize(pin.end, scene.end, scroll))
         const cover = clamp(0, 1, normalize(surfaceStart, surfaceEnd, entered))
         const opacity = cover * (1 - exited)
+        // Full exit, not the earlier text-polarity switch, owns the handoff.
+        const restored = String(exited === 1)
+        if (main.dataset.projectsRestored !== restored)
+          main.dataset.projectsRestored = restored
 
         arrival.progress(entered)
         main.toggleAttribute('data-projects-covered', entered >= surfaceEnd)
@@ -263,9 +275,15 @@ export function createProjectsScene(
         section.scrollIntoView({ behavior: 'instant' })
       } else if (initialHash === '#about') {
         about.scrollIntoView({ behavior: 'instant' })
+      } else if (initialHash === '#technology-core') {
+        if (toolkit)
+          setScroll(window.scrollY + toolkit.getBoundingClientRect().top, true)
       } else if (preserveAboutAnchor) {
         const shift = about.getBoundingClientRect().top - aboutTop
         window.scrollTo({ top: window.scrollY + shift, behavior: 'instant' })
+      } else if (preserveToolkitAnchor && toolkit && toolkitTop !== undefined) {
+        const shift = toolkit.getBoundingClientRect().top - toolkitTop
+        setScroll(window.scrollY + shift, true)
       }
       render(sequence)
     })

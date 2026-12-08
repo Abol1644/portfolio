@@ -204,6 +204,14 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 - The new gate intentionally fails against the old export because its row buttons are missing. Earlier passing tests applied to the completed branch, not the owner's older checkout. Branch/revision handoff and artifact provenance were the missing acceptance step.
 - [Root-cause report, recordings, screenshots and review commands](PROJECTS-INTERACTION-HOTFIX.md). Owner visual acceptance remains pending review of the completed revision; media/content acceptance remains pending. The owner subsequently authorized including this verification tooling in the consolidation into `main`.
 
+### Technology Core — Stage 01 audit and content (2026-12-08)
+
+- **Stage 01 complete.** The verified short-list implementation was recovered from the earlier Cloud workspace and integrated into `main`. Technology Core sits between Selected Projects and About and uses the existing Projects restoration handoff.
+- The approved 26 technologies have practical descriptions and local marks. The three orbits contain 5 Design, 12 Engineering and 9 Motion & Workflow nodes. GSAP + ScrollTrigger and WebGL / GLSL each share a node. Lenis continues to support the existing scroll preview and is excluded from the display.
+- Canvas 2D and Codex use text marks. Sources and license notices ship with the static export. The section uses the existing English content model while the portfolio-wide language foundation remains pending. [Asset sources and licenses](../public/licenses/technology-marks.txt)
+- Chromium production verification under `/portfolio/` covered the inventory and logo requests, responsive clearance, hover, keyboard and touch inspection, static fallbacks, and the forward and reverse Projects handoff in both native and Lenis modes. Local desktop, mobile and paused-orbit captures are in `test-results/technology-core/`.
+- **Stage 02 pending.** Visual and motion refinement remains a separate pass, including the compact inspection layout and owner visual review.
+
 ## 7. P03 — Bilingual foundations and responsive desktop adaptation
 
 ### P03-A — Locale contract and static-export design (planning only)

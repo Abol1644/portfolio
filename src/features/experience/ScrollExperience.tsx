@@ -44,6 +44,23 @@ export function ScrollExperience() {
           let tick: ((time: number) => void) | undefined
           let unsubscribe: (() => void) | undefined
           let restoreScene: (() => void) | undefined
+          const wantsToolkitAnchor =
+            current === 1 && location.hash === '#technology-core'
+          let pendingToolkitAnchor = wantsToolkitAnchor
+          const cancelToolkitAnchor = () => {
+            pendingToolkitAnchor = false
+          }
+          if (wantsToolkitAnchor) {
+            for (const event of [
+              'wheel',
+              'touchstart',
+              'pointerdown',
+              'keydown',
+            ])
+              window.addEventListener(event, cancelToolkitAnchor, {
+                passive: true,
+              })
+          }
           const scenes = createHomeScenes(ScrollTrigger)
           const refresh = () => {
             if (!active || frame) return
@@ -52,6 +69,24 @@ export function ScrollExperience() {
               if (!active) return
               lenis?.resize()
               ScrollTrigger.refresh()
+              // Refresh restores its recorded scroll position. Settle a direct
+              // Toolkit anchor once after intro/font layout, using the same
+              // scroll owner. Any user input cancels this final correction.
+              if (
+                pendingToolkitAnchor &&
+                !['boot', 'waiting', 'intro'].includes(root.dataset.intro ?? '')
+              ) {
+                pendingToolkitAnchor = false
+                const toolkit = document.getElementById('technology-core')
+                if (toolkit) {
+                  const top =
+                    window.scrollY + toolkit.getBoundingClientRect().top
+                  if (lenis)
+                    lenis.scrollTo(top, { immediate: true, force: true })
+                  else window.scrollTo({ top, behavior: 'instant' })
+                  ScrollTrigger.update()
+                }
+              }
             })
           }
           const cleanup = () => {
@@ -59,6 +94,13 @@ export function ScrollExperience() {
             active = false
             cancelAnimationFrame(frame)
             observer?.disconnect()
+            for (const event of [
+              'wheel',
+              'touchstart',
+              'pointerdown',
+              'keydown',
+            ])
+              window.removeEventListener(event, cancelToolkitAnchor)
             window.removeEventListener('load', refresh)
             if (tick) gsap.ticker.remove(tick)
             unsubscribe?.()
@@ -102,8 +144,12 @@ export function ScrollExperience() {
                 scenes,
                 current === 1 ? location.hash : '',
                 lenis
-                  ? (top) =>
+                  ? (top, refresh) => {
+                      // New section anchors follow pin creation, which changes
+                      // Lenis's scroll limit. Row navigation needs no resize.
+                      if (refresh) lenis?.resize()
                       lenis?.scrollTo(top, { immediate: true, force: true })
+                    }
                   : undefined,
               )
             }
@@ -115,7 +161,7 @@ export function ScrollExperience() {
               const state = root.dataset.intro ?? ''
               if (['boot', 'waiting', 'intro'].includes(state)) return false
               observer?.disconnect()
-              if (state !== 'failed') {
+              if (wantsLight && state !== 'failed') {
                 try {
                   restoreScene = createLightTransition(gsap, scenes)
                 } catch {
@@ -125,7 +171,7 @@ export function ScrollExperience() {
               refresh()
               return true
             }
-            if (wantsLight && !finishIntro()) {
+            if ((wantsLight || wantsToolkitAnchor) && !finishIntro()) {
               observer = new MutationObserver(() => {
                 finishIntro()
               })
