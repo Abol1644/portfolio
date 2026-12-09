@@ -6,6 +6,7 @@ import OpenInFull from '@mui/icons-material/OpenInFull'
 import ArrowBack from '@mui/icons-material/ArrowBack'
 import ArrowForward from '@mui/icons-material/ArrowForward'
 import Close from '@mui/icons-material/Close'
+import { StudyArtboard } from './StudyArtboard'
 import {
   labels,
   numberLabel,
@@ -18,18 +19,23 @@ import styles from './ProjectShowcase.module.css'
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
+type ViewerImage = {
+  src: string | Media['image']
+  caption: string
+  alt: string
+}
+type ViewerSelection = { images: ViewerImage[]; index: number }
+
 function Viewer({
-  media,
+  images,
   index,
   onDismiss,
-}: {
-  media: Media[]
-  index: number
+}: ViewerSelection & {
   onDismiss: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [active, setActive] = useState(index)
-  const selected = media[active]
+  const selected = images[active]
   useLayoutEffect(() => {
     const viewer = dialog.current!
     viewer.showModal()
@@ -53,7 +59,7 @@ function Viewer({
     }).onfinish = close
   }
   function move(delta: number) {
-    setActive((i) => (i + delta + media.length) % media.length)
+    setActive((i) => (i + delta + images.length) % images.length)
   }
   function keys(event: KeyboardEvent<HTMLDialogElement>) {
     if (event.key === 'Tab') {
@@ -84,24 +90,36 @@ function Viewer({
       }}
     >
       <header>
-        <h2 id="viewer-title">{selected.label}</h2>
+        <h2 id="viewer-title">{selected.caption}</h2>
         <button aria-label={labels.close} onClick={dismiss}>
           <Close />
         </button>
       </header>
-      <Image
-        key={selected.image.src}
-        src={selected.image}
-        alt={selected.alt}
-        loading="eager"
-      />
-      {media.length > 1 && (
+      {typeof selected.src === 'string' ? (
+        <figure className={styles.viewerMedia}>
+          <Image
+            key={active}
+            src={selected.src}
+            alt={selected.alt}
+            loading="eager"
+            fill
+          />
+        </figure>
+      ) : (
+        <Image
+          key={active}
+          src={selected.src}
+          alt={selected.alt}
+          loading="eager"
+        />
+      )}
+      {images.length > 1 && (
         <div>
           <button aria-label={labels.previousImage} onClick={() => move(-1)}>
             <ArrowBack />
           </button>
           <span role="status">
-            {active + 1} / {media.length}
+            {active + 1} / {images.length}
           </span>
           <button aria-label={labels.nextImage} onClick={() => move(1)}>
             <ArrowForward />
@@ -121,7 +139,7 @@ function Visual({
   visual: Topic['visual']
   media: Media[]
   description: string
-  inspect: (index: number, button: HTMLButtonElement) => void
+  inspect: (selection: ViewerSelection, button: HTMLButtonElement) => void
 }) {
   if (visual.kind === 'screens')
     return (
@@ -138,7 +156,19 @@ function Visual({
               className={styles.preview}
               aria-label={labels.inspect(item.label)}
               aria-haspopup="dialog"
-              onClick={(e) => inspect(i, e.currentTarget)}
+              onClick={(e) =>
+                inspect(
+                  {
+                    index: i,
+                    images: media.map(({ image, label, alt }) => ({
+                      src: image,
+                      caption: label,
+                      alt,
+                    })),
+                  },
+                  e.currentTarget,
+                )
+              }
             >
               <Image src={item.preview} alt={item.alt} loading="eager" />
               <span>
@@ -180,6 +210,20 @@ function Visual({
         ))}
       </div>
     )
+  if (visual.kind === 'study')
+    return (
+      <StudyArtboard
+        visual={visual}
+        inspect={(event) => {
+          const { src, alt, caption, format } = visual.media
+          if (src && format !== 'video')
+            inspect(
+              { index: 0, images: [{ src, alt, caption }] },
+              event.currentTarget,
+            )
+        }}
+      />
+    )
   return (
     <div className={styles.brief}>
       <p>{description}</p>
@@ -202,7 +246,7 @@ export function ProjectShowcase({
   const { topics, media = [] } = presentation
   const [selection, setSelection] = useState({ index: 0, animated: false })
   const active = selection.index
-  const [selected, setSelected] = useState<number | null>(null)
+  const [selected, setSelected] = useState<ViewerSelection | null>(null)
   const container = useRef<HTMLElement>(null)
   const frame = useRef<HTMLDivElement>(null)
   const outgoing = useRef<Animation | null>(null)
@@ -328,7 +372,11 @@ export function ProjectShowcase({
             <h2 id="inspector-title">{labels.inspector}</h2>
             <span>{topic.caption}</span>
           </div>
-          <div className={styles.frame} ref={frame}>
+          <div
+            className={styles.frame}
+            ref={frame}
+            data-study-frame={topic.visual.kind === 'study' || undefined}
+          >
             <div
               className={styles.visual}
               key={topic.title}
@@ -338,9 +386,9 @@ export function ProjectShowcase({
                 visual={topic.visual}
                 media={media}
                 description={project.description}
-                inspect={(index, button) => {
+                inspect={(mediaSelection, button) => {
                   opener.current = button
-                  setSelected(index)
+                  setSelected(mediaSelection)
                 }}
               />
             </div>
@@ -359,8 +407,7 @@ export function ProjectShowcase({
       </div>
       {selected !== null && (
         <Viewer
-          index={selected}
-          media={media}
+          {...selected}
           onDismiss={() => {
             setSelected(null)
             opener.current?.focus({ preventScroll: true })

@@ -10,7 +10,7 @@
 **Release target:** Portfolio V1 public launch  
 **Current gate:** P00 — protect and verify baseline
 
-**Selected Projects:** Phases 01/02 and bounded Phase 03 implementation are technically verified (`124c0af` and descendants). The owner authorized consolidation into `main` on 2026-12-07, including the production acceptance gate and evidence. Use `main` for review and ongoing development. The Stage 01 Project Workspace awaits owner visual and performance acceptance. The portfolio-wide P03 localization phase is separate.
+**Selected Projects:** Phases 01/02 and bounded Phase 03 implementation are technically verified (`124c0af` and descendants). The owner authorized consolidation into `main` on 2026-12-07, including the production acceptance gate and evidence. Use `main` for review and ongoing development. The owner accepted the Stage 01 Project Workspace. Stage 02 integrates the three dedicated presentations and awaits owner acceptance. The portfolio-wide P03 localization phase is separate.
 
 > This is the execution plan reflecting the eight owner-approved product decisions of 2026-12-05, not authorization to implement all phases. The owner approves creative/product decisions and publication; the manager authorizes one bounded worker task at a time. The 2026-12-05 read-only Codex audit is the factual baseline. All future completion claims require evidence. No fresh repository tests were performed in preparing this document.
 
@@ -72,8 +72,9 @@ V1 is a bilingual English/Persian static portfolio on GitHub Pages, preserving a
 | `/portfolio/projects/tisheh-manager/` | Tisheh Manager case study                                           |
 | `/portfolio/projects/janatahrir/`     | Jana Tahrir case study                                              |
 | `/portfolio/projects/codex-cos-team/` | Codex COS Team case study                                           |
+| `/portfolio/projects/motion-agency/`  | Motion Agency engineering showcase                                  |
 
-Retain current slugs and public links unless the owner explicitly approves a migration. Project records live in `src/data/projects.ts`; current routes are generated via `generateStaticParams`.
+Retain current slugs and public links unless the owner explicitly approves a migration. Home records live in `src/data/projects.ts`. The workspace roster reuses those records and adds Motion Agency. Its routes are generated via `generateStaticParams`.
 
 **Proposed locale routing (D16; not yet approved):** preserve existing English URLs, add `/portfolio/fa/` and `/portfolio/fa/projects/<slug>/` for Persian. Generate all localized pages statically; no server middleware, request-time locale redirects, cookies or backend required. Confirm default language, path convention and switch behavior before implementation. Each locale must have the correct document `lang` and `dir`, share the same content structure and support direct loads/refreshes on GitHub Pages. Review locale-specific metadata, canonical and reciprocal alternate-language URLs during P07.
 
@@ -278,7 +279,15 @@ Design and implement approved work cards and a reusable, visually led detail lay
 - A persistent Next.js layout now serves all four project routes. It provides the project explorer, ordered navigation and responsive DOM artboard. Orbit Store has five interactive topics with optimized previews and a fullscreen image viewer. The other routes show concise briefs drawn from repository records.
 - Motion is event-driven. It covers entering the workspace, switching projects or topics and opening the explorer. The camera, pan, zoom and fit controls have been removed.
 - The final production Chromium trace at 4× CPU slowdown measured 1.84 s from cold navigation through the entrance, 597–744 ms per sampled project switch, 482 ms for topic switching and 319 ms for closing the desktop drawer. These timings include browser and route handling. Cold entry had a 176 ms long task, and one project switch had a 51 ms long task. The trace recorded zero dropped begin-frame events. The two-second idle sample recorded zero long tasks, layout, paint or presented frames.
-- Owner visual and performance acceptance remains pending. Stage 02 covers the remaining dedicated presentations.
+- The owner accepted the Stage 01 Project Workspace before Stage 02 began.
+
+#### Dedicated Project Pages — Stage 02 Project Rollout (2026-12-09)
+
+- Implemented five-topic presentations for Tisheh Manager, Motion Agency and Jana Tahrir in the persistent workspace. Motion Agency has a dedicated route in the Project Explorer. The original four routes and Home roster are preserved.
+- No approved media for the three Stage 02 projects was found in the repository. The artboards reserve aspect ratios and explicitly label temporary desktop, mobile, diagram, brand and demo slots. The Orbit Store artboard continues to use its supplied screenshots and brand artwork.
+- Tisheh Manager needs dashboard, warehouse and workflow/architecture media. Motion Agency needs agent, pipeline and runtime diagrams and demo/output files. Jana Tahrir needs brand, storefront, product catalog and mobile imagery as well as approved contribution details and supporting material.
+- Replace a slot through `src/features/project-showcase/projectPresentations.ts`. Set its `src` to an approved static import or a public URL prefixed with `/portfolio/`, and update the alternative text and caption for that asset. Keep the slot's aspect ratio for stable layout. Demo slots accept video URLs.
+- Stage 02 owner visual and content acceptance is pending. Publication and bilingual rollout remain separate.
 
 **Gate G04:** Owner accepts work section and pilot layout; static route navigation/direct refresh works; remaining project authoring is data/content-led rather than bespoke code duplication.
 
@@ -521,4 +530,4 @@ Existing repository references (as reported, not reopened by the manager): `AGEN
 
 Selected Projects Phase 01 also passed 18 checks across Chromium, Firefox, and WebKit against the static export. The sampled scroll cue and project numbers stayed above 4.5:1 at the palette crossover.
 
-**Current status:** Selected Projects implementation (`124c0af` and descendants) is technically verified and consolidated for review on `main` at the owner’s request. Professional Experience has final owner acceptance. Dedicated Project Pages Stage 01 uses the supplied Orbit Store media and is ready for visual acceptance. The remaining project showcases and portfolio-wide P03 localization are future work. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.
+**Current status:** Selected Projects implementation (`124c0af` and descendants) is technically verified and consolidated for review on `main` at the owner’s request. Professional Experience and the Stage 01 Project Workspace have owner acceptance. Stage 02 has implemented the three dedicated presentations with temporary media and is ready for owner review. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.

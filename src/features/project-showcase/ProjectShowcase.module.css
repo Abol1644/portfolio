@@ -379,6 +379,16 @@
   position: absolute;
   inset: 0;
 }
+.frame[data-study-frame] {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+.frame[data-study-frame] .visual {
+  position: relative;
+}
+.project:has([data-study-frame]) .note {
+  --note-in-filter: none;
+}
 .project[data-topic-motion] .visual {
   animation: visualIn 0.235s var(--ease) backwards;
 }
@@ -562,6 +572,12 @@
   flex: 1;
   object-fit: contain;
 }
+.viewerMedia {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+}
 .viewer h2 {
   font-size: 0.95rem;
   font-weight: 500;
@@ -615,7 +631,7 @@
   from {
     transform: translateY(8px);
     opacity: 0;
-    filter: blur(3px);
+    filter: var(--note-in-filter, blur(3px));
   }
 }
 @media (hover: hover) {

@@ -1,13 +1,34 @@
 import type { StaticImageData } from 'next/image'
-import type { projects } from '@/data/projects'
+import type { workspaceProjects } from './workspaceProjects'
 
-export type Project = (typeof projects)[number]
+export type Project = (typeof workspaceProjects)[number]
 export type Media = {
   image: StaticImageData
   preview: StaticImageData
   label: string
   alt: string
 }
+
+export type ProjectMedia = {
+  alt: string
+  caption: string
+  aspectRatio: number
+  placeholderLabel: string
+  placeholderType: 'desktop' | 'mobile' | 'diagram' | 'brand' | 'demo'
+  accent?: string
+} & (
+  | { src: string | StaticImageData | null; format?: 'image' }
+  | { src: string | null; format: 'video' }
+)
+
+export type StudyVisual = {
+  kind: 'study'
+  layout: 'operations' | 'flow' | 'commerce'
+  heading: string
+  details: { title: string; text: string }[]
+  media: ProjectMedia
+}
+
 export type Topic = {
   title: string
   caption: string
@@ -26,57 +47,13 @@ export type Topic = {
         highlights: { title: string; text: string }[]
       }
     | { kind: 'brief'; items: string[] }
+    | StudyVisual
 }
 export type Presentation = {
   category?: string
   scope?: string
   media?: Media[]
   topics: Topic[]
-}
-
-export const projectBriefs: Record<
-  Exclude<Project['slug'], 'orbit-store'>,
-  Presentation
-> = {
-  'tisheh-manager': {
-    topics: [
-      {
-        title: 'Overview',
-        caption: 'Construction management',
-        note: 'The application uses a Persian right-to-left interface.',
-        visual: {
-          kind: 'brief',
-          items: ['Sales', 'Orders', 'Warehouses', 'Distribution'],
-        },
-      },
-    ],
-  },
-  janatahrir: {
-    topics: [
-      {
-        title: 'Overview',
-        caption: 'Catalog and pricing',
-        note: 'Pricing tools support product price audits and comparisons.',
-        visual: {
-          kind: 'brief',
-          items: ['Product catalog', 'Price auditing', 'Price comparison'],
-        },
-      },
-    ],
-  },
-  'codex-cos-team': {
-    topics: [
-      {
-        title: 'Overview',
-        caption: 'Local MCP server',
-        note: 'The server coordinates work through Chat On Steroids.',
-        visual: {
-          kind: 'brief',
-          items: ['Coding tasks', 'Owner approvals', 'Independent reviews'],
-        },
-      },
-    ],
-  },
 }
 
 export const labels = {

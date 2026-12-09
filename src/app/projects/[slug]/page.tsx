@@ -1,18 +1,20 @@
 import { notFound } from 'next/navigation'
-import { projects } from '@/data/projects'
 import { ProjectShowcase } from '@/features/project-showcase/ProjectShowcase'
 import { orbitStore } from '@/features/project-showcase/orbitStore'
-import { projectBriefs } from '@/features/project-showcase/presentation'
+import { projectPresentations } from '@/features/project-showcase/projectPresentations'
+import { workspaceProjects } from '@/features/project-showcase/workspaceProjects'
 
 type ProjectPageProps = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }))
+  return workspaceProjects.map(({ slug }) => ({ slug }))
 }
 
 async function currentProject({ params }: ProjectPageProps) {
   const { slug } = await params
-  return projects.find((project) => project.slug === slug) ?? notFound()
+  return (
+    workspaceProjects.find((project) => project.slug === slug) ?? notFound()
+  )
 }
 
 export async function generateMetadata(props: ProjectPageProps) {
@@ -32,7 +34,7 @@ export default async function ProjectPage(props: ProjectPageProps) {
       presentation={
         project.slug === 'orbit-store'
           ? orbitStore
-          : projectBriefs[project.slug]
+          : projectPresentations[project.slug]
       }
     />
   )

@@ -15,8 +15,8 @@ import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined'
 import FolderOutlined from '@mui/icons-material/FolderOutlined'
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown'
 import Close from '@mui/icons-material/Close'
-import { projects } from '@/data/projects'
 import { labels, numberLabel } from './presentation'
+import { workspaceProjects as projects } from './workspaceProjects'
 import styles from './ProjectShowcase.module.css'
 
 const compact = '(max-width: 960px)'
@@ -69,7 +69,11 @@ export function Workspace({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!mobileOpen) return
-    drawer.current?.querySelector<HTMLElement>('[aria-current="page"]')?.focus()
+    const focusTimer = window.setTimeout(() => {
+      drawer.current
+        ?.querySelector<HTMLElement>('[aria-current="page"]')
+        ?.focus()
+    }, 250)
     function keys(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setMobileOpen(false)
@@ -91,7 +95,10 @@ export function Workspace({ children }: { children: ReactNode }) {
       }
     }
     document.addEventListener('keydown', keys)
-    return () => document.removeEventListener('keydown', keys)
+    return () => {
+      window.clearTimeout(focusTimer)
+      document.removeEventListener('keydown', keys)
+    }
   }, [mobileOpen])
 
   function navigate(index: number) {
