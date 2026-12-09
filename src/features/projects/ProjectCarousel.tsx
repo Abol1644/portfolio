@@ -36,6 +36,7 @@ export function ProjectCarousel({
   copy?: CarouselCopy
 }) {
   const { locale } = useLocale()
+  const numberFormat = new Intl.NumberFormat(locale)
   // The accordion keeps each instance mounted, preserving its selection this visit.
   const [selected, setSelected] = useState(0)
   const active = Math.min(selected, Math.max(0, images.length - 1))
@@ -93,6 +94,7 @@ export function ProjectCarousel({
       className={styles.carousel}
       ref={root}
       role="region"
+      dir={locale === 'fa' ? 'rtl' : 'ltr'}
       aria-roledescription={locale === 'fa' ? 'چرخ‌وفلک تصاویر' : 'carousel'}
       aria-label={`${label} — ${copy.gallery}`}
       data-project-carousel
@@ -168,8 +170,8 @@ export function ProjectCarousel({
               key={image.src}
               data-carousel-slide
               role="group"
-              aria-roledescription="slide"
-              aria-label={`${copy.image} ${index + 1} ${copy.of} ${images.length}`}
+              aria-roledescription={locale === 'fa' ? 'اسلاید' : 'slide'}
+              aria-label={`${copy.image} ${numberFormat.format(index + 1)} ${copy.of} ${numberFormat.format(images.length)}`}
               aria-hidden={index !== active}
               style={{ zIndex: images.length - index }}
             >
@@ -196,7 +198,7 @@ export function ProjectCarousel({
             onClick={() => go(active - 1)}
           >
             <span className={styles.arrow} aria-hidden="true">
-              ←
+              {locale === 'fa' ? '→' : '←'}
             </span>
           </button>
           <div className={styles.indicators}>
@@ -204,7 +206,7 @@ export function ProjectCarousel({
               <button
                 type="button"
                 key={image.src}
-                aria-label={`${copy.image} ${index + 1} ${copy.of} ${images.length}`}
+                aria-label={`${copy.image} ${numberFormat.format(index + 1)} ${copy.of} ${numberFormat.format(images.length)}`}
                 aria-pressed={index === active}
                 onClick={() => go(index)}
               >
@@ -218,14 +220,15 @@ export function ProjectCarousel({
             onClick={() => go(active + 1)}
           >
             <span className={styles.arrow} aria-hidden="true">
-              →
+              {locale === 'fa' ? '←' : '→'}
             </span>
           </button>
         </div>
       )}
       {images.length > 0 && (
         <span className={styles.status} aria-live="polite" aria-atomic="true">
-          {copy.image} {active + 1} {copy.of} {images.length}
+          {copy.image} {numberFormat.format(active + 1)} {copy.of}{' '}
+          {numberFormat.format(images.length)}
         </span>
       )}
     </div>

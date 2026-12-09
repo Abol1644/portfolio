@@ -5,7 +5,8 @@ import { interfaceFa } from './interface.fa'
 import {
   createContext,
   useContext,
-  useEffect,
+  useLayoutEffect,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
@@ -17,23 +18,40 @@ const LocaleContext = createContext<{
 }>({ locale: 'en', setLocale: () => {} })
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, update] = useState<Locale>('en')
-  useEffect(() => {
-    try {
-      if (localStorage.getItem('portfolio-locale') === 'fa') {
-        window.dispatchEvent(new Event('portfolio-locale-changing'))
-        queueMicrotask(() => update('fa'))
-      }
-    } catch {}
-  }, [])
-  useEffect(() => {
-    document.documentElement.lang = locale
-    document.documentElement.dir = locale === 'fa' ? 'rtl' : 'ltr'
+  const preferredLocale = useRef<Locale | null>(null)
+  const pendingScroll = useRef<number | null>(null)
+  useLayoutEffect(() => {
+    if (preferredLocale.current === null) {
+      let saved: Locale = 'en'
+      try {
+        if (localStorage.getItem('portfolio-locale') === 'fa') saved = 'fa'
+      } catch {}
+      preferredLocale.current = saved
+    }
+    const next = preferredLocale.current
+    document.documentElement.lang = next
+    document.documentElement.dir = next === 'fa' ? 'rtl' : 'ltr'
+    if (next !== locale) {
+      window.dispatchEvent(new Event('portfolio-locale-changing'))
+      update(next)
+    }
+    if (pendingScroll.current !== null) {
+      const top = pendingScroll.current
+      pendingScroll.current = null
+      if (Math.abs(window.scrollY - top) > 1)
+        window.scrollTo({ top, behavior: 'instant' })
+    }
   }, [locale])
   function setLocale(next: Locale) {
+    if (next === locale) return
+    pendingScroll.current = window.scrollY
+    preferredLocale.current = next
     window.dispatchEvent(new Event('portfolio-locale-changing'))
     try {
       localStorage.setItem('portfolio-locale', next)
     } catch {}
+    document.documentElement.lang = next
+    document.documentElement.dir = next === 'fa' ? 'rtl' : 'ltr'
     update(next)
   }
   return (

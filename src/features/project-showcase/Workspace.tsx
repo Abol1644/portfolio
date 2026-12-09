@@ -178,18 +178,12 @@ export function Workspace({ children }: { children: ReactNode }) {
   return (
     <div
       className={styles.workspace}
+      dir={locale === 'fa' ? 'rtl' : 'ltr'}
       data-workspace
       data-collapsed={collapsed || undefined}
       data-open={mobileOpen || undefined}
     >
       <header className={styles.bar}>
-        <Link href="/" prefetch={false} className={styles.home}>
-          <ArrowBack aria-hidden="true" />
-          {labels.home}
-        </Link>
-        <span className={styles.brand}>
-          {labels.workspace} <LanguageSwitch />
-        </span>
         <button
           ref={toggle}
           type="button"
@@ -206,6 +200,17 @@ export function Workspace({ children }: { children: ReactNode }) {
             {locale === 'fa' ? interfaceFa.visible.Explorer : 'Explorer'}
           </span>
         </button>
+        <span className={styles.brand}>
+          {labels.workspace} <LanguageSwitch />
+        </span>
+        <Link href="/" prefetch={false} className={styles.home}>
+          {locale === 'fa' ? (
+            <ArrowForward aria-hidden="true" />
+          ) : (
+            <ArrowBack aria-hidden="true" />
+          )}
+          {labels.home}
+        </Link>
       </header>
       {mobileOpen && (
         <button
@@ -267,7 +272,8 @@ export function Workspace({ children }: { children: ReactNode }) {
               {locale === 'fa' ? interfaceFa.visible.Navigation : 'Navigation'}
             </span>
             <span>
-              <b>{numberLabel(current + 1)}</b> / {numberLabel(projects.length)}
+              <b>{numberLabel(current + 1, locale)}</b> /{' '}
+              {numberLabel(projects.length, locale)}
             </span>
           </div>
           <div className={styles.track}>
@@ -278,8 +284,16 @@ export function Workspace({ children }: { children: ReactNode }) {
             />
           </div>
           <div className={styles.arrows}>
-            {projectLink(current - 1, <ArrowBack />, labels.previous)}
-            {projectLink(current + 1, <ArrowForward />, labels.next)}
+            {projectLink(
+              current - 1,
+              locale === 'fa' ? <ArrowForward /> : <ArrowBack />,
+              labels.previous,
+            )}
+            {projectLink(
+              current + 1,
+              locale === 'fa' ? <ArrowBack /> : <ArrowForward />,
+              labels.next,
+            )}
           </div>
         </nav>
       </aside>

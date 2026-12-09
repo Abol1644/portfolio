@@ -22,6 +22,9 @@ const serverSnapshot = () => null
 export function ProjectList() {
   const { locale } = useLocale()
   const fa = locale === 'fa'
+  const projectNumber = new Intl.NumberFormat(locale, {
+    minimumIntegerDigits: 2,
+  })
   const active = useSyncExternalStore(
     subscribeToActiveProject,
     getActiveProject,
@@ -112,6 +115,7 @@ export function ProjectList() {
         ref={root}
         className={styles.section}
         id="projects"
+        dir={fa ? 'rtl' : 'ltr'}
         aria-labelledby="projects-title"
       >
         <div className={styles.content}>
@@ -143,7 +147,7 @@ export function ProjectList() {
                       onClick={() => selectProject(project.slug)}
                     >
                       <span className={styles.number}>
-                        {String(index + 1).padStart(2, '0')}
+                        {projectNumber.format(index + 1)}
                       </span>
                       <span className={styles.title}>{project.title}</span>
                       <ArrowOutwardIcon

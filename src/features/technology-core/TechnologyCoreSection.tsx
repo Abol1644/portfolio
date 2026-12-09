@@ -27,6 +27,7 @@ export function TechnologyCoreSection() {
     <section
       id="technology-core"
       className={styles.section}
+      dir={locale === 'fa' ? 'rtl' : 'ltr'}
       aria-labelledby="technology-core-title"
     >
       <div className={styles.heading} data-toolkit-enter>

@@ -76,7 +76,7 @@ V1 is a bilingual English/Persian static portfolio on GitHub Pages, preserving a
 
 Retain current slugs and public links unless the owner explicitly approves a migration. Home records live in `src/data/projects.ts`. The workspace roster reuses those records and adds Motion Agency. Its routes are generated via `generateStaticParams`.
 
-**Proposed locale routing (D16; not yet approved):** preserve existing English URLs, add `/portfolio/fa/` and `/portfolio/fa/projects/<slug>/` for Persian. Generate all localized pages statically; no server middleware, request-time locale redirects, cookies or backend required. Confirm default language, path convention and switch behavior before implementation. Each locale must have the correct document `lang` and `dir`, share the same content structure and support direct loads/refreshes on GitHub Pages. Review locale-specific metadata, canonical and reciprocal alternate-language URLs during P07.
+**Locale contract (D16, confirmed 2026-12-09):** keep the existing Home and five project URLs for both languages, default to English, and switch between typed English/Persian content locally with a persisted preference. No separate `/fa/` routes, middleware, cookies, or backend. Update document language/direction and browser metadata after hydration. The static export and no-JavaScript content remain English, and independent Persian search indexing is outside this contract; do not generate alternate-language URLs for routes that do not exist.
 
 ## 3. Delivery map
 
@@ -85,7 +85,7 @@ Retain current slugs and public links unless the owner explicitly approves a mig
 | P00   | Protected baseline + fresh verification                        | Audit                                                         | READY       |
 | P01   | Visual decisions + desktop intro/artwork/navigation acceptance | P00                                                           | NOT STARTED |
 | P02   | Scroll transition and complete desktop Home interaction        | P01                                                           | PARTIAL     |
-| P03   | Bilingual foundations + responsive desktop adaptation          | P02 behavior decisions; locale contract approval              | NOT STARTED |
+| P03   | Bilingual foundations + responsive desktop adaptation          | P02 behavior decisions; locale contract approval              | PARTIAL     |
 | P04   | Selected work and reusable visual showcase system              | P03 locale/responsive foundations; approved content structure | PARTIAL     |
 | P05   | Four complete bilingual visual showcases                       | P04; approved evidence/media                                  | NOT STARTED |
 | P06   | About, contact, résumé and integrated navigation               | P03; owner content; P04 links                                 | NOT STARTED |
@@ -255,7 +255,7 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 - Keep touch-first navigation and visible CTAs; the portrait-art hover reveal is decorative and desktop-only. Use native scrolling and restrained motion where needed for usability and performance; preserve desktop behavior.
 - Verify no horizontal overflow, clipped RTL text, accidental sticky traps, inaccessible controls or reliance on hover. Define reusable responsive patterns for work, About, contact and project pages. Use physical-device checks if available and distinguish them from emulation.
 
-**Gate G03-A:** Locale route and Persian typography decisions approved before P03-B implementation.
+**Gate G03-A:** D16 locale contract is confirmed. D17 Persian typography remains pending; use the existing system fallback until an approved licensed font is available.
 
 **Gate G03:** Owner approves responsive captures and locale/font choices; both languages render with correct direction, shared structure and working static routes; switching and navigation work; desktop regression, touch, keyboard and reduced-motion checks pass. Record unavailable physical-device coverage for P07.
 
@@ -432,7 +432,7 @@ Remaining decision gates:
 | D13 | Performance and device coverage              | Section 11 targets proposed; confirm available devices and acceptable trade-offs                                              | G07     | PENDING  |
 | D14 | Hosting and launch scope                     | GitHub Pages; complete V1 public launch                                                                                       | G08     | APPROVED |
 | D15 | Launch authority and residual risks          | Explicit approval of candidate and public deployment                                                                          | G08     | PENDING  |
-| D16 | Locale route contract                        | Proposed existing English URLs + `/fa/` equivalents; default locale, switching and persistence to confirm                     | G03-A   | PENDING  |
+| D16 | Locale route contract                        | Existing URLs, English default, local persisted language switch; no separate locale routes                                    | G03-A   | APPROVED |
 | D17 | Persian typography                           | Licensed local Persian-compatible font pairing; approve visual samples and shaping                                            | G03-A   | PENDING  |
 
 **Decision recording:** ID, date, exact decision, approved by, affected phases, evidence/preview reference. If a decision changes after acceptance, reopen only the affected scope and tests.
@@ -536,6 +536,12 @@ Selected Projects Phase 01 also passed 18 checks across Chromium, Firefox, and W
 
 The owner accepted Dedicated Project Pages Stage 02. English and Persian copy has been integrated into Home, navigation, the Technology Core, the existing experience chapters, and all five workspace routes and their topics. Project slugs, the static export, base path, media placeholders, and unverified Janatahrir contribution boundary remain unchanged.
 
-Persian uses the system Tahoma/Arial fallback: the repository has no approved Persian font. Static exported SEO metadata and no-JavaScript fallback content remain English; a returning Persian visitor can briefly see English before hydration restores the saved preference. These limitations remain open.
+Persian uses the system Tahoma/Arial fallback: the repository has no approved Persian font. Static exported SEO metadata and no-JavaScript fallback content remain English. The continuation restores saved Persian direction before hydration and switches content in a layout effect without hiding the page; a brief English-content flash is still possible before JavaScript loads. Client title and description are synchronized with the active locale. These limitations remain open.
 
 Verification: TypeScript, scoped ESLint and formatting, six existing unit tests, and a production static build passed. The production suite passed 16 of 17 cases; the Technology Core geometry case initially timed out while concurrent browser work ran, and passed in an isolated rerun. Focused browser checks covered all five routes, persisted locale, active topic, repeated switching, mobile drawer state, mobile document width, and sampled switch latency. Full bilingual interaction, visual, assistive-technology and breakpoint review remains outstanding. No deployment was performed.
+
+**Continuation, 2026-12-09 — technically verified for the scoped bilingual integration.** Retained the existing URLs and typed dictionaries, localized direction and controls, preserved topic/viewer/drawer state, and reduced the returning-visitor language flash without adding a blank-screen gate. A single active metadata observer prevents competing page effects from blocking Home-to-Workspace navigation. Topic exit animations now retain their final composited state until the incoming visual commits. No new dependencies, redesign, contact/footer work or deployment.
+
+- TypeScript, scoped ESLint, six unit tests and static production builds passed. The initial sequential production run passed 19/24; two bilingual checks had premature animation measurements or ambiguous selectors, two Technology Core checks passed in isolation without runtime changes, and the long Projects test reproduced a blocked CTA navigation. After the metadata fix, all eight bilingual production checks passed in 39.4 seconds (no skips, retries or flaky results); the long Projects acceptance passed in 51.7 seconds. After the final topic-animation fix, its focused regression and four affected bilingual checks passed against the rebuilt export. These are staged verification runs, not a single full-suite pass against the final revision.
+- Six public routes were checked in both languages at 320, 390, 768, 1024, 1440 and 1920 CSS px. Normal and 4x CPU switching samples (five per mode/surface) recorded Home medians of 20.6/100.2 ms and Workspace medians of 5.6/39 ms before the final narrow animation adjustment; the performance threshold passed again afterward. Browser keyboard/focus, touch and reduced-motion checks passed within the tested scope.
+- Evidence: `tests/production/bilingual-integration.spec.ts`, `tests/e2e/project-showcase.spec.ts`, and local `test-results/bilingual-*` outputs. Owner visual acceptance, approved Persian font, physical-device and real screen-reader review remain outstanding. Static SEO and no-JavaScript content remain English by design; pre-hydration English content can still appear briefly. P03 remains partial at the wider owner-acceptance gate. No push or deployment.

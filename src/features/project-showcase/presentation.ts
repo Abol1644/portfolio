@@ -74,4 +74,5 @@ export const labels = {
   toggle: 'Toggle project explorer',
   closeExplorer: 'Close project explorer',
 }
-export const numberLabel = (index: number) => String(index).padStart(2, '0')
+export const numberLabel = (index: number, locale: 'en' | 'fa' = 'en') =>
+  new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 }).format(index)

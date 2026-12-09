@@ -1,7 +1,9 @@
 'use client'
 
+import { useLayoutEffect } from 'react'
 import { LanguageSwitch, useLocale } from '@/i18n/Locale'
 import { homeFa } from '@/i18n/home.fa'
+import { syncDocumentMetadata } from '@/i18n/syncDocumentMetadata'
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined'
 import { homeLinks } from './homeLinks'
 import styles from './Hero.module.css'
@@ -10,6 +12,14 @@ import { PortraitReveal } from './PortraitReveal'
 export function HeroContent({ artwork }: { artwork: string }) {
   const { locale } = useLocale()
   const fa = locale === 'fa'
+  useLayoutEffect(() => {
+    return syncDocumentMetadata(
+      fa ? 'ابوالفضل باقری | نمونه‌کار' : 'Abolfazl Bagheri | Portfolio',
+      fa
+        ? homeFa.hero.introduction
+        : 'Design and development by Abolfazl Bagheri.',
+    )
+  }, [fa])
   return (
     <section className={styles.hero} id="home" aria-labelledby="hero-title">
       <header className={styles.header} data-home-header data-light-departure>

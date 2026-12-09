@@ -41,13 +41,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      dir="ltr"
       className={`dark ${bodoniModa.variable} ${geist.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var path=location.pathname;if(path!=='/'&&path!=='/portfolio/'&&path!=='/portfolio')return;var root=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches){root.dataset.intro='complete';return}root.dataset.intro='boot';window.setTimeout(function(){if(root.dataset.intro==='boot'){root.dataset.intro='failed'}},10000)})()`,
+            __html: `(function(){var root=document.documentElement;try{if(localStorage.getItem('portfolio-locale')==='fa'){root.lang='fa';root.dir='rtl'}}catch{}var path=location.pathname;if(path!=='/'&&path!=='/portfolio/'&&path!=='/portfolio')return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){root.dataset.intro='complete';return}root.dataset.intro='boot';window.setTimeout(function(){if(root.dataset.intro==='boot'){root.dataset.intro='failed'}},10000)})()`,
           }}
         />
       </head>

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useLocale, useWorkspaceLabels } from '@/i18n/Locale'
 import { projectsFa } from '@/i18n/projects.fa'
 import { localizePresentation } from '@/i18n/localizeProjects'
+import { syncDocumentMetadata } from '@/i18n/syncDocumentMetadata'
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import OpenInFull from '@mui/icons-material/OpenInFull'
 import ArrowBack from '@mui/icons-material/ArrowBack'
@@ -26,19 +27,24 @@ type ViewerImage = {
   caption: string
   alt: string
 }
-type ViewerSelection = { images: ViewerImage[]; index: number }
+type ViewerSelection =
+  { kind: 'screens'; index: number } | { kind: 'study'; topicIndex: number }
 
 function Viewer({
   images,
   index,
   onDismiss,
-}: ViewerSelection & {
+}: {
+  images: ViewerImage[]
+  index: number
   onDismiss: () => void
 }) {
   const labels = useWorkspaceLabels()
+  const { locale } = useLocale()
   const dialog = useRef<HTMLDialogElement>(null)
   const [active, setActive] = useState(index)
   const selected = images[active]
+  const numberFormat = new Intl.NumberFormat(locale)
   useLayoutEffect(() => {
     const viewer = dialog.current!
     viewer.showModal()
@@ -85,6 +91,7 @@ function Viewer({
     <dialog
       ref={dialog}
       className={styles.viewer}
+      dir={locale === 'fa' ? 'rtl' : 'ltr'}
       aria-labelledby="viewer-title"
       onKeyDown={keys}
       onCancel={(e) => {
@@ -119,13 +126,14 @@ function Viewer({
       {images.length > 1 && (
         <div>
           <button aria-label={labels.previousImage} onClick={() => move(-1)}>
-            <ArrowBack />
+            {locale === 'fa' ? <ArrowForward /> : <ArrowBack />}
           </button>
           <span role="status">
-            {active + 1} / {images.length}
+            {numberFormat.format(active + 1)} /{' '}
+            {numberFormat.format(images.length)}
           </span>
           <button aria-label={labels.nextImage} onClick={() => move(1)}>
-            <ArrowForward />
+            {locale === 'fa' ? <ArrowBack /> : <ArrowForward />}
           </button>
         </div>
       )}
@@ -137,11 +145,13 @@ function Visual({
   visual,
   media,
   description,
+  topicIndex,
   inspect,
 }: {
   visual: Topic['visual']
   media: Media[]
   description: string
+  topicIndex: number
   inspect: (selection: ViewerSelection, button: HTMLButtonElement) => void
 }) {
   const labels = useWorkspaceLabels()
@@ -161,17 +171,7 @@ function Visual({
               aria-label={labels.inspect(item.label)}
               aria-haspopup="dialog"
               onClick={(e) =>
-                inspect(
-                  {
-                    index: i,
-                    images: media.map(({ image, label, alt }) => ({
-                      src: image,
-                      caption: label,
-                      alt,
-                    })),
-                  },
-                  e.currentTarget,
-                )
+                inspect({ kind: 'screens', index: i }, e.currentTarget)
               }
             >
               <Image src={item.preview} alt={item.alt} loading="eager" />
@@ -219,12 +219,9 @@ function Visual({
       <StudyArtboard
         visual={visual}
         inspect={(event) => {
-          const { src, alt, caption, format } = visual.media
+          const { src, format } = visual.media
           if (src && format !== 'video')
-            inspect(
-              { index: 0, images: [{ src, alt, caption }] },
-              event.currentTarget,
-            )
+            inspect({ kind: 'study', topicIndex }, event.currentTarget)
         }}
       />
     )
@@ -261,9 +258,47 @@ export function ProjectShowcase({
   const container = useRef<HTMLElement>(null)
   const frame = useRef<HTMLDivElement>(null)
   const outgoing = useRef<Animation | null>(null)
+  const pendingTopic = useRef<number | null>(null)
   const opener = useRef<HTMLButtonElement>(null)
   const topic = topics[active]
   const [category, scope] = projectCopy.category.split(' · ')
+  const viewerImages: ViewerImage[] =
+    selected === null
+      ? []
+      : selected.kind === 'screens'
+        ? media.map(({ image, label, alt }) => ({
+            src: image,
+            caption: label,
+            alt,
+          }))
+        : (() => {
+            const visual = topics[selected.topicIndex]?.visual
+            if (
+              visual?.kind !== 'study' ||
+              !visual.media.src ||
+              visual.media.format === 'video'
+            )
+              return []
+            return [
+              {
+                src: visual.media.src,
+                caption: visual.media.caption,
+                alt: visual.media.alt,
+              },
+            ]
+          })()
+  const viewerIndex = selected?.kind === 'screens' ? selected.index : 0
+
+  function updateTopic(index: number) {
+    setSelection({ index, animated: true })
+  }
+
+  useLayoutEffect(() => {
+    return syncDocumentMetadata(
+      `${project.title} | Abolfazl Bagheri`,
+      projectCopy.description,
+    )
+  }, [project.title, projectCopy.description])
 
   useLayoutEffect(() => {
     const node = container.current!
@@ -302,28 +337,45 @@ export function ProjectShowcase({
     }
   }, [])
 
+  useLayoutEffect(() => {
+    outgoing.current?.cancel()
+    outgoing.current = null
+  }, [active])
+
+  useLayoutEffect(() => {
+    const pending = pendingTopic.current
+    outgoing.current?.cancel()
+    outgoing.current = null
+    pendingTopic.current = null
+    if (pending !== null) updateTopic(pending)
+  }, [locale])
+
   function select(index: number) {
     outgoing.current?.cancel()
+    outgoing.current = null
+    pendingTopic.current = null
     if (active === index) return
     if (reduced() || !frame.current) {
       updateTopic(index)
       return
     }
+    pendingTopic.current = index
     const exit = frame.current.animate(
       [
         { opacity: 1, transform: 'translateY(0)' },
         { opacity: 0.25, transform: 'translateY(-8px)' },
       ],
-      { duration: 85, easing: 'ease-in' },
+      { duration: 85, easing: 'ease-in', fill: 'forwards' },
     )
     outgoing.current = exit
     exit.onfinish = () => {
-      if (outgoing.current === exit) updateTopic(index)
+      if (outgoing.current === exit) {
+        // Keep the exit composited until React commits the incoming topic.
+        // The layout effect for `active` then cancels it before the next paint.
+        pendingTopic.current = null
+        updateTopic(index)
+      }
     }
-  }
-
-  function updateTopic(index: number) {
-    setSelection({ index, animated: true })
   }
 
   return (
@@ -369,7 +421,7 @@ export function ProjectShowcase({
                 aria-pressed={active === index}
                 onClick={() => select(index)}
               >
-                <span aria-hidden="true">{numberLabel(index + 1)}</span>
+                <span aria-hidden="true">{numberLabel(index + 1, locale)}</span>
                 {item.title}
               </button>
             ))}
@@ -398,6 +450,7 @@ export function ProjectShowcase({
                 visual={topic.visual}
                 media={media}
                 description={projectCopy.description}
+                topicIndex={active}
                 inspect={(mediaSelection, button) => {
                   opener.current = button
                   setSelected(mediaSelection)
@@ -417,9 +470,10 @@ export function ProjectShowcase({
           </div>
         </section>
       </div>
-      {selected !== null && (
+      {selected !== null && viewerImages.length > 0 && (
         <Viewer
-          {...selected}
+          images={viewerImages}
+          index={viewerIndex}
           onDismiss={() => {
             setSelected(null)
             opener.current?.focus({ preventScroll: true })

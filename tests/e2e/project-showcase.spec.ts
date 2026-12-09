@@ -170,6 +170,53 @@ test('project links and direct loads preserve all four static routes', async ({
   }
 })
 
+test('topic index keeps the outgoing frame composited until the new visual commits', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.addInitScript(() => {
+    const animate = Element.prototype.animate
+    Element.prototype.animate = function (keyframes, options) {
+      const animation = animate.call(this, keyframes, options)
+      if (
+        this.className.toString().includes('frame') &&
+        Array.isArray(keyframes) &&
+        keyframes[1]?.opacity === 0.25
+      ) {
+        animation.addEventListener(
+          'finish',
+          () => {
+            ;(
+              window as Window & { topicExitOpacity?: string }
+            ).topicExitOpacity = getComputedStyle(this).opacity
+          },
+          { once: true },
+        )
+      }
+      return animation
+    }
+  })
+  await page.goto('./projects/orbit-store/')
+  await page.getByRole('button', { name: 'Visual Identity' }).click()
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as Window & { topicExitOpacity?: string }).topicExitOpacity,
+      ),
+    )
+    .toBe('0.25')
+  await expect(page.getByText('Brand study', { exact: true })).toBeVisible()
+  await expect(page.locator('[class*="frame"]')).toHaveCSS('opacity', '1')
+  await expect
+    .poll(() =>
+      page
+        .locator('[class*="frame"]')
+        .evaluate((node) => node.getAnimations().length),
+    )
+    .toBe(0)
+})
+
 test('row navigation uses the existing Lenis preview without competing scroll state', async ({
   page,
 }) => {
