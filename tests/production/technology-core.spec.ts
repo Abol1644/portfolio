@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
-const evidence = 'test-results/technology-core-stage02'
+const evidence = 'test-results/technology-core-controls'
 const orbitIds = ['design', 'engineering', 'workflow']
 const section = '#technology-core'
 const system = `${section} [data-motion]`
@@ -22,7 +22,7 @@ async function openToolkit(page: Page, width = 1440, height = 900) {
     timeout: 15000,
   })
   await expect(
-    page.getByRole('button', { name: 'Pause motion', exact: true }),
+    page.getByRole('button', { name: 'Design', exact: true }),
   ).toBeEnabled()
   await page
     .locator(`${section} [data-orbital-diagram]`)
@@ -98,7 +98,7 @@ test('three circular rings move independently with upright marks and composable 
         ]),
       ),
   ).toEqual([
-    ['circle', '280', '280', '72'],
+    ['circle', '280', '280', '76'],
     ['circle', '280', '280', '152'],
     ['circle', '280', '280', '232'],
   ])
@@ -163,6 +163,9 @@ test('three circular rings move independently with upright marks and composable 
   expect(center.loaded).toBe(true)
   expect(Math.hypot(center.x, center.y)).toBeLessThan(1)
   await expect(page.locator(`${section} details`)).toBeHidden()
+  await expect(
+    page.getByRole('button', { name: /Pause motion|Dismiss inspection/ }),
+  ).toHaveCount(0)
   expect(
     await logos.evaluateAll((images: HTMLImageElement[]) =>
       images.every(
@@ -221,45 +224,9 @@ test('three circular rings move independently with upright marks and composable 
   }
   await expectMotion(page, [true, false, true])
 
-  await page.getByRole('button', { name: 'Pause motion', exact: true }).click()
-  const pulseState = await page
-    .locator('[data-core-energy]')
-    .evaluate((element) => [
-      getComputedStyle(element).transform,
-      getComputedStyle(element).opacity,
-    ])
-  const pausedGround = await groundFrame(page)
-  await expectMotion(page, [false, false, false])
-  expect(await groundFrame(page)).toBe(pausedGround)
-  expect(
-    await page
-      .locator('[data-core-energy]')
-      .evaluate((element) => [
-        getComputedStyle(element).transform,
-        getComputedStyle(element).opacity,
-      ]),
-  ).toEqual(pulseState)
-  const frozen = await positions(page)
-  await page.locator(node('git')).hover({ force: true })
-  await page.mouse.move(5, 5)
-  await expectMotion(page, [false, false, false])
-  const current = await positions(page)
-  current.forEach((position, index) =>
-    expect(position.angle).toBeCloseTo(frozen[index].angle, 5),
-  )
-  // On resume, movement is small and continuous rather than resetting to angle zero.
-  await page.getByRole('button', { name: 'Resume motion', exact: true }).click()
-  const resumed = await positions(page)
-  resumed.forEach((position, index) =>
-    expect(
-      Math.abs(
-        Math.atan2(
-          Math.sin(position.angle - frozen[index].angle),
-          Math.cos(position.angle - frozen[index].angle),
-        ),
-      ),
-    ).toBeLessThan(0.08),
-  )
+  await page.keyboard.press('Escape')
+  await expect(page.locator(note)).toHaveText('Live Note')
+  await expect(page.locator(node('html5'))).toBeFocused()
   await expectMotion(page, [true, true, true])
   // Mouse clicks do not create a sticky touch-selection pause.
   await page.locator(node('figma')).click({ force: true })
@@ -378,23 +345,10 @@ test('pixel halo follows the pointer, magnetic marks keep their hit area, and th
   await page.locator(section).screenshot({ path: join(evidence, 'tablet.png') })
 })
 
-test('motion suspends offscreen, preserves manual pause and handles live reduced-motion changes', async ({
+test('motion suspends offscreen and handles live reduced-motion changes', async ({
   page,
 }) => {
   await openToolkit(page)
-  await page.getByRole('button', { name: 'Pause motion', exact: true }).click()
-  const frozen = await positions(page)
-  await page.locator('#home').scrollIntoViewIfNeeded()
-  await expect(page.locator(system)).toHaveAttribute('data-motion', 'suspended')
-  await page
-    .locator(`${section} [data-orbital-diagram]`)
-    .scrollIntoViewIfNeeded()
-  await expectMotion(page, [false, false, false])
-  expect((await positions(page)).map((value) => value.angle)).toEqual(
-    frozen.map((value) => value.angle),
-  )
-  await page.getByRole('button', { name: 'Resume motion', exact: true }).click()
-  await expectMotion(page, [true, true, true])
   await page.locator('#home').scrollIntoViewIfNeeded()
   await expect(page.locator(system)).toHaveAttribute('data-motion', 'suspended')
   const offscreen = (await positions(page)).map((value) => value.angle)
@@ -419,7 +373,7 @@ test('motion suspends offscreen, preserves manual pause and handles live reduced
   await expectMotion(page, [true, false, true])
 })
 
-test('document visibility suspension cannot override a manual pause', async ({
+test('document visibility suspends and resumes the orbital system', async ({
   page,
   context,
 }) => {
@@ -455,24 +409,10 @@ test('document visibility suspension cannot override a manual pause', async ({
       document.dispatchEvent(new Event('visibilitychange'))
     })
   await expectMotion(page, [true, true, true])
-  await page.getByRole('button', { name: 'Pause motion', exact: true }).click()
-  await page.evaluate(() => {
-    Object.defineProperty(document, 'hidden', {
-      configurable: true,
-      get: () => true,
-    })
-    document.dispatchEvent(new Event('visibilitychange'))
-    delete (document as unknown as { hidden?: boolean }).hidden
-    document.dispatchEvent(new Event('visibilitychange'))
-  })
-  await expectMotion(page, [false, false, false])
-  await expect(
-    page.getByRole('button', { name: 'Resume motion', exact: true }),
-  ).toHaveAttribute('aria-pressed', 'true')
   await background.close()
 })
 
-test('touch inspection toggles only its ring, can change rings and can be dismissed', async ({
+test('touch inspection toggles only its ring and can change rings', async ({
   browser,
   baseURL,
 }) => {
@@ -483,7 +423,7 @@ test('touch inspection toggles only its ring, can change rings and can be dismis
   const page = await context.newPage()
   await page.goto(`${baseURL}#technology-core`)
   await expect(
-    page.getByRole('button', { name: 'Pause motion', exact: true }),
+    page.getByRole('button', { name: 'Design', exact: true }),
   ).toBeEnabled()
   await expect(page.locator('main')).not.toHaveAttribute(
     'data-projects-scene',
@@ -500,9 +440,8 @@ test('touch inspection toggles only its ring, can change rings and can be dismis
   await expectMotion(page, [true, true, true])
   await page.locator(node('react')).tap({ force: true })
   await expectMotion(page, [true, false, true])
-  await page
-    .getByRole('button', { name: 'Dismiss inspection' })
-    .tap({ force: true })
+  await page.locator(node('react')).tap({ force: true })
+  await expect(page.locator(note)).toHaveText('Live Note')
   await expectMotion(page, [true, true, true])
   await context.close()
 })
@@ -558,7 +497,8 @@ test('responsive geometry prevents collisions, clipping and overflow in LTR and 
   page,
 }) => {
   await openToolkit(page)
-  await page.getByRole('button', { name: 'Pause motion', exact: true }).click()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator(system)).toHaveAttribute('data-motion', 'suspended')
   // Static compact positions plus full-size radial-clearance bounds cover
   // collisions; actual time-based rotation is checked above.
   for (const width of [320, 390, 600, 601, 768, 1024, 1440]) {

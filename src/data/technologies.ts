@@ -238,9 +238,6 @@ export const technologyCoreCopy = {
   diagram: 'Three technology orbits around the Abolfazl Bagheri monogram',
   inspect:
     'Explore a tool or category to see where it fits, from concept to production.',
-  pause: 'Pause motion',
-  resume: 'Resume motion',
-  dismiss: 'Dismiss inspection',
   listTitle: 'Browse all technologies',
   categoryDescriptions: {
     design:

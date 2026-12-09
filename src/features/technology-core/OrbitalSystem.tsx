@@ -31,13 +31,11 @@ export function OrbitalSystem({
   const diagram = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const reasons = useRef<Inspection>({ hover: null, focus: null, touch: null })
-  const manualPause = useRef(false)
   const pointerFocus = useRef(false)
   const pointerType = useRef('mouse')
   const syncMotion = useRef(() => {})
   const finishEntrance = useRef(() => {})
   const [selected, setSelected] = useState<string | null>(null)
-  const [paused, setPaused] = useState(false)
   const [ready, setReady] = useState(false)
   const [categoryHover, setCategoryHover] = useState<OrbitId | null>(null)
   const [categoryFocus, setCategoryFocus] = useState<OrbitId | null>(null)
@@ -138,8 +136,7 @@ export function OrbitalSystem({
       const intro = document.documentElement.dataset.intro
       const introReady = !['boot', 'waiting', 'intro'].includes(intro ?? '')
       const eligible = visible && !document.hidden && restored && introReady
-      const animated =
-        eligible && !reduced.matches && !compact.matches && !manualPause.current
+      const animated = eligible && !reduced.matches && !compact.matches
       for (const carrier of element.querySelectorAll<HTMLElement>(
         '[data-orbit]',
       )) {
@@ -209,7 +206,7 @@ export function OrbitalSystem({
             )
         })
       }
-      if (reduced.matches || compact.matches || manualPause.current) {
+      if (reduced.matches || compact.matches) {
         finishEntrance.current()
       }
       const rotating = animated && settled
@@ -305,9 +302,6 @@ export function OrbitalSystem({
               reasons.current.touch === technology.id ? null : technology.id,
             )
         }}
-        onKeyDown={(event) => {
-          if (event.key === 'Escape') inspect('touch', null)
-        }}
       >
         {compact ? (
           technology.name
@@ -331,10 +325,22 @@ export function OrbitalSystem({
       className={styles.composition}
       data-toolkit-ready={ready || undefined}
       onFocusCapture={() => finishEntrance.current()}
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape') return
+        if (selected) {
+          reasons.current = { hover: null, focus: null, touch: null }
+          setSelected(null)
+          syncMotion.current()
+        } else {
+          setCategoryHover(null)
+          setCategoryFocus(null)
+          setCategorySelection(null)
+        }
+      }}
     >
       <div className={styles.editorial} data-toolkit-enter>
         <h3>{copy.headline}</h3>
-        <LiveNote note={note} paused={paused} />
+        <LiveNote note={note} />
         <div
           className={styles.legend}
           role="group"
@@ -443,32 +449,6 @@ export function OrbitalSystem({
               </div>
             )
           })}
-        </div>
-        <div className={styles.controls}>
-          <button
-            type="button"
-            disabled={!ready}
-            aria-pressed={paused}
-            onClick={() => {
-              manualPause.current = !manualPause.current
-              setPaused(manualPause.current)
-              syncMotion.current()
-            }}
-          >
-            {paused ? copy.resume : copy.pause}
-          </button>
-          <button
-            type="button"
-            disabled={!ready || (!selected && !categorySelection)}
-            onClick={() => {
-              reasons.current = { hover: null, focus: null, touch: null }
-              setSelected(null)
-              if (!selected) setCategorySelection(null)
-              syncMotion.current()
-            }}
-          >
-            {copy.dismiss}
-          </button>
         </div>
       </div>
     </div>

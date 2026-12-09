@@ -76,14 +76,12 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.legend,
-.controls {
+.legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
 }
 .legend button,
-.controls button,
 .compactControl {
   appearance: none;
   min-block-size: 44px;
@@ -235,14 +233,6 @@
   height: auto;
   filter: drop-shadow(0 0 8px rgb(3 195 154 / 0.4));
 }
-.controls {
-  justify-content: center;
-}
-.controls button {
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-}
-.controls button:disabled,
 .legend button:disabled {
   opacity: 0.47;
   cursor: default;
@@ -361,9 +351,6 @@
     text-decoration: underline;
     text-decoration-color: var(--border);
     text-underline-offset: 0.28em;
-  }
-  .controls {
-    gap: 0 1rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

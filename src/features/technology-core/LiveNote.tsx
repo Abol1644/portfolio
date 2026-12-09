@@ -6,16 +6,15 @@ import styles from './TechnologyCore.module.css'
 
 export type Note = { title: string; category?: string; description: string }
 
-export function LiveNote({ note, paused }: { note: Note; paused: boolean }) {
+export function LiveNote({ note }: { note: Note }) {
   const content = useRef<HTMLDivElement>(null)
   const initial = useRef(true)
   const [displayed, setDisplayed] = useState(note)
-  const current = paused ? note : displayed
 
   useLayoutEffect(() => {
     if (displayed.title === note.title) return
     const node = content.current!
-    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const frame = requestAnimationFrame(() => setDisplayed(note))
       return () => cancelAnimationFrame(frame)
     }
@@ -32,14 +31,14 @@ export function LiveNote({ note, paused }: { note: Note; paused: boolean }) {
       animation.kill()
       gsap.set(node, { clearProps: 'opacity,transform,filter' })
     }
-  }, [displayed.title, note, paused])
+  }, [displayed.title, note])
 
   useLayoutEffect(() => {
     if (initial.current) {
       initial.current = false
       return
     }
-    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const node = content.current!
     const animation = gsap.fromTo(
       node,
@@ -56,7 +55,7 @@ export function LiveNote({ note, paused }: { note: Note; paused: boolean }) {
       animation.kill()
       gsap.set(node, { clearProps: 'opacity,transform,filter' })
     }
-  }, [current.title, paused])
+  }, [displayed.title])
 
   return (
     <aside
@@ -66,10 +65,10 @@ export function LiveNote({ note, paused }: { note: Note; paused: boolean }) {
     >
       <div className={styles.noteContent} ref={content} aria-hidden="true">
         <div className={styles.noteTitle}>
-          <strong>{current.title}</strong>
-          {current.category && <span>{current.category}</span>}
+          <strong>{displayed.title}</strong>
+          {displayed.category && <span>{displayed.category}</span>}
         </div>
-        <p>{current.description}</p>
+        <p>{displayed.description}</p>
       </div>
       <div className={styles.assistiveNote} role="status" aria-atomic="true">
         {note.title}. {note.category && note.category + '. '}
