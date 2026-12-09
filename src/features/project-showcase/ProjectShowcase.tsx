@@ -1,6 +1,9 @@
 'use client'
 
 import Image from 'next/image'
+import { useLocale, useWorkspaceLabels } from '@/i18n/Locale'
+import { projectsFa } from '@/i18n/projects.fa'
+import { localizePresentation } from '@/i18n/localizeProjects'
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import OpenInFull from '@mui/icons-material/OpenInFull'
 import ArrowBack from '@mui/icons-material/ArrowBack'
@@ -8,7 +11,6 @@ import ArrowForward from '@mui/icons-material/ArrowForward'
 import Close from '@mui/icons-material/Close'
 import { StudyArtboard } from './StudyArtboard'
 import {
-  labels,
   numberLabel,
   type Project,
   type Presentation,
@@ -33,6 +35,7 @@ function Viewer({
 }: ViewerSelection & {
   onDismiss: () => void
 }) {
+  const labels = useWorkspaceLabels()
   const dialog = useRef<HTMLDialogElement>(null)
   const [active, setActive] = useState(index)
   const selected = images[active]
@@ -141,6 +144,7 @@ function Visual({
   description: string
   inspect: (selection: ViewerSelection, button: HTMLButtonElement) => void
 }) {
+  const labels = useWorkspaceLabels()
   if (visual.kind === 'screens')
     return (
       <div
@@ -243,7 +247,14 @@ export function ProjectShowcase({
   project: Project
   presentation: Presentation
 }) {
-  const { topics, media = [] } = presentation
+  const labels = useWorkspaceLabels()
+  const { locale } = useLocale()
+  const localized =
+    locale === 'fa'
+      ? localizePresentation(project.slug, presentation)
+      : presentation
+  const projectCopy = locale === 'fa' ? projectsFa[project.slug] : project
+  const { topics, media = [] } = localized
   const [selection, setSelection] = useState({ index: 0, animated: false })
   const active = selection.index
   const [selected, setSelected] = useState<ViewerSelection | null>(null)
@@ -252,7 +263,7 @@ export function ProjectShowcase({
   const outgoing = useRef<Animation | null>(null)
   const opener = useRef<HTMLButtonElement>(null)
   const topic = topics[active]
-  const [category, scope] = project.category.split(' · ')
+  const [category, scope] = projectCopy.category.split(' · ')
 
   useLayoutEffect(() => {
     const node = container.current!
@@ -319,6 +330,7 @@ export function ProjectShowcase({
     <article
       className={styles.project}
       ref={container}
+      lang={locale}
       data-project={project.slug}
       data-topic-motion={selection.animated || undefined}
     >
@@ -329,7 +341,7 @@ export function ProjectShowcase({
       </div>
       <header className={styles.heading}>
         <div>
-          <p className={styles.category}>{presentation.category ?? category}</p>
+          <p className={styles.category}>{localized.category ?? category}</p>
           <div className={styles.mask}>
             <h1 data-title data-reveal>
               {project.title}
@@ -337,7 +349,7 @@ export function ProjectShowcase({
             </h1>
           </div>
         </div>
-        <p className={styles.scope}>{presentation.scope ?? scope}</p>
+        <p className={styles.scope}>{localized.scope ?? scope}</p>
       </header>
       <div className={styles.content}>
         <section
@@ -353,7 +365,7 @@ export function ProjectShowcase({
             />
             {topics.map((item, index) => (
               <button
-                key={item.title}
+                key={index}
                 aria-pressed={active === index}
                 onClick={() => select(index)}
               >
@@ -379,13 +391,13 @@ export function ProjectShowcase({
           >
             <div
               className={styles.visual}
-              key={topic.title}
+              key={active}
               data-visual={topic.visual.kind}
             >
               <Visual
                 visual={topic.visual}
                 media={media}
-                description={project.description}
+                description={projectCopy.description}
                 inspect={(mediaSelection, button) => {
                   opener.current = button
                   setSelected(mediaSelection)
@@ -401,7 +413,7 @@ export function ProjectShowcase({
         >
           <h2 id="note-title">{labels.note}</h2>
           <div aria-live="polite">
-            <p key={topic.title}>{topic.note}</p>
+            <p key={active}>{topic.note}</p>
           </div>
         </section>
       </div>

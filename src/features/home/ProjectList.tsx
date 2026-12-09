@@ -1,6 +1,9 @@
 'use client'
 
 import Link from 'next/link'
+import { useLocale } from '@/i18n/Locale'
+import { projectsFa } from '@/i18n/projects.fa'
+import { homeFa } from '@/i18n/home.fa'
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward'
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { gsap } from 'gsap'
@@ -17,6 +20,8 @@ import styles from './ProjectList.module.css'
 const serverSnapshot = () => null
 
 export function ProjectList() {
+  const { locale } = useLocale()
+  const fa = locale === 'fa'
   const active = useSyncExternalStore(
     subscribeToActiveProject,
     getActiveProject,
@@ -111,11 +116,16 @@ export function ProjectList() {
       >
         <div className={styles.content}>
           <div className={styles.heading} data-projects-reveal>
-            <p className="section-label">Selected work</p>
-            <h2 id="projects-title">Projects</h2>
+            <p className="section-label">
+              {fa ? homeFa.projects.eyebrow : 'Selected work'}
+            </p>
+            <h2 id="projects-title">
+              {fa ? homeFa.projects.title : 'Projects'}
+            </h2>
           </div>
           <ul className={styles.list}>
             {projects.map((project, index) => {
+              const copy = fa ? projectsFa[project.slug] : project
               const open = active === project.slug
               return (
                 <li
@@ -153,23 +163,38 @@ export function ProjectList() {
                   >
                     <div className={styles.panelContent} data-project-content>
                       <div className={styles.details}>
-                        <p className={styles.category}>{project.category}</p>
-                        <p className={styles.description}>
-                          {project.description}
-                        </p>
+                        <p className={styles.category}>{copy.category}</p>
+                        <p className={styles.description}>{copy.description}</p>
                         <Link
                           href={`/projects/${project.slug}/`}
                           prefetch={false}
                           className={styles.cta}
-                          aria-label={`View Project — ${project.title}`}
+                          aria-label={
+                            fa
+                              ? homeFa.projects.viewProjectLabel(project.title)
+                              : `View Project — ${project.title}`
+                          }
                         >
-                          View Project <ArrowOutwardIcon aria-hidden="true" />
+                          {fa ? homeFa.projects.viewProject : 'View Project'}{' '}
+                          <ArrowOutwardIcon aria-hidden="true" />
                         </Link>
                       </div>
                       <ProjectCarousel
                         images={project.images}
                         label={project.title}
                         enabled={open}
+                        copy={
+                          fa
+                            ? {
+                                gallery: 'تصاویر پروژه',
+                                empty: 'تصاویر پروژه هنوز آماده نیستند.',
+                                previous: 'تصویر قبلی',
+                                next: 'تصویر بعدی',
+                                image: 'تصویر',
+                                of: 'از',
+                              }
+                            : undefined
+                        }
                       />
                     </div>
                   </div>

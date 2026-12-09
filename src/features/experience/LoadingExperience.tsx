@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { useLocale } from '@/i18n/Locale'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { SplitText } from 'gsap/SplitText'
@@ -11,6 +12,7 @@ import styles from './LoadingExperience.module.css'
 gsap.registerPlugin(useGSAP, SplitText)
 
 export function LoadingExperience() {
+  const { locale } = useLocale()
   const [overlayMounted, setOverlayMounted] = useState(true)
   const overlay = useRef<HTMLDivElement>(null)
   const ring = useRef<HTMLDivElement>(null)
@@ -43,6 +45,7 @@ export function LoadingExperience() {
       clearReadiness()
       if (safetyTimer !== undefined) window.clearTimeout(safetyTimer)
       motion.removeEventListener('change', onMotionChange)
+      window.removeEventListener('portfolio-locale-changing', onLocaleChange)
     }
     const setState = (state: IntroState) => {
       root.dataset.intro = state
@@ -55,6 +58,9 @@ export function LoadingExperience() {
       setState(state)
       setOverlayMounted(false)
     }
+
+    const onLocaleChange = () => finish('complete')
+    window.addEventListener('portfolio-locale-changing', onLocaleChange)
 
     try {
       if (motion.matches) {
@@ -276,7 +282,9 @@ export function LoadingExperience() {
       className={styles.overlay}
       data-loading-overlay
       role="status"
-      aria-label="Loading portfolio"
+      aria-label={
+        locale === 'fa' ? 'در حال بارگذاری نمونه‌کارها' : 'Loading portfolio'
+      }
     >
       <div ref={ring}>
         <DotsRing />

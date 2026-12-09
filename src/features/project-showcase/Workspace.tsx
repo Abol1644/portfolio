@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import { LanguageSwitch, useLocale, useWorkspaceLabels } from '@/i18n/Locale'
+import { interfaceFa } from '@/i18n/interface.fa'
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation'
 import {
   useEffect,
@@ -15,7 +17,7 @@ import ViewSidebarOutlined from '@mui/icons-material/ViewSidebarOutlined'
 import FolderOutlined from '@mui/icons-material/FolderOutlined'
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown'
 import Close from '@mui/icons-material/Close'
-import { labels, numberLabel } from './presentation'
+import { numberLabel } from './presentation'
 import { workspaceProjects as projects } from './workspaceProjects'
 import styles from './ProjectShowcase.module.css'
 
@@ -23,6 +25,8 @@ const compact = '(max-width: 960px)'
 const pathFor = (index: number) => '/projects/' + projects[index].slug + '/'
 
 export function Workspace({ children }: { children: ReactNode }) {
+  const labels = useWorkspaceLabels()
+  const { locale } = useLocale()
   const slug = useSelectedLayoutSegment()
   const current = projects.findIndex((project) => project.slug === slug)
   const router = useRouter()
@@ -183,7 +187,9 @@ export function Workspace({ children }: { children: ReactNode }) {
           <ArrowBack aria-hidden="true" />
           {labels.home}
         </Link>
-        <span className={styles.brand}>{labels.workspace}</span>
+        <span className={styles.brand}>
+          {labels.workspace} <LanguageSwitch />
+        </span>
         <button
           ref={toggle}
           type="button"
@@ -196,7 +202,9 @@ export function Workspace({ children }: { children: ReactNode }) {
           }}
         >
           <ViewSidebarOutlined aria-hidden="true" />
-          <span>Explorer</span>
+          <span>
+            {locale === 'fa' ? interfaceFa.visible.Explorer : 'Explorer'}
+          </span>
         </button>
       </header>
       {mobileOpen && (
@@ -255,7 +263,9 @@ export function Workspace({ children }: { children: ReactNode }) {
         </details>
         <nav className={styles.navigation} aria-label={labels.navigation}>
           <div className={styles.count}>
-            <span>Navigation</span>
+            <span>
+              {locale === 'fa' ? interfaceFa.visible.Navigation : 'Navigation'}
+            </span>
             <span>
               <b>{numberLabel(current + 1)}</b> / {numberLabel(projects.length)}
             </span>

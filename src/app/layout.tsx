@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter'
 import './globals.css'
+import { LocaleProvider } from '@/i18n/Locale'
 
 const bodoniModa = localFont({
   src: [
@@ -52,7 +53,7 @@ export default function RootLayout({
       </head>
       <body>
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
-          {children}
+          <LocaleProvider>{children}</LocaleProvider>
         </AppRouterCacheProvider>
       </body>
     </html>

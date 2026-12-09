@@ -531,3 +531,11 @@ Existing repository references (as reported, not reopened by the manager): `AGEN
 Selected Projects Phase 01 also passed 18 checks across Chromium, Firefox, and WebKit against the static export. The sampled scroll cue and project numbers stayed above 4.5:1 at the palette crossover.
 
 **Current status:** Selected Projects implementation (`124c0af` and descendants) is technically verified and consolidated for review on `main` at the owner’s request. Professional Experience and the Stage 01 Project Workspace have owner acceptance. Stage 02 has implemented the three dedicated presentations with temporary media and is ready for owner review. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.
+
+## 19. Bilingual integration (2026-12-09)
+
+The owner accepted Dedicated Project Pages Stage 02. English and Persian copy has been integrated into Home, navigation, the Technology Core, the existing experience chapters, and all five workspace routes and their topics. Project slugs, the static export, base path, media placeholders, and unverified Janatahrir contribution boundary remain unchanged.
+
+Persian uses the system Tahoma/Arial fallback: the repository has no approved Persian font. Static exported SEO metadata and no-JavaScript fallback content remain English; a returning Persian visitor can briefly see English before hydration restores the saved preference. These limitations remain open.
+
+Verification: TypeScript, scoped ESLint and formatting, six existing unit tests, and a production static build passed. The production suite passed 16 of 17 cases; the Technology Core geometry case initially timed out while concurrent browser work ran, and passed in an isolated rerun. Focused browser checks covered all five routes, persisted locale, active topic, repeated switching, mobile drawer state, mobile document width, and sampled switch latency. Full bilingual interaction, visual, assistive-technology and breakpoint review remains outstanding. No deployment was performed.

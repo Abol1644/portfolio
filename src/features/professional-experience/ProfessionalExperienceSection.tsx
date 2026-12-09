@@ -1,16 +1,15 @@
+'use client'
+
+import { useLocale } from '@/i18n/Locale'
 import {
   professionalExperience,
   professionalExperienceCopy,
-  type ExperienceLocale,
 } from '@/data/professionalExperience'
 import { ExperienceTimeline } from './ExperienceTimeline'
 import styles from './ProfessionalExperience.module.css'
 
-export function ProfessionalExperienceSection({
-  locale = 'en',
-}: {
-  locale?: ExperienceLocale
-}) {
+export function ProfessionalExperienceSection() {
+  const { locale } = useLocale()
   const copy = professionalExperienceCopy[locale]
   const chapters = professionalExperience.map(({ id, [locale]: details }) => ({
     id,

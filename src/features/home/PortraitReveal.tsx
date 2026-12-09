@@ -1,12 +1,14 @@
 'use client'
 
 import Image from 'next/image'
+import { useLocale } from '@/i18n/Locale'
 import { useEffect, useRef } from 'react'
 import portrait from '@/assets/portrait.webp'
 import { portraitConfig } from './portraitConfig'
 import styles from './Hero.module.css'
 
 export function PortraitReveal({ artwork }: { artwork: string }) {
+  const { locale } = useLocale()
   const portraitFrame = useRef<HTMLDivElement>(null)
   const rows = artwork.replace(/\r/g, '').replace(/\n$/, '').split('\n')
   const columns = Math.max(...rows.map((row) => row.length))
@@ -177,7 +179,11 @@ export function PortraitReveal({ artwork }: { artwork: string }) {
         </svg>
         <Image
           src={portrait}
-          alt="Portrait of Abolfazl Bagheri"
+          alt={
+            locale === 'fa'
+              ? 'پرترهٔ ابوالفضل باقری'
+              : 'Portrait of Abolfazl Bagheri'
+          }
           priority
           data-critical-portrait
           sizes="(max-width: 700px) 100vw, 55vw"

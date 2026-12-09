@@ -114,3 +114,50 @@ html[data-intro='failed'] [data-intro-text] * {
   transform: none !important;
   filter: none !important;
 }
+
+/* Keep the established composition while localizing text direction. */
+html[lang='fa'] body {
+  direction: ltr;
+  font-family: Tahoma, Arial, sans-serif;
+}
+html[lang='fa'] :is(.about-section) {
+  direction: rtl;
+}
+.language-switch {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  font: inherit;
+}
+.language-switch:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+html[lang='fa'] :is(#projects, #technology-core, #experience, .about-section) {
+  font-family: Tahoma, Arial, sans-serif;
+}
+html[lang='fa']
+  :is(
+    #projects h2,
+    #projects h3,
+    #technology-core h2,
+    #technology-core h3,
+    #experience h2,
+    .about-section h2
+  ) {
+  font-family: Tahoma, Arial, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+html[lang='fa'] :is(#technology-core p, #experience p, .about-section p) {
+  direction: rtl;
+}
+
+html[lang='fa'] [data-project] :is(p, h2, h3, h4) {
+  direction: rtl;
+  unicode-bidi: plaintext;
+}

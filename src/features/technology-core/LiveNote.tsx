@@ -1,18 +1,25 @@
 'use client'
 
 import { useLayoutEffect, useRef, useState } from 'react'
+import { useLocale } from '@/i18n/Locale'
 import { gsap } from 'gsap'
 import styles from './TechnologyCore.module.css'
 
 export type Note = { title: string; category?: string; description: string }
 
 export function LiveNote({ note }: { note: Note }) {
+  const { locale } = useLocale()
   const content = useRef<HTMLDivElement>(null)
   const initial = useRef(true)
   const [displayed, setDisplayed] = useState(note)
 
   useLayoutEffect(() => {
-    if (displayed.title === note.title) return
+    if (
+      displayed.title === note.title &&
+      displayed.description === note.description &&
+      displayed.category === note.category
+    )
+      return
     const node = content.current!
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const frame = requestAnimationFrame(() => setDisplayed(note))
@@ -31,7 +38,7 @@ export function LiveNote({ note }: { note: Note }) {
       animation.kill()
       gsap.set(node, { clearProps: 'opacity,transform,filter' })
     }
-  }, [displayed.title, note])
+  }, [displayed, note])
 
   useLayoutEffect(() => {
     if (initial.current) {
@@ -61,7 +68,7 @@ export function LiveNote({ note }: { note: Note }) {
     <aside
       id="technology-inspection"
       className={styles.inspection}
-      aria-label="Live Note"
+      aria-label={locale === 'fa' ? 'یادداشت زنده' : 'Live Note'}
     >
       <div className={styles.noteContent} ref={content} aria-hidden="true">
         <div className={styles.noteTitle}>

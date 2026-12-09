@@ -1,9 +1,28 @@
-import { technologies, technologyCoreCopy as copy } from '@/data/technologies'
+'use client'
+
+import { useLocale } from '@/i18n/Locale'
+import { technologyCopyFa } from '@/i18n/experience.fa'
+import {
+  technologies as sourceTechnologies,
+  technologyCoreCopy,
+} from '@/data/technologies'
 import { OrbitalSystem } from './OrbitalSystem'
 import { orbitConfig } from './technologyCoreConfig'
 import styles from './TechnologyCore.module.css'
 
 export function TechnologyCoreSection() {
+  const { locale } = useLocale()
+  const copy = locale === 'fa' ? technologyCopyFa : technologyCoreCopy
+  const technologies =
+    locale === 'fa'
+      ? sourceTechnologies.map((item) => ({
+          ...item,
+          description:
+            technologyCopyFa.technologies[
+              item.id as keyof typeof technologyCopyFa.technologies
+            ] ?? item.description,
+        }))
+      : sourceTechnologies
   return (
     <section
       id="technology-core"

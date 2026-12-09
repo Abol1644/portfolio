@@ -2,11 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { technologies as orbitTechnologies } from '@/data/technologies'
 import type {
   OrbitId,
   Technology,
   TechnologyCoreCopy,
 } from '@/data/technologies'
+import { useLocale } from '@/i18n/Locale'
 import { LiveNote } from './LiveNote'
 import { createPixelGround } from './pixelGround'
 import { compactOrbitMedia, orbitConfig } from './technologyCoreConfig'
@@ -27,6 +29,7 @@ export function OrbitalSystem({
   copy: TechnologyCoreCopy
   logoSrc: string
 }) {
+  const { locale } = useLocale()
   const root = useRef<HTMLDivElement>(null)
   const diagram = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -56,8 +59,11 @@ export function OrbitalSystem({
         title: copy.categories[category],
         description: copy.categoryDescriptions[category],
       }
-    return { title: 'Live Note', description: copy.inspect }
-  }, [active, category, copy])
+    return {
+      title: locale === 'fa' ? 'یادداشت زنده' : 'Live Note',
+      description: copy.inspect,
+    }
+  }, [active, category, copy, locale])
 
   function inspect(reason: keyof Inspection, id: string | null) {
     reasons.current[reason] = id
@@ -220,8 +226,9 @@ export function OrbitalSystem({
       for (const { id, timeline } of timelines) {
         const inspected = Object.values(reasons.current).some(
           (technologyId) =>
-            technologies.find((technology) => technology.id === technologyId)
-              ?.orbit === id,
+            orbitTechnologies.find(
+              (technology) => technology.id === technologyId,
+            )?.orbit === id,
         )
         timeline.paused(!rotating || inspected)
       }
@@ -265,7 +272,7 @@ export function OrbitalSystem({
       ground?.destroy()
       context.revert()
     }
-  }, [technologies])
+  }, [])
 
   function control(technology: Technology, compact = false) {
     return (
@@ -344,7 +351,9 @@ export function OrbitalSystem({
         <div
           className={styles.legend}
           role="group"
-          aria-label="Technology categories"
+          aria-label={
+            locale === 'fa' ? 'دسته‌های فناوری' : 'Technology categories'
+          }
         >
           {orbitConfig.map(({ id }) => (
             <button

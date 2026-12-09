@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import { useLocale, useWorkspaceLabels } from '@/i18n/Locale'
+import { interfaceFa } from '@/i18n/interface.fa'
 import { useState, type CSSProperties, type MouseEventHandler } from 'react'
 import AccountTreeOutlined from '@mui/icons-material/AccountTreeOutlined'
 import CollectionsOutlined from '@mui/icons-material/CollectionsOutlined'
@@ -6,7 +8,7 @@ import ImageOutlined from '@mui/icons-material/ImageOutlined'
 import OpenInFull from '@mui/icons-material/OpenInFull'
 import PlayCircleOutlined from '@mui/icons-material/PlayCircleOutlined'
 import SmartphoneOutlined from '@mui/icons-material/SmartphoneOutlined'
-import { labels, type ProjectMedia, type StudyVisual } from './presentation'
+import { type ProjectMedia, type StudyVisual } from './presentation'
 import styles from './StudyArtboard.module.css'
 
 const placeholderIcons = {
@@ -24,6 +26,8 @@ function MediaFrame({
   media: ProjectMedia
   inspect: MouseEventHandler<HTMLButtonElement>
 }) {
+  const labels = useWorkspaceLabels()
+  const { locale } = useLocale()
   const [unavailable, setUnavailable] = useState(false)
   const Icon = placeholderIcons[media.placeholderType]
 
@@ -72,7 +76,11 @@ function MediaFrame({
           <div className={styles.placeholder} data-media-placeholder>
             <Icon aria-hidden="true" />
             <strong>{media.placeholderLabel}</strong>
-            <span>Media will be replaced</span>
+            <span>
+              {locale === 'fa'
+                ? interfaceFa.visible['Media will be replaced']
+                : 'Media will be replaced'}
+            </span>
           </div>
         )}
       </div>

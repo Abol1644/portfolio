@@ -395,3 +395,23 @@
     display: none;
   }
 }
+
+:global(html[lang='fa']) .content {
+  direction: ltr;
+  text-align: left;
+}
+:global(html[lang='fa']) .name,
+:global(html[lang='fa']) .intro,
+:global(html[lang='fa']) .roles span {
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+:global(html[lang='fa']) .name {
+  font-family: Tahoma, Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+:global(html[lang='fa']) .roles {
+  letter-spacing: 0;
+}

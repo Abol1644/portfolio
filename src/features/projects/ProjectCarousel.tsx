@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { useLocale } from '@/i18n/Locale'
 import type { ProjectImage } from '@/data/projects'
 import styles from './ProjectCarousel.module.css'
 
@@ -34,6 +35,7 @@ export function ProjectCarousel({
   enabled?: boolean
   copy?: CarouselCopy
 }) {
+  const { locale } = useLocale()
   // The accordion keeps each instance mounted, preserving its selection this visit.
   const [selected, setSelected] = useState(0)
   const active = Math.min(selected, Math.max(0, images.length - 1))
@@ -91,7 +93,7 @@ export function ProjectCarousel({
       className={styles.carousel}
       ref={root}
       role="region"
-      aria-roledescription="carousel"
+      aria-roledescription={locale === 'fa' ? 'چرخ‌وفلک تصاویر' : 'carousel'}
       aria-label={`${label} — ${copy.gallery}`}
       data-project-carousel
       data-selected-slide={active}
