@@ -2,6 +2,7 @@ import type { gsap as Gsap } from 'gsap'
 import type { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 const pinMedia = '(min-width: 1024px) and (min-height: 760px)'
+const chapterScrollRatio = 0.7
 export const experienceChapterEvent = 'experiencechapterchange'
 
 export function createExperienceScene(
@@ -39,7 +40,6 @@ export function createExperienceScene(
     context = undefined
     select = undefined
     finishEntrance = undefined
-    delete track.dataset.experienceMotion
     delete track.dataset.experienceEnhanced
     publish(null)
   }
@@ -64,28 +64,23 @@ export function createExperienceScene(
     context = gsap.context(() => {}, track)
     try {
       context.add(() => {
-        const reveal = gsap.timeline({
-          paused: true,
-          onComplete: () => {
-            track.dataset.experienceMotion = ''
-          },
-        })
+        const reveal = gsap.timeline({ paused: true })
         if (track.getBoundingClientRect().top > window.innerHeight * 0.8) {
           reveal.fromTo(
             entranceParts,
             {
               opacity: 0,
-              y: 12,
-              filter: 'blur(4px)',
-              clipPath: 'inset(15% -8px -8px)',
+              y: 10,
+              filter: 'blur(3px)',
+              clipPath: 'inset(-8px -8px 10%)',
             },
             {
               opacity: 1,
               y: 0,
               filter: 'blur(0px)',
               clipPath: 'inset(-8px)',
-              duration: 0.34,
-              stagger: 0.07,
+              duration: 0.32,
+              stagger: 0.06,
               ease: 'power2.out',
               clearProps: 'opacity,transform,filter,clipPath',
             },
@@ -97,8 +92,6 @@ export function createExperienceScene(
             once: true,
             onEnter: () => reveal.play(),
           })
-        } else {
-          track.dataset.experienceMotion = ''
         }
         finishEntrance = () => {
           reveal.progress(1)
@@ -117,7 +110,8 @@ export function createExperienceScene(
           trigger: track,
           pin: true,
           start: 'top top',
-          end: () => `+=${window.innerHeight * 0.66 * chapters.length}`,
+          end: () =>
+            `+=${window.innerHeight * chapterScrollRatio * chapters.length}`,
           refreshPriority: -1,
           onUpdate: syncChapter,
           onRefresh: syncChapter,

@@ -1,6 +1,8 @@
 .section {
-  --experience-rule: color-mix(in srgb, var(--text-muted) 27%, transparent);
-  --experience-gutter: clamp(2rem, 6.5vw, 8rem);
+  --experience-rule: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  --experience-gutter: clamp(2.25rem, 5.2vw, 7rem);
+  --experience-duration: 240ms;
+  --experience-ease: cubic-bezier(0.22, 0.65, 0.35, 1);
   position: relative;
   z-index: 1;
   inline-size: min(85%, 1500px);
@@ -12,12 +14,12 @@
 }
 
 .heading {
-  margin-block-end: clamp(1.75rem, 3.6vw, 3.75rem);
+  margin-block-end: clamp(1.65rem, 3.1vw, 3.25rem);
 }
 
 .heading h2 {
   margin: 0.65rem 0 0;
-  font: italic 400 clamp(3.75rem, 7.7vw, 8rem) / 0.98 var(--font-display);
+  font: italic 400 clamp(3.75rem, 7.3vw, 7.5rem) / 0.98 var(--font-display);
 }
 
 .composition {
@@ -26,7 +28,7 @@
 
 .timeline {
   max-inline-size: 24rem;
-  margin-block: 0.65rem 1.5rem;
+  margin-block: 0.65rem 1.6rem;
 }
 
 .entries,
@@ -64,7 +66,11 @@
 }
 
 .number {
-  color: var(--accent);
+  min-inline-size: 2ch;
+}
+
+.entries a:is(:hover, :focus-visible, [aria-current]) .number {
+  color: inherit;
 }
 
 .company {
@@ -86,23 +92,26 @@
 }
 
 .panel h3 {
-  margin: 0 0 0.55rem;
-  font: 400 clamp(2.35rem, 4vw, 4.25rem) / 1.04 var(--font-display);
+  margin: 0 0 0.65rem;
+  font: 400 clamp(2.25rem, 3.9vw, 4.2rem) / 1.04 var(--font-display);
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
 .role {
-  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .period {
-  margin-block-start: 0.3rem;
+  margin-block-start: 0.4rem;
+  font-size: 0.8125rem;
 }
 
 .summary {
   margin-block: 1.5rem 1rem;
-  max-inline-size: 52ch;
+  max-inline-size: 55ch;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.58;
 }
@@ -144,7 +153,7 @@
 
 [data-experience-enhanced] .composition {
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.55fr);
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.65fr);
   gap: var(--experience-gutter);
 }
 
@@ -164,15 +173,24 @@
   inset-inline-start: -1px;
   inline-size: 2px;
   block-size: calc(100% / var(--chapter-count));
-  background: var(--accent);
+  background: linear-gradient(
+    transparent 16%,
+    var(--accent) 16% 84%,
+    transparent 84%
+  );
   transform: translateY(calc(var(--chapter-index) * 100%));
-  transition: transform 230ms cubic-bezier(0.25, 0.65, 0.3, 1);
+  transition: transform var(--experience-duration) var(--experience-ease);
   content: '';
 }
 
 [data-experience-enhanced] .entries a {
-  padding: 0.75rem clamp(0.75rem, 1.55vw, 1.45rem);
+  min-block-size: 4.25rem;
+  padding: 0.85rem clamp(0.75rem, 1.55vw, 1.45rem);
   gap: clamp(0.65rem, 1.35vw, 1.25rem);
+}
+
+[data-experience-enhanced] .entries li + li {
+  border-block-start: 1px solid var(--experience-rule);
 }
 
 [data-experience-enhanced] .panels {
@@ -185,30 +203,20 @@
   border: 0;
 }
 
-[data-experience-enhanced] .panel[data-current] {
-  z-index: 1;
-}
-
 [data-experience-enhanced] .panel:not([data-current]) {
   visibility: hidden;
-  opacity: 0;
-  transform: translateY(-0.45rem);
-  transition:
-    opacity 130ms ease-out,
-    transform 130ms ease-out,
-    visibility 0s 130ms;
 }
 
 [data-experience-motion] .panel[data-current] {
-  animation: chapter-reveal 260ms cubic-bezier(0.22, 0.65, 0.35, 1) both;
+  animation: chapter-reveal var(--experience-duration) var(--experience-ease);
 }
 
 @keyframes chapter-reveal {
   from {
-    clip-path: inset(14% -0.5rem -0.5rem);
-    opacity: 0.32;
-    transform: translateY(0.65rem);
-    filter: blur(4px);
+    clip-path: inset(-0.5rem -0.5rem 12%);
+    opacity: 0.56;
+    transform: translateY(0.55rem);
+    filter: blur(3px);
   }
   to {
     clip-path: inset(-0.5rem);
@@ -227,7 +235,7 @@
 }
 
 .progressLabel {
-  margin-inline-end: 0.5rem;
+  margin-inline-end: 0.35rem;
   color: var(--text-secondary);
 }
 
@@ -244,8 +252,18 @@
   inset-inline-start: 0;
   inline-size: calc((var(--chapter-index) + 1) / var(--chapter-count) * 100%);
   background: var(--accent);
-  transition: inline-size 230ms cubic-bezier(0.25, 0.65, 0.3, 1);
+  transition: inline-size var(--experience-duration) var(--experience-ease);
   content: '';
+}
+
+.section:lang(fa) :is(.heading h2, .panel h3) {
+  font-family: var(--font-body);
+  font-style: normal;
+  line-height: 1.28;
+}
+
+.section:lang(fa) .heading :global(.section-label) {
+  letter-spacing: normal;
 }
 
 @media (max-width: 700px) {

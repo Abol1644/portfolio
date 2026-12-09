@@ -221,11 +221,18 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 
 ### Professional Experience — Stage 01 content and implementation (2026-12-09)
 
-- **Stage 01 implementation complete. Employment content pending.** Experience follows Technology Core on Home. The desktop timeline pins when its content fits, synchronizes chapter content, marker and progress with scroll position, and supports direct selection. Compact, short, reduced-motion and script-free layouts render the full chronological list in document flow.
-- The [approved résumé](Resume.pdf) verifies Eskan Tisheh, Senior Front-End Designer & Developer, July 2024–Present, with CRM/ERP work, Tisheh Manager, the Blazor-to-React migration, API integration and AI-assisted workflows. The [Tisheh Manager project entry](../src/data/projects.ts) corroborates the platform scope. Almas Computer Services, Tuka Graphic and Chap Online await owner-approved roles, dates and responsibilities. The public timeline contains one chapter.
+- **Stage 01 technically accepted at `746f9ab`.** Experience follows Technology Core on Home. The desktop timeline pins when its content fits, synchronizes chapter content, marker and progress with scroll position, and supports direct selection. Compact, short, reduced-motion and script-free layouts render the full chronological list in document flow.
+- The Stage 01 export contained one verified chapter, Eskan Tisheh. The approved résumé documents the role, period and responsibilities. [Résumé](Resume.pdf) · [Tisheh Manager project entry](../src/data/projects.ts)
 - TypeScript, scoped ESLint and Prettier, six unit tests, and the static build passed. The repository-wide format check flagged 26 existing files outside this change. All 17 production Chromium cases passed against `/portfolio/`, including Experience, Selected Projects and Technology Core. All four existing project routes returned HTTP 200.
 - Desktop and mobile production screenshots are in `test-results/professional-experience-stage01/`. The `fixture/` subfolder contains four-chapter progression screenshots and a short recording. An isolated static export used clearly labeled sample chapters to verify forward and reverse progression in native and Lenis modes.
-- Stage 02 remains open for editorial and motion refinement with the final career copy, final regression checks, Persian copy review with the planned locale foundation, and owner visual acceptance.
+
+### Professional Experience — Stage 02 content and visual polish (2026-12-09)
+
+- **Stage 02 implemented. Owner visual acceptance pending.** Almas Computer Services opens the public timeline, followed by Chap Online and Eskan Tisheh. Dates retain month-level precision. Tuka Graphic is deferred pending employment details.
+- English and Persian copy share the same record order and chapter IDs. The section supports RTL and Persian chapter numbering. English remains the public Home locale pending the portfolio-wide language foundation.
+- The chapter panel has more room for long company names, the timeline has a shorter green marker and thin row rules, and the chapter reveal, marker and progress use coordinated timing. The pin length derives from the number of records. Timeline activation jumps to the selected segment through the current scroll owner.
+- TypeScript, scoped ESLint and Prettier, six unit tests, the static build and seven targeted Chromium cases passed. The cases covered all three public chapters in both scroll modes, direct selection and pin release, mobile and tablet layouts, shorter screens, reduced motion and script-free access, plus Projects and Technology Core interactions. The Experience cases reported no console or asset errors.
+- Review the desktop and mobile captures and the scroll recording in `test-results/professional-experience-stage02/`. These use the actual three-chapter production export.
 
 ## 7. P03 — Bilingual foundations and responsive desktop adaptation
 

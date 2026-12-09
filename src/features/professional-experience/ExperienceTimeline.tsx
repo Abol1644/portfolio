@@ -7,41 +7,54 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react'
-import {
-  professionalExperienceCopy as copy,
-  type ExperienceChapter,
+import type {
+  ExperienceChapter,
+  ExperienceLocale,
 } from '@/data/professionalExperience'
 import { experienceChapterEvent } from './experienceScene'
 import styles from './ProfessionalExperience.module.css'
 
-const chapterNumber = (index: number) => String(index + 1).padStart(2, '0')
-
 export function ExperienceTimeline({
   chapters,
+  locale,
+  copy,
   children,
 }: {
   chapters: readonly ExperienceChapter[]
+  locale: ExperienceLocale
+  copy: { timeline: string; chapter: string }
   children: ReactNode
 }) {
   const track = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState<number | null>(null)
+  const [{ active, animateChapter }, setSelection] = useState<{
+    active: number | null
+    animateChapter: boolean
+  }>({ active: null, animateChapter: false })
 
   useEffect(() => {
     const element = track.current
     const update = (event: Event) => {
-      setActive((event as CustomEvent<number | null>).detail)
+      const index = (event as CustomEvent<number | null>).detail
+      setSelection(({ active }) => ({
+        active: index,
+        animateChapter: index !== null && active !== null && index !== active,
+      }))
     }
     element?.addEventListener(experienceChapterEvent, update)
     return () => element?.removeEventListener(experienceChapterEvent, update)
   }, [])
 
   const current = active ?? 0
+  const chapterNumber = new Intl.NumberFormat(locale, {
+    minimumIntegerDigits: 2,
+  }).format
 
   return (
     <div
       ref={track}
       className={styles.track}
       data-experience-track
+      data-experience-motion={animateChapter || undefined}
       style={
         {
           '--chapter-index': current,
@@ -61,7 +74,7 @@ export function ExperienceTimeline({
                   aria-current={index === active ? 'step' : undefined}
                 >
                   <span className={styles.number} aria-hidden="true">
-                    {chapterNumber(index)}
+                    {chapterNumber(index + 1)}
                   </span>
                   <span className={styles.company}>
                     {company}
@@ -86,9 +99,9 @@ export function ExperienceTimeline({
       <div className={styles.progress} data-experience-progress>
         <span>
           <span className={styles.progressLabel}>{copy.chapter}</span>{' '}
-          <span data-experience-counter>
-            {chapterNumber(current)} / {chapterNumber(chapters.length - 1)}
-          </span>
+          <bdi dir="ltr" data-experience-counter>
+            {chapterNumber(current + 1)} / {chapterNumber(chapters.length)}
+          </bdi>
         </span>
         <span className={styles.progressRule} aria-hidden="true" />
       </div>
