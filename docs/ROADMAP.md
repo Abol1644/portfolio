@@ -210,7 +210,15 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 - The approved 26 technologies have practical descriptions and local marks. The three orbits contain 5 Design, 12 Engineering and 9 Motion & Workflow nodes. GSAP + ScrollTrigger and WebGL / GLSL each share a node. Lenis continues to support the existing scroll preview and is excluded from the display.
 - Canvas 2D and Codex use text marks. Sources and license notices ship with the static export. The section uses the existing English content model while the portfolio-wide language foundation remains pending. [Asset sources and licenses](../public/licenses/technology-marks.txt)
 - Chromium production verification under `/portfolio/` covered the inventory and logo requests, responsive clearance, hover, keyboard and touch inspection, static fallbacks, and the forward and reverse Projects handoff in both native and Lenis modes. Local desktop, mobile and paused-orbit captures are in `test-results/technology-core/`.
-- **Stage 02 pending.** Visual and motion refinement remains a separate pass, including the compact inspection layout and owner visual review.
+- **Stage 01 owner accepted.** Checkpoint `c3d1ec5` is the approved baseline for Stage 02.
+
+### Technology Core — Stage 02 visual refinement and interaction (2026-12-09)
+
+- **Stage 02 implemented. Owner visual acceptance pending.** The final inventory is 27 nodes across 5 Design, 12 Engineering and 10 Motion & Workflow. OpenCode and Claude have local marks and descriptions, and Canvas 2D and Lenis are absent from the display. Lenis remains available to the existing scroll preview.
+- The existing AB monogram sits at the center. The Technology Core desktop width cap is 1500px. A single Canvas 2D surface paints the green pixel field and pointer halo, and the node marks respond to hover within their fixed button bounds. The entrance starts after the Projects color has fully cleared.
+- The Live Note sits below “Ideas into experiences.” and follows technology and category inspection. Compact screens use category-specific technology controls, and a collapsed directory preserves access to all descriptions in reduced-motion or script-free use.
+- Verification against the static export under `/portfolio/` covered the inventory, assets, motion and visibility controls, responsive geometry, keyboard and touch inspection, and native and Lenis Projects transitions. Review captures and the short interaction recording are in `test-results/technology-core-stage02/`.
+- **Owner review remains open** for visual balance, motion feel and the compact inspection layout.
 
 ## 7. P03 — Bilingual foundations and responsive desktop adaptation
 

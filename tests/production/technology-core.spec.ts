@@ -2,11 +2,18 @@ import { expect, test, type Page } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
 
-const evidence = 'test-results/technology-core'
+const evidence = 'test-results/technology-core-stage02'
 const orbitIds = ['design', 'engineering', 'workflow']
 const section = '#technology-core'
 const system = `${section} [data-motion]`
 const node = (id: string) => `${section} [data-orbit] [data-technology="${id}"]`
+const note = '#technology-inspection strong'
+
+function groundFrame(page: Page) {
+  return page
+    .locator(`${section} canvas`)
+    .evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL())
+}
 
 async function openToolkit(page: Page, width = 1440, height = 900) {
   await page.setViewportSize({ width, height })
@@ -120,11 +127,12 @@ test('three circular rings move independently with upright marks and composable 
     workflow: [
       'GSAP + ScrollTrigger',
       'SVG',
-      'Canvas 2D',
+      'OpenCode',
       'WebGL / GLSL',
       'Git',
       'GitHub',
       'Codex',
+      'Claude',
       'Vitest',
       'Playwright',
     ],
@@ -137,8 +145,24 @@ test('three circular rings move independently with upright marks and composable 
       ),
     ).toEqual(names)
   }
-  const logos = page.locator('[data-orbital-diagram] img')
-  await expect(logos).toHaveCount(24)
+  const logos = page.locator('[data-orbit] img')
+  await expect(logos).toHaveCount(26)
+  const monogram = page.locator('[data-core-logo]')
+  await expect(monogram).toHaveAttribute('src', '/portfolio/icon.svg')
+  const center = await monogram.evaluate((image: HTMLImageElement) => {
+    const diagram = image
+      .closest('[data-orbital-diagram]')!
+      .getBoundingClientRect()
+    const logo = image.getBoundingClientRect()
+    return {
+      loaded: image.complete && image.naturalWidth > 0,
+      x: logo.left + logo.width / 2 - (diagram.left + diagram.width / 2),
+      y: logo.top + logo.height / 2 - (diagram.top + diagram.height / 2),
+    }
+  })
+  expect(center.loaded).toBe(true)
+  expect(Math.hypot(center.x, center.y)).toBeLessThan(1)
+  await expect(page.locator(`${section} details`)).toBeHidden()
   expect(
     await logos.evaluateAll((images: HTMLImageElement[]) =>
       images.every(
@@ -168,7 +192,7 @@ test('three circular rings move independently with upright marks and composable 
   await mkdir(evidence, { recursive: true })
   await page
     .locator(section)
-    .screenshot({ path: join(evidence, 'desktop.png') })
+    .screenshot({ path: join(evidence, 'desktop-idle.png') })
 
   await page.locator(node('figma')).hover({ force: true })
   await expect(page.locator('#technology-inspection strong')).toHaveText(
@@ -177,7 +201,7 @@ test('three circular rings move independently with upright marks and composable 
   await expectMotion(page, [false, true, true])
   await page
     .locator(section)
-    .screenshot({ path: join(evidence, 'paused-ring.png') })
+    .screenshot({ path: join(evidence, 'desktop-technology-hover.png') })
   // Keyboard focus is an independent reason: leaving the hover must not release it.
   await page.keyboard.press('Tab')
   await page.locator(node('figma')).focus()
@@ -204,7 +228,9 @@ test('three circular rings move independently with upright marks and composable 
       getComputedStyle(element).transform,
       getComputedStyle(element).opacity,
     ])
+  const pausedGround = await groundFrame(page)
   await expectMotion(page, [false, false, false])
+  expect(await groundFrame(page)).toBe(pausedGround)
   expect(
     await page
       .locator('[data-core-energy]')
@@ -242,13 +268,123 @@ test('three circular rings move independently with upright marks and composable 
   expect(errors).toEqual([])
 })
 
+test('pixel halo follows the pointer, magnetic marks keep their hit area, and the Live Note resolves to the latest inspection', async ({
+  page,
+}) => {
+  await openToolkit(page, 1920, 1080)
+  expect((await page.locator(section).boundingBox())?.width).toBe(1500)
+  await mkdir(evidence, { recursive: true })
+  const diagram = page.locator('[data-orbital-diagram]')
+  const rect = (await diagram.boundingBox())!
+  const canvas = diagram.locator('canvas')
+  const sample = (point: { x: number; y: number }, center = false) =>
+    canvas.evaluate(
+      (surface: HTMLCanvasElement, { x, y, center }) => {
+        const ratio = surface.width / surface.clientWidth
+        const radius = surface.clientWidth * 0.1
+        const data = surface
+          .getContext('2d')!
+          .getImageData(0, 0, surface.width, surface.height).data
+        let total = 0
+        let count = 0
+        for (let index = 0; index < data.length / 4; index++) {
+          const distance = Math.hypot(
+            (index % surface.width) / ratio - x,
+            Math.floor(index / surface.width) / ratio - y,
+          )
+          const alpha = data[index * 4 + 3]
+          if (
+            (center ? distance < 20 : Math.abs(distance - radius) < 6) &&
+            alpha
+          ) {
+            total += alpha
+            count++
+          }
+        }
+        return total / count
+      },
+      { ...point, center },
+    )
+  const firstFrame = await groundFrame(page)
+  await expect.poll(() => groundFrame(page)).not.toBe(firstFrame)
+  const left = { x: 154, y: 180 }
+  const right = { x: 394, y: 194 }
+  const idle = await sample(left)
+  await page.mouse.move(rect.x + left.x, rect.y + left.y)
+  await expect.poll(() => sample(left)).toBeGreaterThan(idle + 35)
+  await page
+    .locator(section)
+    .screenshot({ path: join(evidence, 'desktop-halo.png') })
+  await page.mouse.move(rect.x + right.x, rect.y + right.y, { steps: 12 })
+  await expect
+    .poll(async () => (await sample(right)) - (await sample(left)))
+    .toBeGreaterThan(35)
+
+  const categories = page.getByRole('group', { name: 'Technology categories' })
+  const engineering = categories.getByRole('button', { name: 'Engineering' })
+  await categories.getByRole('button', { name: 'Design' }).hover()
+  await expect(page.locator(note)).toHaveText('Design')
+  await engineering.click()
+  await expect(page.locator(note)).toHaveText('Engineering')
+  await categories.getByRole('button', { name: 'Motion & Workflow' }).hover()
+  await expect(page.locator(note)).toHaveText('Motion & Workflow')
+  await page
+    .locator(section)
+    .screenshot({ path: join(evidence, 'category-inspection.png') })
+  await page.mouse.move(5, 5)
+  await expect(page.locator(note)).toHaveText('Engineering')
+
+  const figma = page.locator(node('figma'))
+  const target = (await figma.boundingBox())!
+  const pixel = {
+    x: target.x + target.width / 2 - rect.x,
+    y: target.y + target.height / 2 - rect.y,
+  }
+  const idleCenter = await sample(pixel, true)
+  await figma.hover({ force: true })
+  await expect(page.locator(note)).toHaveText('Figma')
+  await expect.poll(() => sample(pixel, true)).toBeGreaterThan(idleCenter + 10)
+  const hit = (await figma.boundingBox())!
+  const visual = figma.locator('[data-node-visual]')
+  await page.mouse.move(hit.x + hit.width / 2 + 17, hit.y + hit.height / 2 + 2)
+  await expect
+    .poll(async () => (await visual.boundingBox())!.x - hit.x)
+    .toBeGreaterThan(3)
+  expect((await visual.boundingBox())!.x - hit.x).toBeLessThan(7.5)
+  expect((await figma.boundingBox())!.x).toBeCloseTo(hit.x, 1)
+  await expectMotion(page, [false, true, true])
+  await page.mouse.move(5, 5)
+  await expect
+    .poll(async () =>
+      Math.abs(
+        (await visual.boundingBox())!.x - (await figma.boundingBox())!.x,
+      ),
+    )
+    .toBeLessThan(0.5)
+
+  await page.keyboard.press('Tab')
+  await page.locator(node('claude')).focus()
+  await page.locator(node('opencode')).focus()
+  await expect(page.locator(note)).toHaveText('OpenCode')
+  await expect(
+    page
+      .getByRole('status', { includeHidden: true })
+      .filter({ hasText: 'OpenCode.' }),
+  ).toHaveCount(1)
+  await page.locator(`${section} h2`).click()
+  await expect(page.locator(note)).toHaveText('Engineering')
+
+  await openToolkit(page, 820, 1024)
+  await page.locator(section).screenshot({ path: join(evidence, 'tablet.png') })
+})
+
 test('motion suspends offscreen, preserves manual pause and handles live reduced-motion changes', async ({
   page,
 }) => {
   await openToolkit(page)
   await page.getByRole('button', { name: 'Pause motion', exact: true }).click()
   const frozen = await positions(page)
-  await page.locator('#about').scrollIntoViewIfNeeded()
+  await page.locator('#home').scrollIntoViewIfNeeded()
   await expect(page.locator(system)).toHaveAttribute('data-motion', 'suspended')
   await page
     .locator(`${section} [data-orbital-diagram]`)
@@ -259,11 +395,13 @@ test('motion suspends offscreen, preserves manual pause and handles live reduced
   )
   await page.getByRole('button', { name: 'Resume motion', exact: true }).click()
   await expectMotion(page, [true, true, true])
-  await page.locator('#about').scrollIntoViewIfNeeded()
+  await page.locator('#home').scrollIntoViewIfNeeded()
   await expect(page.locator(system)).toHaveAttribute('data-motion', 'suspended')
   const offscreen = (await positions(page)).map((value) => value.angle)
+  const stillGround = await groundFrame(page)
   await page.waitForTimeout(500)
   expect((await positions(page)).map((value) => value.angle)).toEqual(offscreen)
+  expect(await groundFrame(page)).toBe(stillGround)
   await page
     .locator(`${section} [data-orbital-diagram]`)
     .scrollIntoViewIfNeeded()
@@ -307,7 +445,9 @@ test('document visibility suspension cannot override a manual pause', async ({
       : 'Headless Page Visibility API emulation',
   })
   await expect(page.locator(system)).toHaveAttribute('data-motion', 'suspended')
+  const hiddenGround = await groundFrame(page)
   await expectMotion(page, [false, false, false])
+  expect(await groundFrame(page)).toBe(hiddenGround)
   await page.bringToFront()
   if (!realHidden)
     await page.evaluate(() => {
@@ -379,8 +519,11 @@ test('compact layouts retain readable content, touch inspection and full-size co
   const page = await context.newPage()
   await page.goto(`${baseURL}#technology-core`)
   const inspect = page
-    .locator(`${section} button[data-technology="figma"]`)
-    .last()
+    .getByRole('group', { name: 'Design', exact: true })
+    .getByRole('button', { name: 'Figma', exact: true })
+  await expect(page.locator('html')).toHaveAttribute('data-intro', 'complete', {
+    timeout: 15000,
+  })
   await expect(inspect).toBeEnabled()
   await inspect.tap({ force: true })
   await expect(page.locator('#technology-inspection strong')).toHaveText(
@@ -393,10 +536,21 @@ test('compact layouts retain readable content, touch inspection and full-size co
   await expect(inspect).toHaveAttribute('aria-pressed', 'false')
   await page.locator(`${section} h2`).scrollIntoViewIfNeeded()
   await mkdir(evidence, { recursive: true })
-  await expect(page.locator('html')).toHaveAttribute('data-intro', 'complete', {
-    timeout: 15000,
-  })
-  await page.locator(section).screenshot({ path: join(evidence, 'mobile.png') })
+  await page
+    .locator(section)
+    .screenshot({ path: join(evidence, 'mobile-idle.png') })
+  await page.getByRole('button', { name: 'Motion & Workflow' }).tap()
+  await expect(
+    page.getByRole('button', { name: 'Claude', exact: true }),
+  ).toHaveCount(1)
+  await page.getByRole('button', { name: 'Claude', exact: true }).tap()
+  await expect(page.locator(note)).toHaveText('Claude')
+  await expect(
+    page.locator('#technology-inspection > [aria-hidden]'),
+  ).toHaveCSS('opacity', '1')
+  await page
+    .locator(section)
+    .screenshot({ path: join(evidence, 'mobile-technology-inspection.png') })
   await context.close()
 })
 
@@ -507,7 +661,8 @@ test('reduced motion and no JavaScript expose every server-rendered technology d
         { timeout: 15000 },
       )
     await expect(page.locator(`${section} h2`)).toHaveText('My Toolkit.')
-    await expect(page.locator(`${section} ul li`)).toHaveCount(26)
+    await page.locator(`${section} summary`).click()
+    await expect(page.locator(`${section} ul li`)).toHaveCount(27)
     for (const item of await page.locator(`${section} ul li`).all()) {
       await item.scrollIntoViewIfNeeded()
       await expect(item.locator('strong')).toBeVisible()
@@ -518,6 +673,9 @@ test('reduced motion and no JavaScript expose every server-rendered technology d
     await expectMotion(page, [false, false, false])
     await expect(page.locator('[data-core-energy]')).toHaveCSS('opacity', '1')
     if (mode === 'reduced') {
+      const staticGround = await groundFrame(page)
+      await page.locator(node('figma')).hover({ force: true })
+      expect(await groundFrame(page)).toBe(staticGround)
       await page.locator(node('figma')).focus()
       await expect(page.locator('#technology-inspection strong')).toHaveText(
         'Figma',
@@ -587,6 +745,7 @@ for (const query of ['', '?smooth-scroll=1']) {
     )
     await expect(page.locator(`${section} h2`)).toBeInViewport()
     await expect(page.locator('#projects')).not.toHaveCSS('position', 'fixed')
+    await expect(page.locator(system)).toHaveAttribute('data-motion', 'running')
     await expectMotion(page, [true, true, true])
     await expect(page.locator('[data-orbit-path]').last()).toHaveCSS(
       'opacity',

@@ -14,10 +14,13 @@ TanStack Query — emblem cropped from the project's React Query artwork.
 https://github.com/TanStack/query/blob/main/media/logo-light.png
 License: tanstack-query-MIT.txt
 
-Simple Icons v16.40.0 — GSAP and WebGL marks in display colors.
+Simple Icons v16.40.0 — GSAP, WebGL, and Claude marks in display colors.
 https://github.com/simple-icons/simple-icons/tree/16.40.0/icons
 License: simple-icons-CC0.txt
 WebGL and the WebGL logo are trademarks of the Khronos Group Inc.
+
+OpenCode — unmodified transparent mark for dark backgrounds from the brand kit.
+https://opencode.ai/brand
 
 W3C SVG Logo — distributed under CC BY-SA 4.0, unchanged.
 https://www.w3.org/2009/08/svg-logos.html

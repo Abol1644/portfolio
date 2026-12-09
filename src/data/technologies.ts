@@ -166,12 +166,12 @@ export const technologies: readonly Technology[] = [
       'Draw crisp icons, diagrams, and illustrations that scale and can be animated on the web.',
   },
   {
-    id: 'canvas-2d',
-    name: 'Canvas 2D',
+    id: 'opencode',
+    name: 'OpenCode',
     orbit: 'workflow',
-    textMark: 'Canvas 2D',
+    iconSrc: asset('opencode.svg'),
     description:
-      'Draw and redraw pixels for browser effects, procedural graphics, and custom visualizations.',
+      'Work through a codebase from the terminal to investigate issues and make changes with an AI agent.',
   },
   {
     id: 'webgl-glsl',
@@ -206,6 +206,14 @@ export const technologies: readonly Technology[] = [
       'Explore a codebase, draft changes, and run checks with an AI coding agent.',
   },
   {
+    id: 'claude',
+    name: 'Claude',
+    orbit: 'workflow',
+    iconSrc: asset('claude.svg'),
+    description:
+      'Explore design directions, synthesize research, and refine technical drafts through conversation.',
+  },
+  {
     id: 'vitest',
     name: 'Vitest',
     orbit: 'workflow',
@@ -227,22 +235,31 @@ export const technologyCoreCopy = {
   eyebrow: '03 / Expertise',
   title: 'My Toolkit.',
   headline: 'Ideas into experiences.',
-  summary: 'The tools behind my work, from concept to production.',
-  diagram: 'Three technology orbits around an electrical core',
-  inspect: 'Inspect a technology to see what it’s used for.',
+  diagram: 'Three technology orbits around the Abolfazl Bagheri monogram',
+  inspect:
+    'Explore a tool or category to see where it fits, from concept to production.',
   pause: 'Pause motion',
   resume: 'Resume motion',
   dismiss: 'Dismiss inspection',
-  listTitle: 'Tools in practice',
+  listTitle: 'Browse all technologies',
+  categoryDescriptions: {
+    design:
+      'Develop ideas through interface design, prototypes, imagery, and motion studies.',
+    engineering:
+      'Turn interface concepts into responsive applications with reusable components and reliable data.',
+    workflow:
+      'Bring interfaces to life, review changes, and verify how the work behaves before release.',
+  },
   categories: {
     design: 'Design',
     engineering: 'Engineering',
-    workflow: 'Motion & workflow',
+    workflow: 'Motion & Workflow',
   },
 } as const
 
 export type TechnologyCoreCopy = {
-  [Key in keyof typeof technologyCoreCopy]: Key extends 'categories'
+  [Key in keyof typeof technologyCoreCopy]: Key extends
+    'categories' | 'categoryDescriptions'
     ? Record<OrbitId, string>
     : string
 }

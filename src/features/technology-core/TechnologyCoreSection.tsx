@@ -10,27 +10,21 @@ export function TechnologyCoreSection() {
       className={styles.section}
       aria-labelledby="technology-core-title"
     >
-      <div className={styles.heading}>
+      <div className={styles.heading} data-toolkit-enter>
         <p className="section-label">{copy.eyebrow}</p>
         <h2 id="technology-core-title">{copy.title}</h2>
       </div>
-      <div className={styles.composition}>
-        <div className={styles.editorial}>
-          <h3>{copy.headline}</h3>
-          <p>{copy.summary}</p>
-          <ol className={styles.legend}>
-            {orbitConfig.map((orbit, index) => (
-              <li key={orbit.id}>
-                <span>0{index + 1}</span>
-                {copy.categories[orbit.id]}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <OrbitalSystem technologies={technologies} copy={copy} />
-      </div>
-      <div className={styles.readable} aria-labelledby="technology-list-title">
-        <h3 id="technology-list-title">{copy.listTitle}</h3>
+      <OrbitalSystem
+        technologies={technologies}
+        copy={copy}
+        logoSrc={
+          process.env.NODE_ENV === 'production'
+            ? '/portfolio/icon.svg'
+            : '/icon.svg'
+        }
+      />
+      <details className={styles.readable}>
+        <summary>{copy.listTitle}</summary>
         <div className={styles.categories}>
           {orbitConfig.map((orbit) => (
             <div key={orbit.id}>
@@ -48,7 +42,7 @@ export function TechnologyCoreSection() {
             </div>
           ))}
         </div>
-      </div>
+      </details>
     </section>
   )
 }
