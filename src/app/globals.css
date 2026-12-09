@@ -116,9 +116,13 @@ html[data-intro='failed'] [data-intro-text] * {
 }
 
 /* Keep the established composition while localizing text direction. */
+html[lang='fa'] {
+  --font-display: var(--font-doran, Tahoma), Arial, sans-serif;
+  --font-body: var(--font-iran-sans, Tahoma), Arial, sans-serif;
+}
 html[lang='fa'] body {
   direction: ltr;
-  font-family: Tahoma, Arial, sans-serif;
+  font-family: var(--font-body);
 }
 html[lang='fa'] :is(.about-section) {
   direction: rtl;
@@ -137,8 +141,10 @@ html[lang='fa'] :is(.about-section) {
   outline-offset: 2px;
 }
 
-html[lang='fa'] :is(#projects, #technology-core, #experience, .about-section) {
-  font-family: Tahoma, Arial, sans-serif;
+html[lang='fa'] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-style: normal;
+  letter-spacing: normal;
 }
 html[lang='fa']
   :is(
@@ -147,11 +153,15 @@ html[lang='fa']
     #technology-core h2,
     #technology-core h3,
     #experience h2,
+    #experience h3,
     .about-section h2
   ) {
-  font-family: Tahoma, Arial, sans-serif;
+  font-family: var(--font-display);
   letter-spacing: 0;
   line-height: 1.3;
+}
+html[lang='fa'] .section-label {
+  letter-spacing: normal;
 }
 html[lang='fa'] :is(#technology-core p, #experience p, .about-section p) {
   direction: rtl;

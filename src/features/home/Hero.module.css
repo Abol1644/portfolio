@@ -407,10 +407,13 @@
   unicode-bidi: plaintext;
 }
 :global(html[lang='fa']) .name {
-  font-family: Tahoma, Arial, sans-serif;
+  font-family: var(--font-display);
   font-style: normal;
   letter-spacing: 0;
   line-height: 1.2;
+}
+:global(html[lang='fa']) .monogram {
+  font-family: var(--font-bodoni-moda), Didot, 'Times New Roman', serif;
 }
 :global(html[lang='fa']) .roles {
   letter-spacing: 0;
