@@ -159,6 +159,9 @@ export function ProjectList() {
                         </p>
                         <Link
                           href={`/projects/${project.slug}/`}
+                          prefetch={
+                            project.slug === 'orbit-store' ? false : undefined
+                          }
                           className={styles.cta}
                           aria-label={`View Project — ${project.title}`}
                         >

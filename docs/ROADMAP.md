@@ -10,7 +10,7 @@
 **Release target:** Portfolio V1 public launch  
 **Current gate:** P00 — protect and verify baseline
 
-**Selected Projects:** Phases 01/02 and bounded Phase 03 implementation are technically verified (`124c0af` and descendants). The owner authorized consolidation into `main` on 2026-12-07, including the production acceptance gate and evidence. Use `main` for review and ongoing development. Real media and owner visual acceptance remain pending. The portfolio-wide P03 localization phase is separate.
+**Selected Projects:** Phases 01/02 and bounded Phase 03 implementation are technically verified (`124c0af` and descendants). The owner authorized consolidation into `main` on 2026-12-07, including the production acceptance gate and evidence. Use `main` for review and ongoing development. The Orbit Store detail page now has owner-supplied media and is ready for visual acceptance. The portfolio-wide P03 localization phase is separate.
 
 > This is the execution plan reflecting the eight owner-approved product decisions of 2026-12-05, not authorization to implement all phases. The owner approves creative/product decisions and publication; the manager authorizes one bounded worker task at a time. The 2026-12-05 read-only Codex audit is the factual baseline. All future completion claims require evidence. No fresh repository tests were performed in preparing this document.
 
@@ -85,7 +85,7 @@ Retain current slugs and public links unless the owner explicitly approves a mig
 | P01   | Visual decisions + desktop intro/artwork/navigation acceptance | P00                                                           | NOT STARTED |
 | P02   | Scroll transition and complete desktop Home interaction        | P01                                                           | PARTIAL     |
 | P03   | Bilingual foundations + responsive desktop adaptation          | P02 behavior decisions; locale contract approval              | NOT STARTED |
-| P04   | Selected work and reusable visual showcase system              | P03 locale/responsive foundations; approved content structure | NOT STARTED |
+| P04   | Selected work and reusable visual showcase system              | P03 locale/responsive foundations; approved content structure | PARTIAL     |
 | P05   | Four complete bilingual visual showcases                       | P04; approved evidence/media                                  | NOT STARTED |
 | P06   | About, contact, résumé and integrated navigation               | P03; owner content; P04 links                                 | NOT STARTED |
 | P07   | System-wide polish, accessibility and performance              | P01–P06                                                       | NOT STARTED |
@@ -228,7 +228,7 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 
 ### Professional Experience — Stage 02 content and visual polish (2026-12-09)
 
-- **Stage 02 implemented. Owner visual acceptance pending.** Almas Computer Services opens the public timeline, followed by Chap Online and Eskan Tisheh. Dates retain month-level precision. Tuka Graphic is deferred pending employment details.
+- **Stage 02 has final owner acceptance.** Almas Computer Services opens the public timeline, followed by Chap Online and Eskan Tisheh. Dates retain month-level precision. Tuka Graphic is deferred pending employment details.
 - English and Persian copy share the same record order and chapter IDs. The section supports RTL and Persian chapter numbering. English remains the public Home locale pending the portfolio-wide language foundation.
 - The chapter panel has more room for long company names, the timeline has a shorter green marker and thin row rules, and the chapter reveal, marker and progress use coordinated timing. The pin length derives from the number of records. Timeline activation jumps to the selected segment through the current scroll owner.
 - TypeScript, scoped ESLint and Prettier, six unit tests, the static build and seven targeted Chromium cases passed. The cases covered all three public chapters in both scroll modes, direct selection and pin release, mobile and tablet layouts, shorter screens, reduced motion and script-free access, plus Projects and Technology Core interactions. The Experience cases reported no console or asset errors.
@@ -272,7 +272,13 @@ Design and implement approved work cards and a reusable, visually led detail lay
 
 ### P04-C — Pilot one real visual showcase
 
-Recommended pilot: Tisheh Manager because its design and engineering story is substantial. Build the first approved content record and media set using P05 evidence standards. Validate template with real content before scaling. Pilot counts toward the four showcases; do not implement it twice.
+#### Dedicated Project Pages — Stage 01 (2026-12-09)
+
+- **Orbit Store is the reference project for the Interactive Canvas and is ready for visual acceptance.** The reusable layout supports optional media, brand identity, annotations, custom artboard content, engineering highlights, stack and next-project navigation.
+- The artboard uses the four supplied PNGs from `src/assets/images/`. It features desktop and mobile storefronts, Persian sign-in and the Saturn-inspired brand mark. The sample palette comes from the storefront screenshots.
+- The project page adds native scrolling, scoped GSAP reveals, reduced-motion support and keyboard and touch inspection. Project copy and interface labels are structured for the future English/Persian locale work.
+- The Home CTA and project navigation load routes on activation, avoiding the Windows static export's speculative route requests.
+- Stage 01 covers the Orbit Store detail route. Other project showcases, Contact & Footer and deployment remain separate.
 
 **Gate G04:** Owner accepts work section and pilot layout; static route navigation/direct refresh works; remaining project authoring is data/content-led rather than bespoke code duplication.
 
@@ -515,4 +521,4 @@ Existing repository references (as reported, not reopened by the manager): `AGEN
 
 Selected Projects Phase 01 also passed 18 checks across Chromium, Firefox, and WebKit against the static export. The sampled scroll cue and project numbers stayed above 4.5:1 at the palette crossover.
 
-**Current status:** Selected Projects implementation (`124c0af` and descendants) is technically verified with a fresh production acceptance gate and consolidated for review on `main` at the owner’s request. The 2026-12-07 review failures came from the earlier `0656296` checkout, and review of the completed revision is still required. Real project media, content completion and owner visual acceptance remain pending. The broader portfolio-wide P03 localization phase has not been started by this task. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.
+**Current status:** Selected Projects implementation (`124c0af` and descendants) is technically verified and consolidated for review on `main` at the owner’s request. Professional Experience has final owner acceptance. Dedicated Project Pages Stage 01 uses the supplied Orbit Store media and is ready for visual acceptance. The remaining project showcases and portfolio-wide P03 localization are future work. The portfolio-wide checkpoint review, locale contract, font pairing, content decisions, and publication authorization remain separate gates.

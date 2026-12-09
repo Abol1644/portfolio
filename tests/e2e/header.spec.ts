@@ -29,7 +29,8 @@ test('header is immediately usable and has no liquid animation during the intro'
   await page.getByRole('button', { name: /Orbit Store/i }).click()
   await page.getByRole('link', { name: /Orbit Store/i }).click()
   await expect(header).toHaveCount(0)
-  await page.getByRole('link', { name: /back to portfolio/i }).click()
+  await page.getByRole('link', { name: 'Back to Selected Projects' }).click()
+  await expect(page).toHaveURL(/#projects$/)
   await expect(
     page.getByRole('navigation', { name: 'Main navigation' }),
   ).toBeVisible()
