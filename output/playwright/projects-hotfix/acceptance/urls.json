@@ -68,25 +68,5 @@
     "step": "click-orbit-store",
     "url": "http://127.0.0.1:3300/portfolio/",
     "screenshot": "click-orbit-store.png"
-  },
-  {
-    "step": "cta-orbit-store",
-    "url": "http://127.0.0.1:3300/portfolio/projects/orbit-store/",
-    "screenshot": "cta-orbit-store.png"
-  },
-  {
-    "step": "cta-tisheh-manager",
-    "url": "http://127.0.0.1:3300/portfolio/projects/tisheh-manager/",
-    "screenshot": "cta-tisheh-manager.png"
-  },
-  {
-    "step": "cta-janatahrir",
-    "url": "http://127.0.0.1:3300/portfolio/projects/janatahrir/",
-    "screenshot": "cta-janatahrir.png"
-  },
-  {
-    "step": "cta-codex-cos-team",
-    "url": "http://127.0.0.1:3300/portfolio/projects/codex-cos-team/",
-    "screenshot": "cta-codex-cos-team.png"
   }
 ]
