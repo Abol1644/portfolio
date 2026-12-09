@@ -10,7 +10,7 @@
 **Release target:** Portfolio V1 public launch  
 **Current gate:** P00 — protect and verify baseline
 
-**Selected Projects:** Phases 01/02 and bounded Phase 03 implementation are technically verified (`124c0af` and descendants). The owner authorized consolidation into `main` on 2026-12-07, including the production acceptance gate and evidence. Use `main` for review and ongoing development. The revised Orbit Store workspace awaits visual acceptance. The portfolio-wide P03 localization phase is separate.
+**Selected Projects:** Phases 01/02 and bounded Phase 03 implementation are technically verified (`124c0af` and descendants). The owner authorized consolidation into `main` on 2026-12-07, including the production acceptance gate and evidence. Use `main` for review and ongoing development. The Stage 01 Project Workspace awaits owner visual and performance acceptance. The portfolio-wide P03 localization phase is separate.
 
 > This is the execution plan reflecting the eight owner-approved product decisions of 2026-12-05, not authorization to implement all phases. The owner approves creative/product decisions and publication; the manager authorizes one bounded worker task at a time. The 2026-12-05 read-only Codex audit is the factual baseline. All future completion claims require evidence. No fresh repository tests were performed in preparing this document.
 
@@ -272,13 +272,13 @@ Design and implement approved work cards and a reusable, visually led detail lay
 
 ### P04-C — Pilot one real visual showcase
 
-#### Dedicated Project Pages — Stage 01 revision (2026-12-09)
+#### Dedicated Project Pages — Stage 01 Project Workspace (2026-12-09)
 
-- **The owner rejected the visual direction at `6a1a605`.** The dotted panel read as a conventional case study and the entrance was too subtle to perceive.
-- The revised Orbit Store page opens on a fitted desktop workspace. The title, four supplied images, palette, notes and stack share the canvas. Floating controls provide bounded pan, zoom, fit and reset, plus links to Selected Projects and adjacent projects.
-- The GSAP entrance assembles the modules over roughly 1.7 seconds. Image inspection animates from the selected object into the fullscreen viewer and preserves the canvas view on dismissal. Smaller screens use a naturally scrolling workspace, and reduced motion skips transition effects.
-- The checkpoint’s Next.js issue was a Home hydration mismatch caused by server and browser rounding in Technology Core. The orbit positions now serialize to the same precision in both environments.
-- **Stage 01 revision is ready for owner review.** Stage 02, Contact & Footer and deployment remain separate.
+- The owner rejected the visual direction at `6a1a605` and rejected the pannable canvas at `3aa8dfd` for limited practical value and poor animation performance. The owner approved the Project Workspace concept.
+- A persistent Next.js layout now serves all four project routes. It provides the project explorer, ordered navigation and responsive DOM artboard. Orbit Store has five interactive topics with optimized previews and a fullscreen image viewer. The other routes show concise briefs drawn from repository records.
+- Motion is event-driven. It covers entering the workspace, switching projects or topics and opening the explorer. The camera, pan, zoom and fit controls have been removed.
+- The final production Chromium trace at 4× CPU slowdown measured 1.84 s from cold navigation through the entrance, 597–744 ms per sampled project switch, 482 ms for topic switching and 319 ms for closing the desktop drawer. These timings include browser and route handling. Cold entry had a 176 ms long task, and one project switch had a 51 ms long task. The trace recorded zero dropped begin-frame events. The two-second idle sample recorded zero long tasks, layout, paint or presented frames.
+- Owner visual and performance acceptance remains pending. Stage 02 covers the remaining dedicated presentations.
 
 **Gate G04:** Owner accepts work section and pilot layout; static route navigation/direct refresh works; remaining project authoring is data/content-led rather than bespoke code duplication.
 

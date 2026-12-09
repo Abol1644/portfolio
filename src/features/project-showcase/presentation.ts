@@ -1,59 +1,100 @@
 import type { StaticImageData } from 'next/image'
+import type { projects } from '@/data/projects'
 
-export type ProjectNote = {
-  title: string
-  text: string
-}
-
-export type ShowcaseImage = {
+export type Project = (typeof projects)[number]
+export type Media = {
   image: StaticImageData
+  preview: StaticImageData
   label: string
   alt: string
-  placement?: 'lead' | 'companion' | 'detail'
-  note?: ProjectNote
 }
-
-export type ProjectPresentation = {
+export type Topic = {
+  title: string
+  caption: string
+  note: string
+  visual:
+    | { kind: 'screens'; indices: number[] }
+    | {
+        kind: 'identity'
+        logo: StaticImageData
+        alt: string
+        palette: { name: string; hex: string }[]
+      }
+    | {
+        kind: 'engineering'
+        stack: string[]
+        highlights: { title: string; text: string }[]
+      }
+    | { kind: 'brief'; items: string[] }
+}
+export type Presentation = {
   category?: string
   scope?: string
-  summary?: string
-  artboard?: {
-    workspace?: boolean
-    media?: readonly ShowcaseImage[]
-    identity?: {
-      image?: StaticImageData
-      alt?: string
-      colors?: readonly { name: string; hex: string }[]
-      note?: ProjectNote
-    }
-    notes?: readonly ProjectNote[]
-  }
-  highlights?: readonly ProjectNote[]
-  stack?: readonly string[]
+  media?: Media[]
+  topics: Topic[]
 }
 
-export const showcaseLabels = {
-  archive: 'Project archive',
-  back: 'Back to Selected Projects',
-  next: 'Next project',
+export const projectBriefs: Record<
+  Exclude<Project['slug'], 'orbit-store'>,
+  Presentation
+> = {
+  'tisheh-manager': {
+    topics: [
+      {
+        title: 'Overview',
+        caption: 'Construction management',
+        note: 'The application uses a Persian right-to-left interface.',
+        visual: {
+          kind: 'brief',
+          items: ['Sales', 'Orders', 'Warehouses', 'Distribution'],
+        },
+      },
+    ],
+  },
+  janatahrir: {
+    topics: [
+      {
+        title: 'Overview',
+        caption: 'Catalog and pricing',
+        note: 'Pricing tools support product price audits and comparisons.',
+        visual: {
+          kind: 'brief',
+          items: ['Product catalog', 'Price auditing', 'Price comparison'],
+        },
+      },
+    ],
+  },
+  'codex-cos-team': {
+    topics: [
+      {
+        title: 'Overview',
+        caption: 'Local MCP server',
+        note: 'The server coordinates work through Chat On Steroids.',
+        visual: {
+          kind: 'brief',
+          items: ['Coding tasks', 'Owner approvals', 'Independent reviews'],
+        },
+      },
+    ],
+  },
+}
+
+export const labels = {
+  home: 'Back to Home',
+  workspace: 'Project workspace',
+  explorer: 'Project explorer',
+  projects: 'Projects',
+  navigation: 'Project navigation',
   previous: 'Previous project',
-  artboard: 'Project workspace',
-  toolbar: 'Workspace controls',
-  panHint: 'Drag empty space to pan',
-  keyboardHint:
-    'Use arrow keys to pan, plus and minus to zoom, or zero to reset.',
-  zoomIn: 'Zoom in',
-  zoomOut: 'Zoom out',
-  zoom: 'Current zoom',
-  fit: 'Fit to view',
-  reset: 'Reset view',
-  inspect: (label: string) => `Inspect ${label}`,
-  identity: 'Brand identity',
-  palette: 'Interface palette',
-  engineering: 'Engineering highlights',
-  stack: 'Technology stack',
+  next: 'Next project',
+  index: 'Project index',
+  inspector: 'Visual inspector',
+  note: 'Live note',
+  inspect: (label: string) => 'Inspect ' + label,
   close: 'Close image viewer',
   previousImage: 'Previous image',
   nextImage: 'Next image',
-  imageCount: (current: number, total: number) => `${current} / ${total}`,
+  toggle: 'Toggle project explorer',
+  closeExplorer: 'Close project explorer',
 }
+export const numberLabel = (index: number) => String(index).padStart(2, '0')

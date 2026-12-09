@@ -1,245 +1,372 @@
-import type { ReactNode } from 'react'
+'use client'
+
 import Image from 'next/image'
-import Link from 'next/link'
-import ArrowBackIcon from '@mui/icons-material/ArrowBack'
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
-import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded'
-import OpenInFullIcon from '@mui/icons-material/OpenInFull'
-import { ShowcaseInteractions } from './ShowcaseInteractions'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import OpenInFull from '@mui/icons-material/OpenInFull'
+import ArrowBack from '@mui/icons-material/ArrowBack'
+import ArrowForward from '@mui/icons-material/ArrowForward'
+import Close from '@mui/icons-material/Close'
 import {
-  showcaseLabels as labels,
-  type ProjectNote,
-  type ProjectPresentation,
+  labels,
+  numberLabel,
+  type Project,
+  type Presentation,
+  type Media,
+  type Topic,
 } from './presentation'
 import styles from './ProjectShowcase.module.css'
 
-type ProjectLink = { slug: string; title: string }
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function ProjectNavigation({
-  backHref,
-  previousProject,
-  nextProject,
+function Viewer({
+  media,
+  index,
+  onDismiss,
 }: {
-  backHref?: string
-  previousProject?: ProjectLink
-  nextProject?: ProjectLink
+  media: Media[]
+  index: number
+  onDismiss: () => void
 }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [active, setActive] = useState(index)
+  const selected = media[active]
+  useLayoutEffect(() => {
+    const viewer = dialog.current!
+    viewer.showModal()
+    return () => viewer.close()
+  }, [])
+  function dismiss() {
+    const viewer = dialog.current
+    const close = () => {
+      viewer?.close()
+      onDismiss()
+    }
+    if (!viewer || reduced()) {
+      close()
+      return
+    }
+    if (viewer.dataset.closing) return
+    viewer.dataset.closing = ''
+    viewer.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: 140,
+      fill: 'forwards',
+    }).onfinish = close
+  }
+  function move(delta: number) {
+    setActive((i) => (i + delta + media.length) % media.length)
+  }
+  function keys(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key === 'Tab') {
+      const buttons = event.currentTarget.querySelectorAll('button')
+      const first = buttons[0],
+        last = buttons[buttons.length - 1]
+      if (event.target === (event.shiftKey ? first : last)) {
+        event.preventDefault()
+        const target = event.shiftKey ? last : first
+        target.focus()
+      }
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      const direction =
+        getComputedStyle(event.currentTarget).direction === 'rtl' ? -1 : 1
+      event.preventDefault()
+      move(event.key === 'ArrowRight' ? direction : -direction)
+    }
+  }
   return (
-    <nav
-      className={styles.navigation}
-      aria-label={labels.archive}
-      data-board-nav
+    <dialog
+      ref={dialog}
+      className={styles.viewer}
+      aria-labelledby="viewer-title"
+      onKeyDown={keys}
+      onCancel={(e) => {
+        e.preventDefault()
+        dismiss()
+      }}
     >
-      {backHref && (
-        <Link
-          className={styles.backLink}
-          href={backHref}
-          data-project-nav={backHref}
-          prefetch={false}
-        >
-          <GridViewRoundedIcon aria-hidden="true" />
-          <span>{labels.back}</span>
-        </Link>
-      )}
-      {(previousProject || nextProject) && (
-        <div className={styles.projectLinks}>
-          {previousProject && (
-            <Link
-              href={`/projects/${previousProject.slug}/`}
-              aria-label={`${labels.previous} — ${previousProject.title}`}
-              title={previousProject.title}
-              data-project-nav={`/projects/${previousProject.slug}/`}
-              prefetch={false}
-            >
-              <ArrowBackIcon
-                className={styles.directional}
-                aria-hidden="true"
-              />
-            </Link>
-          )}
-          {nextProject && (
-            <Link
-              href={`/projects/${nextProject.slug}/`}
-              aria-label={`${labels.next} — ${nextProject.title}`}
-              data-project-nav={`/projects/${nextProject.slug}/`}
-              prefetch={false}
-            >
-              <span>{nextProject.title}</span>
-              <ArrowForwardIcon
-                className={styles.directional}
-                aria-hidden="true"
-              />
-            </Link>
-          )}
+      <header>
+        <h2 id="viewer-title">{selected.label}</h2>
+        <button aria-label={labels.close} onClick={dismiss}>
+          <Close />
+        </button>
+      </header>
+      <Image
+        key={selected.image.src}
+        src={selected.image}
+        alt={selected.alt}
+        loading="eager"
+      />
+      {media.length > 1 && (
+        <div>
+          <button aria-label={labels.previousImage} onClick={() => move(-1)}>
+            <ArrowBack />
+          </button>
+          <span role="status">
+            {active + 1} / {media.length}
+          </span>
+          <button aria-label={labels.nextImage} onClick={() => move(1)}>
+            <ArrowForward />
+          </button>
         </div>
       )}
-    </nav>
+    </dialog>
   )
 }
 
-function Annotation({ note }: { note: ProjectNote }) {
+function Visual({
+  visual,
+  media,
+  description,
+  inspect,
+}: {
+  visual: Topic['visual']
+  media: Media[]
+  description: string
+  inspect: (index: number, button: HTMLButtonElement) => void
+}) {
+  if (visual.kind === 'screens')
+    return (
+      <div
+        className={
+          visual.indices.length > 1 ? styles.comparison : styles.single
+        }
+      >
+        {visual.indices.map((i) => {
+          const item = media[i]
+          return (
+            <button
+              key={i}
+              className={styles.preview}
+              aria-label={labels.inspect(item.label)}
+              aria-haspopup="dialog"
+              onClick={(e) => inspect(i, e.currentTarget)}
+            >
+              <Image src={item.preview} alt={item.alt} loading="eager" />
+              <span>
+                <OpenInFull />
+              </span>
+            </button>
+          )
+        })}
+      </div>
+    )
+  if (visual.kind === 'identity')
+    return (
+      <div className={styles.identity}>
+        <Image src={visual.logo} alt={visual.alt} loading="eager" />
+        <ul>
+          {visual.palette.map((color) => (
+            <li key={color.hex}>
+              <i style={{ background: color.hex }} />
+              <span>{color.name}</span>
+              <b>{color.hex}</b>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  if (visual.kind === 'engineering')
+    return (
+      <div className={styles.engineering}>
+        <ul>
+          {visual.stack.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+        {visual.highlights.map((item) => (
+          <div key={item.title}>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    )
   return (
-    <details className={styles.annotation} data-project-note data-board-marker>
-      <summary title={note.title}>
-        <span className={styles.noteIcon} aria-hidden="true" />
-        <span>{note.title}</span>
-      </summary>
-      <p className={styles.noteBody}>{note.text}</p>
-    </details>
+    <div className={styles.brief}>
+      <p>{description}</p>
+      <ul>
+        {visual.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
 export function ProjectShowcase({
-  title,
+  project,
   presentation,
-  artboardContent,
-  navigation,
 }: {
-  title: string
-  presentation: ProjectPresentation
-  artboardContent?: ReactNode
-  navigation?: {
-    backHref?: string
-    previousProject?: ProjectLink
-    nextProject?: ProjectLink
-  }
+  project: Project
+  presentation: Presentation
 }) {
-  const { category, scope, summary, artboard, highlights, stack } = presentation
-  const media = artboard?.media ?? []
-  const identity = artboard?.identity
+  const { topics, media = [] } = presentation
+  const [selection, setSelection] = useState({ index: 0, animated: false })
+  const active = selection.index
+  const [selected, setSelected] = useState<number | null>(null)
+  const container = useRef<HTMLElement>(null)
+  const frame = useRef<HTMLDivElement>(null)
+  const outgoing = useRef<Animation | null>(null)
+  const opener = useRef<HTMLButtonElement>(null)
+  const topic = topics[active]
+  const [category, scope] = project.category.split(' · ')
+
+  useLayoutEffect(() => {
+    const node = container.current!
+    const shell = node.closest<HTMLElement>('[data-workspace]')!
+    const first = !shell.hasAttribute('data-entered')
+    shell.dataset.entered = ''
+    const animations: Animation[] = []
+    if (!reduced()) {
+      node
+        .querySelectorAll<HTMLElement>('[data-reveal]')
+        .forEach((el, index) => {
+          const delay = first ? [350, 480, 550, 630, 790][index] : index * 28
+          const title = el.hasAttribute('data-title')
+          animations.push(
+            el.animate(
+              [
+                {
+                  transform: title ? 'translateY(90%)' : 'translateY(18px)',
+                  opacity: title ? 1 : 0,
+                },
+                { transform: 'translateY(0)', opacity: 1 },
+              ],
+              {
+                delay,
+                duration: first ? 360 : 250,
+                easing: 'cubic-bezier(.2,.7,.25,1)',
+                fill: 'backwards',
+              },
+            ),
+          )
+        })
+    }
+    return () => {
+      animations.forEach((animation) => animation.cancel())
+      outgoing.current?.cancel()
+    }
+  }, [])
+
+  function select(index: number) {
+    outgoing.current?.cancel()
+    if (active === index) return
+    if (reduced() || !frame.current) {
+      updateTopic(index)
+      return
+    }
+    const exit = frame.current.animate(
+      [
+        { opacity: 1, transform: 'translateY(0)' },
+        { opacity: 0.25, transform: 'translateY(-8px)' },
+      ],
+      { duration: 85, easing: 'ease-in' },
+    )
+    outgoing.current = exit
+    exit.onfinish = () => {
+      if (outgoing.current === exit) updateTopic(index)
+    }
+  }
+
+  function updateTopic(index: number) {
+    setSelection({ index, animated: true })
+  }
 
   return (
-    <ShowcaseInteractions
-      media={media}
-      arranged={Boolean(artboard?.workspace)}
-      navigation={navigation && <ProjectNavigation {...navigation} />}
+    <article
+      className={styles.project}
+      ref={container}
+      data-project={project.slug}
+      data-topic-motion={selection.animated || undefined}
     >
-      <header className={styles.header} data-board-module="title">
-        {category && (
-          <p className={styles.eyebrow} data-board-intro>
-            {category}
-          </p>
-        )}
-        <h1 className={styles.title} id="project-title" data-board-title>
-          {title}
-        </h1>
-        {(scope || summary) && (
-          <div className={styles.intro} data-board-intro>
-            {scope && <p className={styles.scope}>{scope}</p>}
-            {summary && <p>{summary}</p>}
+      <div className={styles.crumb} data-reveal>
+        {labels.projects}
+        <span>/</span>
+        <strong>{project.title}</strong>
+      </div>
+      <header className={styles.heading}>
+        <div>
+          <p className={styles.category}>{presentation.category ?? category}</p>
+          <div className={styles.mask}>
+            <h1 data-title data-reveal>
+              {project.title}
+              <span aria-hidden="true">.</span>
+            </h1>
           </div>
-        )}
+        </div>
+        <p className={styles.scope}>{presentation.scope ?? scope}</p>
       </header>
-
-      {media.map(({ image, label, alt, placement, note }, index) => (
-        <figure
-          className={styles.media}
-          key={label}
-          data-placement={placement}
-          data-board-module={placement ?? 'extra'}
-        >
-          <figcaption className={styles.caption}>
-            <span className={styles.index} aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            {label}
-          </figcaption>
-          <a
-            className={styles.preview}
-            href={image.src}
-            aria-label={labels.inspect(label)}
-            aria-haspopup="dialog"
-            data-inspect-image={index}
-          >
-            <Image src={image} alt={alt} loading="eager" />
-            <span className={styles.expand} aria-hidden="true">
-              <OpenInFullIcon />
-            </span>
-          </a>
-          {note && <Annotation note={note} />}
-        </figure>
-      ))}
-
-      {identity && (
+      <div className={styles.content}>
         <section
-          className={styles.identity}
-          aria-labelledby="identity-title"
-          data-board-module="identity"
+          className={styles.index}
+          data-reveal
+          aria-labelledby="index-title"
         >
-          <h2 id="identity-title" className={styles.caption}>
-            {labels.identity}
-          </h2>
-          <div className={styles.identityContent}>
-            {identity.image && (
-              <Image
-                src={identity.image}
-                alt={identity.alt ?? ''}
-                loading="eager"
-              />
-            )}
-            {identity.colors?.length ? (
-              <ul className={styles.palette} aria-label={labels.palette}>
-                {identity.colors.map(({ name, hex }) => (
-                  <li key={hex}>
-                    <span
-                      className={styles.swatch}
-                      style={{ backgroundColor: hex }}
-                      aria-hidden="true"
-                    />
-                    <span>{name}</span>
-                    <span className={styles.hex}>{hex}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+          <h2 id="index-title">{labels.index}</h2>
+          <div className={styles.topics}>
+            <div
+              className={styles.topicMarker}
+              style={{ transform: 'translateY(' + active * 100 + '%)' }}
+            />
+            {topics.map((item, index) => (
+              <button
+                key={item.title}
+                aria-pressed={active === index}
+                onClick={() => select(index)}
+              >
+                <span aria-hidden="true">{numberLabel(index + 1)}</span>
+                {item.title}
+              </button>
+            ))}
           </div>
-          {identity.note && <Annotation note={identity.note} />}
         </section>
-      )}
-
-      {highlights?.length || stack?.length ? (
-        <div className={styles.notes} data-board-module="notes">
-          {highlights?.length ? (
-            <section aria-labelledby="engineering-title">
-              <h2 className={styles.eyebrow} id="engineering-title">
-                {labels.engineering}
-              </h2>
-              <div className={styles.highlights}>
-                {highlights.map((note) => (
-                  <Annotation note={note} key={note.title} />
-                ))}
-              </div>
-            </section>
-          ) : null}
-          {stack?.length ? (
-            <section aria-labelledby="stack-title">
-              <h2 className={styles.eyebrow} id="stack-title">
-                {labels.stack}
-              </h2>
-              <ul className={styles.stack}>
-                {stack.map((technology) => (
-                  <li key={technology}>{technology}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-        </div>
-      ) : null}
-
-      {artboard?.notes?.map((note) => (
-        <div
-          className={styles.customModule}
-          key={note.title}
-          data-board-module="extra"
+        <section
+          className={styles.inspector}
+          data-reveal
+          aria-labelledby="inspector-title"
         >
-          <Annotation note={note} />
-        </div>
-      ))}
-      {artboardContent && (
-        <div className={styles.customModule} data-board-module="extra">
-          {artboardContent}
-        </div>
+          <div className={styles.caption}>
+            <h2 id="inspector-title">{labels.inspector}</h2>
+            <span>{topic.caption}</span>
+          </div>
+          <div className={styles.frame} ref={frame}>
+            <div
+              className={styles.visual}
+              key={topic.title}
+              data-visual={topic.visual.kind}
+            >
+              <Visual
+                visual={topic.visual}
+                media={media}
+                description={project.description}
+                inspect={(index, button) => {
+                  opener.current = button
+                  setSelected(index)
+                }}
+              />
+            </div>
+          </div>
+        </section>
+        <section
+          className={styles.note}
+          data-reveal
+          aria-labelledby="note-title"
+        >
+          <h2 id="note-title">{labels.note}</h2>
+          <div aria-live="polite">
+            <p key={topic.title}>{topic.note}</p>
+          </div>
+        </section>
+      </div>
+      {selected !== null && (
+        <Viewer
+          index={selected}
+          media={media}
+          onDismiss={() => {
+            setSelected(null)
+            opener.current?.focus({ preventScroll: true })
+          }}
+        />
       )}
-    </ShowcaseInteractions>
+    </article>
   )
 }

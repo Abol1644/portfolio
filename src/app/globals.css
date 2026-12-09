@@ -65,36 +65,6 @@ a:focus-visible {
   max-width: 38rem;
   line-height: 1.7;
 }
-.project-card {
-  width: min(calc(100% - 2.5rem), 680px);
-  margin: 8vh auto;
-  padding: clamp(1.5rem, 5vw, 3rem);
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-.back {
-  color: var(--text-secondary);
-  text-decoration: none;
-}
-.eyebrow {
-  margin: 3rem 0 1rem;
-  color: var(--accent);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-}
-.project-card h1 {
-  font: italic 400 clamp(2.5rem, 6vw, 4rem)/1 var(--font-display);
-}
-.description {
-  color: var(--text-secondary);
-  line-height: 1.7;
-}
-.footer {
-  margin-top: 3rem;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-}
 @media (max-width: 700px) {
   .about-section {
     width: calc(100% - 2.5rem);
