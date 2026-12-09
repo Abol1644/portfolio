@@ -34,7 +34,7 @@ export const orbitStore: Presentation = {
     {
       title: 'Overview',
       caption: 'Storefront',
-      note: 'Orbit Store brings AI API services and Counter-Strike 2 items into one searchable storefront. Category shortcuts sit just below the search field.',
+      note: 'Orbit Store is being built around two product lines: pay-as-you-go AI APIs and Counter-Strike 2 items. This screen shows the implemented search-first storefront design; live paid fulfillment remains part of the rollout roadmap.',
       visual: { kind: 'screens', indices: [0] },
     },
     {
@@ -67,18 +67,18 @@ export const orbitStore: Presentation = {
     {
       title: 'Engineering',
       caption: 'Frontend implementation',
-      note: 'The storefront uses Next.js, React and TypeScript. Shared visual rules connect the catalog and authentication screens.',
+      note: 'I worked across UI design and frontend engineering. The Next.js and TypeScript app combines bilingual presentation with Supabase-backed authentication, role-aware access and a catalog foundation; the payment and API gateway rollout is still in progress.',
       visual: {
         kind: 'engineering',
-        stack: ['Next.js', 'React', 'TypeScript'],
+        stack: ['Next.js', 'React', 'TypeScript', 'Supabase'],
         highlights: [
           {
-            title: 'Responsive interface',
-            text: 'Navigation condenses on mobile while catalog search stays visible.',
+            title: 'Bilingual product experience',
+            text: 'Responsive English and Persian interfaces share search, catalog and sign-in patterns.',
           },
           {
-            title: 'Design system',
-            text: 'Rounded inputs, dark surfaces and teal actions recur across both interfaces.',
+            title: 'Authentication and catalog foundation',
+            text: 'Supabase Auth, roles and database access policies support the expanding commerce interface.',
           },
         ],
       },

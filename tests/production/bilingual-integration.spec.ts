@@ -189,9 +189,11 @@ test('Home, Technology Core and Experience keep active state through locale chan
   await expect(page.locator('#project-panel-orbit-store')).toContainText(
     'فروشگاه',
   )
-  await expect(page.locator('#project-panel-orbit-store')).toContainText(
-    'تصاویر پروژه هنوز آماده نیستند.',
-  )
+  await expect(
+    page.locator(
+      '#project-panel-orbit-store [data-carousel-slide][aria-hidden="false"] img',
+    ),
+  ).toHaveAttribute('alt', /نمای دسکتاپ فروشگاه Orbit Store/)
   await expect(page.locator('#projects')).toHaveCSS('position', 'fixed')
   await expect(page).toHaveTitle('ابوالفضل باقری | نمونه‌کار')
   expect(
@@ -244,7 +246,7 @@ test('workspace topics, fullscreen media, metadata and project switching stay bi
   await expect(note).toContainText('در موبایل')
   await expect(
     page.locator('meta[name="description"]').first(),
-  ).toHaveAttribute('content', /فروشگاهی/)
+  ).toHaveAttribute('content', /پلتفرم در حال توسعه/)
 
   await page.evaluate(() => {
     document
@@ -299,7 +301,7 @@ test('workspace topics, fullscreen media, metadata and project switching stay bi
   )
   await expect(
     page.locator('meta[name="description"]').first(),
-  ).toHaveAttribute('content', /سامانه‌ای فارسی/)
+  ).toHaveAttribute('content', /سیستم CRM مصالح ساختمانی/)
 
   for (const slug of projectSlugs) {
     const response = await page.goto(`./projects/${slug}/`)
@@ -349,7 +351,7 @@ test('Home and Workspace hand off localized document metadata without blocking n
       page.locator('meta[name="description"]').first(),
     ).toHaveAttribute(
       'content',
-      locale === 'fa' ? /فروشگاهی/ : /online storefront/,
+      locale === 'fa' ? /پلتفرم در حال توسعه/ : /in-development AI API/,
     )
     await page.locator('[data-workspace] header a[href="/portfolio/"]').click()
     await expect(page).toHaveURL(baseURL!)

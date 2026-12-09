@@ -280,7 +280,7 @@
 }
 .heading h1 {
   margin: 0;
-  font: italic 400 clamp(4.5rem, 7.15vw, 8.35rem)/1.08 var(--font-display);
+  font: italic 400 clamp(2.7rem, 4.29vw, 5.01rem)/1.08 var(--font-display);
   letter-spacing: -0.055em;
   overflow-wrap: anywhere;
 }
@@ -737,7 +737,7 @@
     margin: 0;
   }
   .heading h1 {
-    font-size: clamp(3.55rem, 12.6vw, 5rem);
+    font-size: clamp(2.13rem, 7.56vw, 3rem);
   }
   .bar button span {
     display: none;

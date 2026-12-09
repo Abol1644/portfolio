@@ -6,28 +6,28 @@ export const projectPresentations: Record<
 > = {
   'tisheh-manager': {
     category: 'Enterprise product inspector',
-    scope: 'Construction operations · Persian RTL',
+    scope: 'Construction materials CRM · React / TypeScript',
     topics: [
       {
         title: 'Overview',
         caption: 'Construction operations',
-        note: 'Tisheh Manager is a production application for construction operations. Its Persian interface brings sales, orders, warehouses and distribution into a single system.',
+        note: 'Tisheh Manager is an RTL construction materials CRM. I worked on the React frontend, connecting sales, stock, distribution and management tools to a .NET REST API.',
         visual: {
           kind: 'study',
           layout: 'operations',
-          heading: 'Construction operations in one system',
+          heading: 'An operations workspace built for Persian teams',
           details: [
             {
               title: 'Sales & orders',
-              text: 'Commercial activity and order management.',
+              text: 'Sales tabs, account selection and a multi-shipment cart.',
             },
             {
               title: 'Warehouses',
-              text: 'Inventory management across warehouse operations.',
+              text: 'Inbound receipts, stock and outbound transfers.',
             },
             {
               title: 'Distribution',
-              text: 'Logistics and distribution within the same application.',
+              text: 'Vehicle management, delivery costs and mapped geofences.',
             },
           ],
           media: {
@@ -42,27 +42,30 @@ export const projectPresentations: Record<
       },
       {
         title: 'Workflow',
-        caption: 'Orders and fulfillment',
-        note: 'An order is one part of a larger operational workflow. The system also covers warehouse work and distribution.',
+        caption: 'Sales wizard and shipment cart',
+        note: 'The sales interface uses desktop tabs and a step-based mobile flow. The cart handles multiple shipments, transport choices, discounts and order totals.',
         visual: {
           kind: 'study',
           layout: 'operations',
-          heading: 'Orders within the wider workflow',
+          heading: 'Sales, cart and fulfillment in one flow',
           details: [
-            { title: 'Sales', text: 'The commercial side of an order.' },
+            {
+              title: 'Sales',
+              text: 'Choose an account, category and products.',
+            },
             {
               title: 'Warehouse operations',
-              text: 'The inventory side of fulfillment.',
+              text: 'Assign goods to shipments and plan stock movements.',
             },
             {
               title: 'Distribution',
-              text: 'The logistics side of fulfillment.',
+              text: 'Select transport options and calculate delivery costs.',
             },
           ],
           media: {
             src: null,
             alt: 'Order workflow in Tisheh Manager',
-            caption: 'Order workflow and operational handoffs.',
+            caption: 'Multi-shipment cart and sales wizard.',
             aspectRatio: 16 / 10,
             placeholderLabel: 'Workflow Screen Placeholder',
             placeholderType: 'diagram',
@@ -72,19 +75,19 @@ export const projectPresentations: Record<
       {
         title: 'Operations',
         caption: 'Warehouses and distribution',
-        note: 'Warehouse and distribution work are part of the same operational scope as sales and orders.',
+        note: 'Warehouse receipts and transfers share the system with fleet administration, vehicle costs and polygon-based geofencing on Leaflet maps.',
         visual: {
           kind: 'study',
           layout: 'operations',
-          heading: 'Inventory and logistics',
+          heading: 'Inventory, transfers and mapped delivery areas',
           details: [
             {
               title: 'Warehouse management',
-              text: 'Manage stock within the construction business.',
+              text: 'Warehouse records, stock receipts and transfers.',
             },
             {
               title: 'Distribution',
-              text: 'Support the movement of goods out of warehouses.',
+              text: 'Fleet management, fare configuration and geofences.',
             },
           ],
           media: {
@@ -99,17 +102,20 @@ export const projectPresentations: Record<
       },
       {
         title: 'ERP / CRM Scope',
-        caption: 'Business management',
-        note: 'The scope spans commercial and operational work. Sales and orders sit alongside inventory and logistics.',
+        caption: 'Business and access model',
+        note: 'The application also supports company and financial-period selection, roles and permissions, management tools and a Persian Jalali calendar.',
         visual: {
           kind: 'study',
           layout: 'operations',
-          heading: 'Commercial and operational scope',
+          heading: 'A multi-company, role-aware CRM',
           details: [
-            { title: 'CRM scope', text: 'Sales and order management.' },
             {
-              title: 'ERP scope',
-              text: 'Warehouses, inventory and distribution.',
+              title: 'Sales domain',
+              text: 'Orders, accounts, products and pricing.',
+            },
+            {
+              title: 'Operational controls',
+              text: 'Warehouses, fleet, work groups and role-based access.',
             },
           ],
           media: {
@@ -125,23 +131,23 @@ export const projectPresentations: Record<
       {
         title: 'Engineering',
         caption: 'Frontend implementation',
-        note: 'The frontend work at Eskan Tisheh included migration from Blazor to React, reusable components and REST API integration.',
+        note: 'My frontend work included a migration from Blazor to React, reusable interface components and integration with the existing .NET API. Business logic, state and API requests are separated into their own layers.',
         visual: {
           kind: 'study',
           layout: 'operations',
-          heading: 'A frontend for Persian operations',
+          heading: 'React architecture for a complex RTL product',
           details: [
             {
               title: 'React migration',
-              text: 'The frontend moved from Blazor to React.',
+              text: 'A React 19 / Vite / TypeScript frontend replaced Blazor views.',
             },
             {
               title: 'Interface architecture',
-              text: 'Reusable components and responsive layouts.',
+              text: 'MUI, reusable elements and desktop/mobile workflows.',
             },
             {
               title: 'Data integration',
-              text: 'REST APIs connect the interface to application data.',
+              text: 'Axios API modules, Zustand stores and isolated domain logic.',
             },
           ],
           media: {
@@ -157,35 +163,36 @@ export const projectPresentations: Record<
     ],
   },
   'motion-agency': {
-    category: 'Interactive engineering inspector',
-    scope: 'AI-assisted motion graphics production',
+    category: 'Creative workflow inspector',
+    scope: 'Three-session workflow · Python audio analysis',
     topics: [
       {
         title: 'Overview',
-        caption: 'Framework at a glance',
-        note: 'Motion Agency brings multi-agent creative work and motion production into one framework. Structured handoffs connect the creative work to animation, rendering and QA.',
+        caption: 'A directed creative workflow',
+        note: 'Motion Agency documents a process for producing code-authored motion graphics from a brief and an approved storyboard. Three separate AI sessions and a local Python music analysis script are connected through deliberate manual handoffs.',
         visual: {
           kind: 'study',
           layout: 'flow',
-          heading: 'From creative direction to rendered motion',
+          heading: 'From brief to synchronized motion',
           details: [
             {
-              title: 'Creative workflow',
-              text: 'Agents develop the storyboard and Creative DNA.',
+              title: 'Creative direction',
+              text: 'Session 1 develops a concept and seeks storyboard approval.',
             },
             {
-              title: 'Animation runtime',
-              text: 'Structured handoffs carry direction into production.',
+              title: 'Music and timing',
+              text: 'Session 3 supplies audio; a local script estimates beats and onsets.',
             },
             {
-              title: 'Render & QA',
-              text: 'The render application produces output for automated checks.',
+              title: 'Motion production',
+              text: 'Session 2 authors animation; local capture can produce a silent video.',
             },
           ],
           media: {
             src: null,
-            alt: 'Demonstration of Motion Agency’s production workflow',
-            caption: 'End-to-end framework demo.',
+            alt: 'Approved storyboard and example code-authored motion production',
+            caption:
+              'Storyboard-to-motion example (pending an approved video).',
             aspectRatio: 16 / 9,
             placeholderLabel: 'Framework Demo Placeholder',
             placeholderType: 'demo',
@@ -194,31 +201,31 @@ export const projectPresentations: Record<
         },
       },
       {
-        title: 'Agent Architecture',
-        caption: 'Creative collaboration',
-        note: 'Storyboards and Creative DNA are part of the framework’s shared creative context. Structured handoffs give downstream stages a defined input.',
+        title: 'Creative Direction',
+        caption: 'Brief and storyboard approval',
+        note: 'A director session gathers the brief and assets, explores an idea and submits a storyboard for approval. Approval is an explicit gate; each later session receives the necessary context in a self-contained handoff.',
         visual: {
           kind: 'study',
           layout: 'flow',
-          heading: 'How creative direction is handed off',
+          heading: 'A storyboard before any production',
           details: [
             {
-              title: 'Storyboard generation',
-              text: 'Establish the sequence of the motion piece.',
+              title: 'Brief',
+              text: 'Collect the goals, assets and constraints.',
             },
             {
-              title: 'Creative DNA',
-              text: 'Capture the creative direction used across the workflow.',
+              title: 'Storyboard',
+              text: 'Set the visual sequence and confirm the creative direction.',
             },
             {
-              title: 'Structured handoff',
-              text: 'Pass creative decisions forward in a defined form.',
+              title: 'Approval',
+              text: 'The owner signs off before the production prompt is prepared.',
             },
           ],
           media: {
             src: null,
-            alt: 'Detailed map of Motion Agency’s creative agents and handoffs',
-            caption: 'Agent relationships and handoff boundaries.',
+            alt: 'Creative direction and storyboard approval steps',
+            caption: 'Brief, concept, storyboard and approval handoff.',
             aspectRatio: 16 / 9,
             placeholderLabel: 'Agent Map Placeholder',
             placeholderType: 'diagram',
@@ -226,28 +233,31 @@ export const projectPresentations: Record<
         },
       },
       {
-        title: 'Production Pipeline',
-        caption: 'Production stages',
-        note: 'The pipeline connects storyboard generation and structured handoffs to production in the animation runtime, then rendering and automated QA.',
+        title: 'Music Analysis',
+        caption: 'Timing as production input',
+        note: 'A separate music session provides an authorized track. The local analysis script estimates duration, tempo, beats, onsets and energy, then returns a report to the director. These estimates are reviewed by ear before timing animation cues.',
         visual: {
           kind: 'study',
           layout: 'flow',
-          heading: 'A production pipeline with explicit handoffs',
+          heading: 'Turn audio into an editable timing map',
           details: [
             {
-              title: 'Define',
-              text: 'Generate the storyboard and establish Creative DNA.',
+              title: 'Select audio',
+              text: 'Choose a permitted music track in a separate session.',
             },
             {
-              title: 'Produce',
-              text: 'Carry the work into the unified animation runtime.',
+              title: 'Analyze',
+              text: 'Python exports text and JSON timing reports with source hashes.',
             },
-            { title: 'Review', text: 'Render the piece and run automated QA.' },
+            {
+              title: 'Review',
+              text: 'Check the estimated cues before writing the production prompt.',
+            },
           ],
           media: {
             src: null,
-            alt: 'Detailed diagram of Motion Agency’s production pipeline',
-            caption: 'A closer look at pipeline stages and artifacts.',
+            alt: 'Music timing report with beats, onsets and energy measurements',
+            caption: 'Local audio analysis report and timing cues.',
             aspectRatio: 16 / 9,
             placeholderLabel: 'Pipeline Visualization Placeholder',
             placeholderType: 'diagram',
@@ -255,31 +265,31 @@ export const projectPresentations: Record<
         },
       },
       {
-        title: 'Runtime',
-        caption: 'Animation execution',
-        note: 'The unified animation runtime sits between the structured creative handoff and the render application.',
+        title: 'Production Handoff',
+        caption: 'Code-authored animation',
+        note: 'The director combines the approved storyboard with the analyzed timing into a self-contained prompt. The motion production session writes browser animation code; the workflow does not claim that sessions share state or run automatically.',
         visual: {
           kind: 'study',
           layout: 'flow',
-          heading: 'A shared runtime for animation',
+          heading: 'From approved cues to browser animation',
           details: [
             {
               title: 'Input',
-              text: 'Receive the structured production handoff.',
+              text: 'Storyboard, timing report and authorized media.',
             },
             {
-              title: 'Runtime',
-              text: 'Run the animation in a unified environment.',
+              title: 'Animation',
+              text: 'Code-authored browser scenes with a controllable timeline.',
             },
             {
-              title: 'Render application',
-              text: 'Turn the animation into a reviewable output.',
+              title: 'Capture',
+              text: 'Frame-by-frame capture is documented for local tools.',
             },
           ],
           media: {
             src: null,
-            alt: 'Flow diagram showing the animation runtime and render application',
-            caption: 'Runtime inputs and render boundaries.',
+            alt: 'Browser animation handoff and local frame capture workflow',
+            caption: 'Production prompt, browser scene and local capture.',
             aspectRatio: 16 / 9,
             placeholderLabel: 'Runtime Diagram Placeholder',
             placeholderType: 'diagram',
@@ -287,24 +297,27 @@ export const projectPresentations: Record<
         },
       },
       {
-        title: 'Output System',
-        caption: 'Rendered output and review',
-        note: 'The output stage brings rendered motion and automated QA into the same production workflow.',
+        title: 'Delivery',
+        caption: 'Video output and review',
+        note: 'The documented capture path renders a silent MP4; adding an authorized soundtrack is a separate step. The output must be reviewed for timing, visual quality and audio rights, not presented as an automatically validated finished video.',
         visual: {
           kind: 'study',
           layout: 'flow',
-          heading: 'Rendering and quality review',
+          heading: 'A reviewable motion deliverable',
           details: [
             {
               title: 'Render',
-              text: 'Produce the motion piece in the render application.',
+              text: 'Capture browser frames and encode a silent MP4 locally.',
             },
-            { title: 'Check', text: 'Run automated QA against the output.' },
+            {
+              title: 'Review',
+              text: 'Check motion, music synchronization and permitted asset usage.',
+            },
           ],
           media: {
             src: null,
             alt: 'A rendered motion piece produced by Motion Agency',
-            caption: 'Rendered motion sample.',
+            caption: 'Approved rendered sample (not yet supplied).',
             aspectRatio: 16 / 9,
             placeholderLabel: 'Output Preview Placeholder',
             placeholderType: 'demo',
@@ -315,31 +328,31 @@ export const projectPresentations: Record<
     ],
   },
   janatahrir: {
-    category: 'Commerce showcase',
-    scope: 'E-commerce · Catalog and price management',
+    category: 'Commerce operations inspector',
+    scope: 'Retail catalog · Python / Bale integration',
     topics: [
       {
         title: 'Overview',
-        caption: 'Commerce and catalog',
-        note: 'The project combines an e-commerce storefront with catalog management and tools for auditing and comparing product prices.',
+        caption: 'Retail tooling and catalog',
+        note: 'My documented work around Jana Tahrir includes product-price review and a Python Bale bot integrated with the store catalog. The bot helps customers discover products and lets administrators publish catalog posts to a channel.',
         visual: {
           kind: 'study',
           layout: 'commerce',
-          heading: 'Storefront and catalog',
+          heading: 'Store catalog, product discovery and publishing',
           details: [
             {
-              title: 'Commerce',
-              text: 'An online storefront for browsing products.',
+              title: 'Retail catalog',
+              text: 'The existing store provides product details, prices and images.',
             },
             {
-              title: 'Catalog tools',
-              text: 'Product management, price auditing and comparison.',
+              title: 'Supporting tools',
+              text: 'Product-price audits and a catalog-connected Bale bot.',
             },
           ],
           media: {
             src: null,
             alt: 'Jana Tahrir storefront brand artwork',
-            caption: 'Brand artwork for the storefront.',
+            caption: 'Jana Tahrir store identity (approved artwork pending).',
             aspectRatio: 4 / 3,
             placeholderLabel: 'Storefront Brand Placeholder',
             placeholderType: 'brand',
@@ -348,26 +361,26 @@ export const projectPresentations: Record<
       },
       {
         title: 'Storefront',
-        caption: 'Desktop storefront',
-        note: 'This view focuses on the customer-facing storefront. Catalog and pricing tools support the commercial work behind it.',
+        caption: 'Source of product data',
+        note: 'The bot reads the existing store catalog through an authenticated integration. Its browsing and publishing flows depend on the catalog’s categories, brands, prices, discounts and image URLs. This showcase does not claim I built the original storefront.',
         visual: {
           kind: 'study',
           layout: 'commerce',
-          heading: 'The customer-facing catalog',
+          heading: 'The store as a source of truth',
           details: [
             {
-              title: 'Storefront',
-              text: 'Browse the product catalog in the online store.',
+              title: 'Product source',
+              text: 'Fetch names, prices, categories and product images.',
             },
             {
-              title: 'Catalog management',
-              text: 'Maintain the products behind the storefront.',
+              title: 'Integration',
+              text: 'Use the store API to power Bale discovery and posting.',
             },
           ],
           media: {
             src: null,
             alt: 'Jana Tahrir desktop storefront',
-            caption: 'Desktop storefront capture.',
+            caption: 'Existing store catalog (reference screenshot pending).',
             aspectRatio: 4 / 3,
             placeholderLabel: 'Storefront Placeholder',
             placeholderType: 'desktop',
@@ -375,79 +388,83 @@ export const projectPresentations: Record<
         },
       },
       {
-        title: 'Product Presentation',
-        caption: 'Catalog and pricing',
-        note: 'The project scope includes product catalog management. Price auditing and comparison sit alongside it as management tools.',
+        title: 'Product Discovery',
+        caption: 'Bale catalog browsing',
+        note: 'In Bale, visitors can browse by category or brand, search by name or product code, inspect discounts and select a product to receive a formatted message with its image and price.',
         visual: {
           kind: 'study',
           layout: 'commerce',
-          heading: 'Products and price information',
+          heading: 'A searchable retail catalog inside Bale',
           details: [
             {
-              title: 'Product catalog',
-              text: 'Present products in the commerce interface.',
+              title: 'Search and filters',
+              text: 'Paginated categories, brands and discount views.',
             },
             {
-              title: 'Price comparison',
-              text: 'Compare and audit product prices in dedicated tools.',
+              title: 'Product message',
+              text: 'Image, title, price and catalog tags sent into the chat.',
             },
           ],
           media: {
             src: null,
-            alt: 'Product grid in the Jana Tahrir catalog',
-            caption: 'Catalog view for reviewing product presentation.',
+            alt: 'Bale bot category and product browsing interface for Jana Tahrir',
+            caption: 'Bale category browsing and product message.',
             aspectRatio: 4 / 3,
-            placeholderLabel: 'Product Grid Placeholder',
-            placeholderType: 'desktop',
+            placeholderLabel: 'Bale Product Browse Screenshot Needed',
+            placeholderType: 'mobile',
           },
         },
       },
       {
-        title: 'Responsive Experience',
-        caption: 'Mobile storefront',
-        note: 'A mobile storefront capture will show how the catalog is presented at a narrow width.',
+        title: 'Scheduled Publishing',
+        caption: 'Catalog-to-channel automation',
+        note: 'An admin-controlled scheduler can select catalog products by category, brand, discount and image availability, then publish formatted posts to a configured Bale channel. Posting runs through explicit configuration and credentials.',
         visual: {
           kind: 'study',
           layout: 'commerce',
-          heading: 'The catalog at phone width',
+          heading: 'Product posts without repetitive copying',
           details: [
             {
-              title: 'Mobile view',
-              text: 'Compare this capture with the desktop view in Storefront once both are supplied.',
+              title: 'Selection rules',
+              text: 'Choose products with filters, pagination and post-count limits.',
+            },
+            {
+              title: 'Publishing',
+              text: 'Send a product photo and caption or a text-only fallback.',
             },
           ],
           media: {
             src: null,
-            alt: 'Jana Tahrir storefront on a narrow phone screen',
-            caption: 'Mobile storefront capture.',
+            alt: 'Jana Tahrir Bale channel with a scheduled product post',
+            caption: 'Example scheduled Bale product post.',
             aspectRatio: 9 / 16,
-            placeholderLabel: 'Mobile Commerce Placeholder',
+            placeholderLabel: 'Bale Channel Post Screenshot Needed',
             placeholderType: 'mobile',
           },
         },
       },
       {
         title: 'Contribution',
-        caption: 'Project scope',
-        note: 'Specific responsibilities and individual deliverables await owner confirmation.',
+        caption: 'Retail data and automation',
+        note: 'The available code documents the Bale catalog bot and scheduled posting workflow. Separate pricing-review work is part of the project record; results and ownership of the original store frontend are not claimed here.',
         visual: {
           kind: 'study',
           layout: 'commerce',
-          heading: 'Catalog and pricing work',
+          heading: 'Supporting day-to-day retail operations',
           details: [
             {
-              title: 'Product catalog',
-              text: 'The project includes catalog management.',
+              title: 'Bale integration',
+              text: 'Product search, category navigation and channel publishing.',
             },
             {
-              title: 'Pricing tools',
-              text: 'The project includes price auditing and comparison.',
+              title: 'Price review',
+              text: 'Manual product matching and competitor price checks.',
             },
           ],
           media: {
             src: null,
-            alt: 'A documented contribution to the Jana Tahrir project',
-            caption: 'Contribution detail pending confirmation.',
+            alt: 'Evidence of Jana Tahrir catalog integration and product-price review',
+            caption: 'Code and review evidence (approved capture pending).',
             aspectRatio: 4 / 3,
             placeholderLabel: 'Contribution Detail Placeholder',
             placeholderType: 'diagram',
@@ -457,14 +474,78 @@ export const projectPresentations: Record<
     ],
   },
   'codex-cos-team': {
+    category: 'Developer tooling inspector',
+    scope: 'Local MCP server · Python / SQLite',
     topics: [
       {
         title: 'Overview',
         caption: 'Local MCP server',
-        note: 'The server coordinates work through Chat On Steroids.',
+        note: 'Codex CoS Team is a local Python MCP bridge. It helps Codex supervise coding work executed in Chat On Steroids while keeping the human owner in control of task scope and destination.',
         visual: {
           kind: 'brief',
-          items: ['Coding tasks', 'Owner approvals', 'Independent reviews'],
+          items: [
+            'Python MCP server over STDIO',
+            'Chat On Steroids local control API',
+            'Owner-approved task supervision',
+          ],
+        },
+      },
+      {
+        title: 'Task Lifecycle',
+        caption: 'Approval and scope',
+        note: 'Codex proposes an objective, affected paths and acceptance criteria. The selected CoS session and the approved scope are bound to a durable task record before dispatch.',
+        visual: {
+          kind: 'brief',
+          items: [
+            'Propose and select the session',
+            'Approve a specific scope and destination',
+            'Dispatch only within the recorded task',
+          ],
+        },
+      },
+      {
+        title: 'Architecture',
+        caption: 'MCP and persistence',
+        note: 'The STDIO MCP adapter calls a typed workflow, which records task state in SQLite and communicates with CoS over its local control API.',
+        visual: {
+          kind: 'engineering',
+          stack: ['Python', 'MCP', 'SQLite', 'HTTP / SSE'],
+          highlights: [
+            {
+              title: 'Durable records',
+              text: 'SQLite tracks approvals, session bindings, attempts and review evidence.',
+            },
+            {
+              title: 'Local connection',
+              text: 'A bounded API client connects to CoS on loopback.',
+            },
+          ],
+        },
+      },
+      {
+        title: 'Monitoring',
+        caption: 'Execution and recovery',
+        note: 'The bridge tracks exact dispatched messages and watches session events. Event cursor persistence and reconciliation help prevent duplicate sends when delivery is uncertain.',
+        visual: {
+          kind: 'brief',
+          items: [
+            'Stable dispatch identifiers',
+            'SSE monitoring with a bounded fallback',
+            'Recoverable event cursors and retry limits',
+          ],
+        },
+      },
+      {
+        title: 'Review',
+        caption: 'Evidence and trust',
+        note: 'Worker reports are inputs, not proof of completion. The manager inspects the actual changes and checks acceptance evidence. The documented local-trusted mode does not authenticate the human owner.',
+        visual: {
+          kind: 'brief',
+          items: [
+            'Independent diff and test review',
+            'Provisional evidence-based acceptance',
+            'Optional signed owner approval',
+          ],
         },
       },
     ],

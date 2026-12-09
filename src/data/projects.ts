@@ -4,39 +4,65 @@ export type ProjectImage = {
   alt: string
   width: number
   height: number
+  altFa?: string
 }
+
+// Approved previews from the Orbit Store detail page, copied to stable public URLs.
+const orbitImages: readonly ProjectImage[] = [
+  {
+    src: '/portfolio/images/projects/orbit-store/01-overview.webp',
+    alt: 'Orbit Store desktop catalog with search and category shortcuts.',
+    altFa: 'نمای دسکتاپ فروشگاه Orbit Store با جست‌وجو و میان‌برهای دسته‌بندی.',
+    width: 1536,
+    height: 864,
+  },
+  {
+    src: '/portfolio/images/projects/orbit-store/02-mobile.webp',
+    alt: 'Orbit Store mobile storefront with compact navigation and search.',
+    altFa: 'نمای موبایل Orbit Store با ناوبری فشرده و جست‌وجوی محصولات.',
+    width: 540,
+    height: 1200,
+  },
+  {
+    src: '/portfolio/images/projects/orbit-store/03-sign-in.webp',
+    alt: 'Persian right-to-left sign-in screen for Orbit Store.',
+    altFa: 'صفحه ورود راست‌به‌چپ و فارسی در Orbit Store.',
+    width: 1536,
+    height: 864,
+  },
+]
 
 export const projects = [
   {
     slug: 'orbit-store',
-    category: 'Commerce · Next.js / React / TypeScript',
-    images: [] as readonly ProjectImage[],
+    category: 'Digital commerce · Next.js / React / Supabase',
+    images: orbitImages,
     title: 'Orbit Store',
     description:
-      'A modern online storefront built with Next.js, React, and TypeScript.',
+      'An in-development AI API and CS2 commerce platform. I designed the bilingual storefront and built its responsive React interface, authentication, and catalog foundations.',
   },
   {
     slug: 'tisheh-manager',
-    category: 'Operations · RTL application',
+    category: 'Enterprise CRM · React / TypeScript / MUI',
     images: [] as readonly ProjectImage[],
     title: 'Tisheh Manager',
     description:
-      'A Persian, right-to-left construction management system for sales, orders, warehouses, and distribution.',
+      'An RTL construction materials CRM with multi-shipment sales, warehouse transfers, fleet operations, geofencing and role-based access. I worked on its React frontend and API integration.',
   },
   {
     slug: 'janatahrir',
-    category: 'Commerce · Catalog & pricing tools',
+    category: 'Commerce tooling · Catalog / Bale bot',
     images: [] as readonly ProjectImage[],
     title: 'Janatahrir',
     description:
-      'An e-commerce project with product catalog management and tools for auditing and comparing product prices.',
+      'Catalog operations for a stationery store, including price review work and a Bale bot for browsing products, searching discounts and scheduling channel posts.',
   },
   {
     slug: 'codex-cos-team',
-    category: 'Developer tooling · MCP',
+    category: 'Developer tooling · Python / MCP / SQLite',
     images: [] as readonly ProjectImage[],
     title: 'Codex CoS Team',
     description:
-      'A local MCP server that coordinates coding tasks, owner approvals, and independent reviews through Chat On Steroids.',
+      'A Python MCP bridge for Codex and Chat On Steroids, with owner-bound task approval, durable SQLite state, session monitoring and evidence-based review.',
   },
 ] as const

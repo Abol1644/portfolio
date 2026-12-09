@@ -5,8 +5,8 @@ export const workspaceProjects = [
   {
     slug: 'motion-agency',
     title: 'Motion Agency',
-    category: 'Creative tooling · Motion graphics',
+    category: 'Creative workflow · AI / Python / motion',
     description:
-      'An AI-assisted motion graphics framework that connects multi-agent creative workflows to a shared animation runtime, rendering, and automated QA.',
+      'A documented three-session creative workflow for turning approved storyboards and music timing reports into code-authored motion graphics and local video captures.',
   },
 ] as const

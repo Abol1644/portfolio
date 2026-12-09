@@ -7,29 +7,33 @@ const projects = [
     title: 'Orbit Store',
     slug: 'orbit-store',
     description:
-      'A modern online storefront built with Next.js, React, and TypeScript.',
-    category: 'Commerce · Next.js / React / TypeScript',
+      'An in-development AI API and CS2 commerce platform. I designed the bilingual storefront and built its responsive React interface, authentication, and catalog foundations.',
+    category: 'Digital commerce · Next.js / React / Supabase',
+    hasMedia: true,
   },
   {
     title: 'Tisheh Manager',
     slug: 'tisheh-manager',
     description:
-      'A Persian, right-to-left construction management system for sales, orders, warehouses, and distribution.',
-    category: 'Operations · RTL application',
+      'An RTL construction materials CRM with multi-shipment sales, warehouse transfers, fleet operations, geofencing and role-based access. I worked on its React frontend and API integration.',
+    category: 'Enterprise CRM · React / TypeScript / MUI',
+    hasMedia: false,
   },
   {
     title: 'Janatahrir',
     slug: 'janatahrir',
     description:
-      'An e-commerce project with product catalog management and tools for auditing and comparing product prices.',
-    category: 'Commerce · Catalog & pricing tools',
+      'Catalog operations for a stationery store, including price review work and a Bale bot for browsing products, searching discounts and scheduling channel posts.',
+    category: 'Commerce tooling · Catalog / Bale bot',
+    hasMedia: false,
   },
   {
     title: 'Codex CoS Team',
     slug: 'codex-cos-team',
     description:
-      'A local MCP server that coordinates coding tasks, owner approvals, and independent reviews through Chat On Steroids.',
-    category: 'Developer tooling · MCP',
+      'A Python MCP bridge for Codex and Chat On Steroids, with owner-bound task approval, durable SQLite state, session monitoring and evidence-based review.',
+    category: 'Developer tooling · Python / MCP / SQLite',
+    hasMedia: false,
   },
 ]
 const evidence =
@@ -46,7 +50,7 @@ async function waitForHome(page: Page) {
   })
   await expect(page.locator('[data-loading-overlay]')).toHaveCount(0)
   await expect(page.getByAltText('Portrait of Abolfazl Bagheri')).toBeVisible()
-  await expect(page.locator('#projects img')).toHaveCount(0)
+  await expect(page.locator('#projects img')).toHaveCount(3)
 }
 
 async function visibleProject(page: Page, index: number, pinned: boolean) {
@@ -64,11 +68,18 @@ async function visibleProject(page: Page, index: number, pinned: boolean) {
     panel.getByText(project.description, { exact: true }),
   ).toBeVisible()
   await expect(panel.getByText(project.category, { exact: true })).toBeVisible()
-  await expect(
-    panel.getByText('Project screenshots are not available yet.', {
-      exact: true,
-    }),
-  ).toBeVisible()
+  if (project.hasMedia) {
+    await expect(panel.locator('[data-project-carousel] img')).toHaveCount(3)
+    await expect(
+      panel.locator('[data-carousel-slide][aria-hidden="false"] img'),
+    ).toBeVisible()
+  } else {
+    await expect(
+      panel.getByText('Project screenshots are not available yet.', {
+        exact: true,
+      }),
+    ).toBeVisible()
+  }
   const cta = panel.getByRole('link', {
     name: `View Project — ${project.title}`,
   })
@@ -85,9 +96,13 @@ async function visibleProject(page: Page, index: number, pinned: boolean) {
     for (const node of [
       panel.getByText(project.description, { exact: true }),
       panel.getByText(project.category, { exact: true }),
-      panel.getByText('Project screenshots are not available yet.', {
-        exact: true,
-      }),
+      ...(project.hasMedia
+        ? [panel.locator('[data-carousel-slide][aria-hidden="false"] img')]
+        : [
+            panel.getByText('Project screenshots are not available yet.', {
+              exact: true,
+            }),
+          ]),
       cta,
     ]) {
       await expect(node).toBeInViewport({ ratio: 1 })
@@ -118,7 +133,7 @@ async function wheelToProject(page: Page, index: number, direction: 1 | -1) {
   )
 }
 
-test('production wheel scrolling, reverse scrolling, entire-row clicks and CTA navigation with zero media', async ({
+test('production wheel scrolling, reverse scrolling, real Orbit media and CTA navigation', async ({
   browser,
   baseURL,
 }) => {
