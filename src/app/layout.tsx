@@ -30,6 +30,28 @@ const geist = localFont({
   display: 'swap',
 })
 
+const doran = localFont({
+  src: [
+    { path: '../assets/fonts/DoranFaNum-Regular.ttf', weight: '400' },
+    { path: '../assets/fonts/DoranFaNum-Medium.ttf', weight: '500' },
+    { path: '../assets/fonts/DoranFaNum-Bold.ttf', weight: '700' },
+    { path: '../assets/fonts/DoranFaNum-ExtraBold.ttf', weight: '800' },
+  ],
+  variable: '--font-doran',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+})
+
+const iranSans = localFont({
+  src: '../assets/fonts/IRANSansXV.ttf',
+  weight: '100 900',
+  variable: '--font-iran-sans',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+})
+
 export const metadata: Metadata = {
   title: 'Abolfazl Bagheri | Portfolio',
   description: 'Design and development by Abolfazl Bagheri.',
@@ -42,7 +64,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`dark ${bodoniModa.variable} ${geist.variable}`}
+      className={`dark ${bodoniModa.variable} ${geist.variable} ${doran.variable} ${iranSans.variable}`}
       suppressHydrationWarning
     >
       <head>
