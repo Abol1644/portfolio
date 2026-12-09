@@ -1,0 +1,96 @@
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 6rem);
+  width: min(85%, 1600px);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 6vw, 6.5rem);
+  border-block-start: 1px solid var(--border);
+}
+
+.signature {
+  container-type: inline-size;
+}
+
+.name {
+  margin: 0;
+  font:
+    italic 400 clamp(1rem, 15.2cqw, 9rem) / 1.02 var(--font-bodoni-moda),
+    Didot,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.name span {
+  color: var(--accent);
+}
+
+.activity {
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.profile {
+  display: inline-block;
+  margin-block-end: 0.75rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.profile:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.profile span {
+  color: var(--accent);
+  margin-inline-start: 0.15em;
+}
+
+.chart {
+  min-block-size: 4rem;
+}
+
+.chart :global(.react-activity-calendar__calendar) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart:lang(fa) > div,
+.chart:lang(fa) :global(.react-activity-calendar__footer) {
+  direction: rtl;
+}
+
+.chart:lang(fa) :global(.react-activity-calendar__legend-colors) {
+  margin-left: 0 !important;
+  margin-inline-start: auto !important;
+}
+
+@media (max-width: 1024px) {
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .activity {
+    width: min(100%, 36rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .footer {
+    width: calc(100% - 2.5rem);
+  }
+}
+
+@media (max-width: 540px) {
+  .chart :global(.react-activity-calendar__legend-month) > :nth-child(even) {
+    visibility: hidden;
+  }
+}
