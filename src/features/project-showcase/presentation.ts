@@ -18,6 +18,7 @@ export type ProjectPresentation = {
   scope?: string
   summary?: string
   artboard?: {
+    workspace?: boolean
     media?: readonly ShowcaseImage[]
     identity?: {
       image?: StaticImageData
@@ -35,8 +36,17 @@ export const showcaseLabels = {
   archive: 'Project archive',
   back: 'Back to Selected Projects',
   next: 'Next project',
-  artboard: 'Project artboard',
-  inspectHint: 'Select an image to inspect it',
+  previous: 'Previous project',
+  artboard: 'Project workspace',
+  toolbar: 'Workspace controls',
+  panHint: 'Drag empty space to pan',
+  keyboardHint:
+    'Use arrow keys to pan, plus and minus to zoom, or zero to reset.',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  zoom: 'Current zoom',
+  fit: 'Fit to view',
+  reset: 'Reset view',
   inspect: (label: string) => `Inspect ${label}`,
   identity: 'Brand identity',
   palette: 'Interface palette',

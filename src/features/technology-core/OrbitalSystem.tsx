@@ -436,8 +436,9 @@ export function OrbitalSystem({
                       key={technology.id}
                       className={styles.nodeMount}
                       style={{
-                        left: `${50 + Math.cos(angle) * 50}%`,
-                        top: `${50 + Math.sin(angle) * 50}%`,
+                        // Keep server and browser coordinates identical at hydration.
+                        left: `${(50 + Math.cos(angle) * 50).toFixed(4)}%`,
+                        top: `${(50 + Math.sin(angle) * 50).toFixed(4)}%`,
                       }}
                     >
                       <div data-upright className={styles.upright}>

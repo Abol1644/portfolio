@@ -10,6 +10,7 @@ export const orbitStore = {
   summary:
     'A storefront for AI API services and Counter-Strike 2 items, built around a Saturn-inspired identity.',
   artboard: {
+    workspace: true,
     media: [
       {
         placement: 'lead',

@@ -34,6 +34,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         presentation={orbitStore}
         navigation={{
           backHref: '/#projects',
+          previousProject: projects.at(-1),
           nextProject: projects[projects.indexOf(project) + 1],
         }}
       />
