@@ -5,6 +5,7 @@ import { scrollConfig } from './scrollConfig'
 import { createHomeScenes } from './scrollScenes'
 import { createLightTransition } from './lightTransition'
 import { createProjectsScene } from './projectsScene'
+import { createExperienceScene } from '../professional-experience/experienceScene'
 
 /** Home-only enhancement; native scrolling is the default and failure path. */
 export function ScrollExperience() {
@@ -27,7 +28,6 @@ export function ScrollExperience() {
       delete root.dataset.scrollMode
       if (!media.matches || navigator.maxTouchPoints > 0 || disposed) return
       const wantsProjects = !wantsLight && projectsHeight.matches
-      if (!wantsSmooth && !wantsLight && !wantsProjects) return
 
       void Promise.all([
         wantsSmooth ? import('lenis').catch(() => null) : Promise.resolve(null),
@@ -44,6 +44,7 @@ export function ScrollExperience() {
           let tick: ((time: number) => void) | undefined
           let unsubscribe: (() => void) | undefined
           let restoreScene: (() => void) | undefined
+          let restoreExperience: (() => void) | undefined
           const wantsToolkitAnchor =
             current === 1 && location.hash === '#technology-core'
           let pendingToolkitAnchor = wantsToolkitAnchor
@@ -104,6 +105,7 @@ export function ScrollExperience() {
             window.removeEventListener('load', refresh)
             if (tick) gsap.ticker.remove(tick)
             unsubscribe?.()
+            restoreExperience?.()
             restoreScene?.()
             scenes.dispose()
             lenis?.destroy()
@@ -138,21 +140,27 @@ export function ScrollExperience() {
                 },
               })
             }
+            const initialHash = current === 1 ? location.hash : ''
+            const setScroll = lenis
+              ? (top: number, refresh?: boolean) => {
+                  if (refresh) lenis?.resize()
+                  lenis?.scrollTo(top, { immediate: true, force: true })
+                }
+              : undefined
             if (wantsProjects) {
               restoreScene = createProjectsScene(
                 gsap,
                 scenes,
-                current === 1 ? location.hash : '',
-                lenis
-                  ? (top, refresh) => {
-                      // New section anchors follow pin creation, which changes
-                      // Lenis's scroll limit. Row navigation needs no resize.
-                      if (refresh) lenis?.resize()
-                      lenis?.scrollTo(top, { immediate: true, force: true })
-                    }
-                  : undefined,
+                initialHash,
+                setScroll,
               )
             }
+            restoreExperience = createExperienceScene(
+              gsap,
+              ScrollTrigger,
+              initialHash,
+              setScroll,
+            )
             refresh()
             if (document.readyState !== 'complete')
               window.addEventListener('load', refresh, { once: true })

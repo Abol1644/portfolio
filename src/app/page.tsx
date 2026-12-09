@@ -5,6 +5,7 @@ import { LoadingExperience } from '@/features/experience/LoadingExperience'
 import { ScrollExperience } from '@/features/experience/ScrollExperience'
 import environment from '@/features/home/AmbientEnvironment.module.css'
 import { TechnologyCoreSection } from '@/features/technology-core/TechnologyCoreSection'
+import { ProfessionalExperienceSection } from '@/features/professional-experience/ProfessionalExperienceSection'
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
       </AmbientEnvironment>
       <ProjectList />
       <TechnologyCoreSection />
+      <ProfessionalExperienceSection />
       <section
         className="about-section"
         id="about"

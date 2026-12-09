@@ -214,11 +214,18 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 
 ### Technology Core — Stage 02 visual refinement and interaction (2026-12-09)
 
-- **Stage 02 implemented. Owner visual acceptance pending.** The final inventory is 27 nodes across 5 Design, 12 Engineering and 10 Motion & Workflow. OpenCode and Claude have local marks and descriptions, and Canvas 2D and Lenis are absent from the display. Lenis remains available to the existing scroll preview.
+- **Stage 02 owner visually accepted (2026-12-09).** The final inventory is 27 nodes across 5 Design, 12 Engineering and 10 Motion & Workflow. OpenCode and Claude have local marks and descriptions, and Canvas 2D and Lenis are absent from the display. Lenis remains available to the existing scroll preview.
 - The existing AB monogram sits at the center. The Technology Core desktop width cap is 1500px. A single Canvas 2D surface paints the green pixel field and pointer halo, and the node marks respond to hover within their fixed button bounds. The entrance starts after the Projects color has fully cleared.
 - The Live Note sits below “Ideas into experiences.” and follows technology and category inspection. Compact screens use category-specific technology controls, and a collapsed directory preserves access to all descriptions in reduced-motion or script-free use.
 - Verification against the static export under `/portfolio/` covered the inventory, assets, motion and visibility controls, responsive geometry, keyboard and touch inspection, and native and Lenis Projects transitions. Review captures and the short interaction recording are in `test-results/technology-core-stage02/`.
-- **Owner review remains open** for visual balance, motion feel and the compact inspection layout.
+
+### Professional Experience — Stage 01 content and implementation (2026-12-09)
+
+- **Stage 01 implementation complete. Employment content pending.** Experience follows Technology Core on Home. The desktop timeline pins when its content fits, synchronizes chapter content, marker and progress with scroll position, and supports direct selection. Compact, short, reduced-motion and script-free layouts render the full chronological list in document flow.
+- The [approved résumé](Resume.pdf) verifies Eskan Tisheh, Senior Front-End Designer & Developer, July 2024–Present, with CRM/ERP work, Tisheh Manager, the Blazor-to-React migration, API integration and AI-assisted workflows. The [Tisheh Manager project entry](../src/data/projects.ts) corroborates the platform scope. Almas Computer Services, Tuka Graphic and Chap Online await owner-approved roles, dates and responsibilities. The public timeline contains one chapter.
+- TypeScript, scoped ESLint and Prettier, six unit tests, and the static build passed. The repository-wide format check flagged 26 existing files outside this change. All 17 production Chromium cases passed against `/portfolio/`, including Experience, Selected Projects and Technology Core. All four existing project routes returned HTTP 200.
+- Desktop and mobile production screenshots are in `test-results/professional-experience-stage01/`. The `fixture/` subfolder contains four-chapter progression screenshots and a short recording. An isolated static export used clearly labeled sample chapters to verify forward and reverse progression in native and Lenis modes.
+- Stage 02 remains open for editorial and motion refinement with the final career copy, final regression checks, Persian copy review with the planned locale foundation, and owner visual acceptance.
 
 ## 7. P03 — Bilingual foundations and responsive desktop adaptation
 
