@@ -1,0 +1,14 @@
+/* Keep the original scroll/pin ancestry; isolate only the page's paint layers. */
+:global(body):has(.canvas) {
+  isolation: isolate;
+}
+
+.canvas {
+  --home-pixel-color: #36534e;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

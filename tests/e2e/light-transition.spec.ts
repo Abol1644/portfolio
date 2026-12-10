@@ -36,6 +36,46 @@ test('default uses the green Projects sequence without enabling the light previe
   await expect.poll(() => scale(page)).toBeCloseTo(4, 1)
 })
 
+test('short desktop uses the complete light and Projects sequence alongside pixels', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 })
+  await page.goto('./')
+  await expect(page.locator('html')).toHaveAttribute('data-intro', 'complete')
+  await expect(page.locator('main')).toHaveAttribute(
+    'data-projects-scene',
+    'active',
+  )
+  await expect(page.locator('[data-home-pixels]')).toBeVisible()
+  expect(await scale(page)).toBeCloseTo(1, 1)
+  await scrollToProgress(page, 0.62)
+  await expect.poll(() => scale(page)).toBeGreaterThan(2)
+  await expect(page.locator(light)).toBeVisible()
+  await expect(page.locator('#projects')).toHaveCSS('position', 'relative')
+  // Check the rendered light, not just the animated CSS variable.
+  const screenshot = await page.screenshot()
+  const green = await page.evaluate(async (png) => {
+    const image = new Image()
+    image.src = `data:image/png;base64,${png}`
+    await image.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = image.width
+    canvas.height = image.height
+    const context = canvas.getContext('2d')!
+    context.drawImage(image, 0, 0)
+    const [red, green] = context.getImageData(5, 100, 1, 1).data
+    return green - red
+  }, screenshot.toString('base64'))
+  expect(green).toBeGreaterThan(20)
+  await scrollToProgress(page, 0)
+  await expect.poll(() => scale(page)).toBeCloseTo(1, 1)
+  await scrollToProgress(page, 0.62)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(() => scale(page)).toBeCloseTo(1, 1)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect.poll(() => scale(page)).toBeGreaterThan(2)
+})
+
 for (const query of [
   '?light-transition=1',
   '?smooth-scroll=1&light-transition=1',

@@ -1,5 +1,13 @@
 # Motion specification
 
+## Home pixel background
+
+Desktop viewports from 901px wide and 600px high use one Projects-owned sequence: the hero light grows to scale 4, fills the viewport, hands off to a green surface, pins all four project segments, and fades back to the original dark background after release. The Projects section has no pre-painted green background while enhanced. Below 900px high, compact heading, row and panel spacing keeps the complete composition inside the pinned viewport. The separate short-desktop light-only fallback has been removed. Reduced motion, touch, mobile and viewports below 600px high retain the static fallback. The original ambient light and Projects surface layer order is preserved.
+
+The canvas is a sibling of the original main and footer, with no wrapper around the pinned scenes. A home-only body paint isolation contains its negative layer without changing the scroll ancestors. Pin lifecycle, viewport eligibility and scroll ownership remain with the existing scroll scenes. Regression coverage checks pixel animation while Projects is pinned, preference changes and the original pin/release sequence; palette checks temporarily hide the decorative canvas to measure the scene surface itself.
+
+The home route, including its footer, owns a fixed decorative canvas behind the content; the existing ambient light and Projects color surface keep their original paint order. It reuses the technology ground's crossing wave rhythm on a 12px square lattice, with 3.5px rounded pixels in muted `#36534e` at 0.055–0.185 opacity. Only brightness changes; text and layout stay stationary. Rendering is capped at 24fps and 1.5 device pixel ratio. A 120px animated tile with 100 pixels is repeated across the viewport to reduce CPU work. Reduced motion keeps a static frame; hidden tabs suspend rendering. Resize, preference and visibility listeners and animation frames are disposed on route exit. Project detail routes do not mount the effect.
+
 ## Phase 02D
 
 The home-only pre-paint bootstrap shows the loader before hydration and fails open after 10 seconds if the client never takes ownership. Readiness is bounded at 4 seconds and the client lifecycle has a 9-second safety timeout. Reduced motion shows the static composition from first paint and finishes an active intro when enabled mid-visit. A client-side return to Home or a visit without JavaScript also shows the static content.

@@ -3,7 +3,7 @@ export const scrollConfig = {
   previewValue: '1',
   media:
     '(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
-  projectsHeight: '(min-height: 900px)',
+  projectsHeight: '(min-height: 600px)',
   lerp: 0.1,
   light: {
     parameter: 'light-transition',

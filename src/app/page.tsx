@@ -8,10 +8,12 @@ import { HomeFooter } from '@/features/home/HomeFooter'
 import environment from '@/features/home/AmbientEnvironment.module.css'
 import { TechnologyCoreSection } from '@/features/technology-core/TechnologyCoreSection'
 import { ProfessionalExperienceSection } from '@/features/professional-experience/ProfessionalExperienceSection'
+import { HomePixelBackground } from '@/features/home/HomePixelBackground'
 
 export default function HomePage() {
   return (
     <>
+      <HomePixelBackground />
       <main className={environment.home}>
         <LoadingExperience />
         <ScrollExperience />

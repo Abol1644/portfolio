@@ -8,7 +8,7 @@
 }
 :global(main[data-projects-scene]) .section {
   height: 100svh;
-  min-height: 900px;
+  min-height: 600px;
   padding: 2rem 0;
   --showcase-height: clamp(240px, calc(100svh - 620px), 380px);
 }
@@ -21,6 +21,34 @@
     var(--projects-scene-ink) 44%,
     transparent
   );
+}
+@media (max-height: 899px) {
+  :global(main[data-projects-scene]) .section {
+    padding-block: 1rem;
+    --showcase-height: clamp(170px, calc(100svh - 390px), 320px);
+  }
+  :global(main[data-projects-scene]) .heading {
+    padding-bottom: 1rem;
+  }
+  :global(main[data-projects-scene]) .heading h2 {
+    font-size: clamp(2.75rem, 6vh, 4rem);
+  }
+  :global(main[data-projects-scene]) .link {
+    padding-block: 0.65rem;
+  }
+  :global(main[data-projects-scene]) .title {
+    font-size: 1.2rem;
+  }
+  :global(main[data-projects-scene]) .panelContent {
+    padding-block: 0.65rem 1rem;
+  }
+  :global(main[data-projects-scene]) .category {
+    margin-bottom: 0.5rem;
+  }
+  :global(main[data-projects-scene]) .description {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
 }
 .content :is(a, button):focus-visible {
   outline-color: var(--projects-scene-ink, var(--accent));

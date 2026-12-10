@@ -35,7 +35,16 @@ async function openDesktopProjects(page: Page) {
 }
 
 async function sampleBackground(page: Page) {
-  const screenshot = await page.screenshot()
+  // Sample the scene palette separately from its decorative pixel overlay.
+  const hidePixels = await page.addStyleTag({
+    content: '[data-home-pixels] { visibility: hidden !important; }',
+  })
+  let screenshot: Buffer
+  try {
+    screenshot = await page.screenshot()
+  } finally {
+    await hidePixels.evaluate((style) => style.remove())
+  }
   return page.evaluate(async (png) => {
     const image = new Image()
     image.src = `data:image/png;base64,${png}`
@@ -56,6 +65,43 @@ async function sampleBackground(page: Page) {
     )
   }, screenshot.toString('base64'))
 }
+
+test('pixel background animates alongside the project pin and respects reduced motion', async ({
+  page,
+}) => {
+  const { start, duration } = await openDesktopProjects(page)
+  const canvas = page.locator('[data-home-pixels]')
+  const frame = () =>
+    canvas.evaluate((node) => (node as HTMLCanvasElement).toDataURL())
+  await scrollTo(page, start + duration * 0.35)
+  await expect(page.locator('#projects')).toHaveCSS('position', 'fixed')
+  await expect(canvas).toHaveCSS('pointer-events', 'none')
+  const first = await frame()
+  await expect.poll(frame).not.toBe(first)
+  expect(
+    await canvas.evaluate((element) => {
+      const node = element as HTMLCanvasElement
+      const { data } = node
+        .getContext('2d')!
+        .getImageData(0, 0, node.width, node.height)
+      return data.some((value, index) => index % 4 === 3 && value > 0)
+    }),
+  ).toBe(true)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('#projects')).toHaveCSS('position', 'relative')
+  const still = await frame()
+  await page.waitForTimeout(200)
+  expect(await frame()).toBe(still)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(page.locator('main')).toHaveAttribute(
+    'data-projects-scene',
+    'active',
+  )
+  await scrollTo(page, start + duration * 0.6)
+  await expect(page.locator('#projects')).toHaveCSS('position', 'fixed')
+  const resumed = await frame()
+  await expect.poll(frame).not.toBe(resumed)
+})
 
 test('the glow hands off to viewport green and the heading and rows reveal in order', async ({
   page,
@@ -153,7 +199,7 @@ test('four equal segments pin and release continuously in either direction', asy
 
 for (const viewport of [
   { width: 390, height: 844 },
-  { width: 1440, height: 700 },
+  { width: 1440, height: 550 },
 ]) {
   test(`Projects are static and linked at ${viewport.width}×${viewport.height}`, async ({
     page,
@@ -203,7 +249,7 @@ test('motion changes remove and rebuild the pin without leaving stale styles', a
   )
   await scrollTo(page, start + duration * 0.9)
   await expect(section).toHaveAttribute('data-active-project', 'codex-cos-team')
-  await page.setViewportSize({ width: desktop.width, height: 700 })
+  await page.setViewportSize({ width: desktop.width, height: 550 })
   await expect(page.locator(trackSelector)).not.toHaveClass(/pin-spacer/)
   await expect(section).toHaveCSS('position', 'relative')
 })
