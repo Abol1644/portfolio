@@ -7,6 +7,7 @@ const projects = [
   'orbit-store',
   'tisheh-manager',
   'codex-cos-team',
+  'pishro-cafe',
 ]
 const trackSelector = '[data-projects-track]'
 const glowSelector = '[data-ambient-light]'
@@ -167,7 +168,7 @@ test('equal segments pin and release continuously in either direction', async ({
   await expect(section).toHaveCSS('position', 'fixed')
   await scrollTo(page, end + 2)
   await expect(section).toHaveCSS('position', 'relative')
-  await expect(section).toHaveAttribute('data-active-project', 'codex-cos-team')
+  await expect(section).toHaveAttribute('data-active-project', 'pishro-cafe')
   expect((await section.boundingBox())!.y).toBeCloseTo(-2)
   await scrollTo(page, end + 200)
   await expect
@@ -247,7 +248,7 @@ test('motion changes remove and rebuild the pin without leaving stale styles', a
     'active',
   )
   await scrollTo(page, start + duration * 0.9)
-  await expect(section).toHaveAttribute('data-active-project', 'codex-cos-team')
+  await expect(section).toHaveAttribute('data-active-project', 'pishro-cafe')
   await page.setViewportSize({ width: desktop.width, height: 550 })
   await expect(page.locator(trackSelector)).not.toHaveClass(/pin-spacer/)
   await expect(section).toHaveCSS('position', 'relative')

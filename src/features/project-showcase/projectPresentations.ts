@@ -1,3 +1,4 @@
+import { projects } from '@/data/projects'
 import { cosDiagrams } from '@/data/cosDiagrams'
 import { tishehImages } from '@/data/tishehImages'
 
@@ -326,6 +327,42 @@ export const projectPresentations: Record<
             placeholderType: 'demo',
             format: 'video',
           },
+        },
+      },
+    ],
+  },
+  'pishro-cafe': {
+    category: 'Cafe operations',
+    scope: 'Local ERP / POS',
+    topics: [
+      {
+        diagram: projects.find((p) => p.slug === 'pishro-cafe')!.images[0],
+        title: 'Overview',
+        caption: 'Integrated cafe management',
+        note: 'Staff devices connect to the local server to coordinate orders, preparation and checkout. Recipe costs are recalculated using average ingredient purchase costs.',
+        visual: {
+          kind: 'brief',
+          items: ['Persian RTL interface', 'Local server', 'SQLite storage'],
+        },
+      },
+      {
+        diagram: projects.find((p) => p.slug === 'pishro-cafe')!.images[1],
+        title: 'Order flow',
+        caption: 'Point of sale',
+        note: 'The POS lets staff select menu items and assemble orders.',
+        visual: {
+          kind: 'brief',
+          items: ['Create order', 'Kitchen and bar', 'Settle payment'],
+        },
+      },
+      {
+        diagram: projects.find((p) => p.slug === 'pishro-cafe')!.images[2],
+        title: 'Architecture',
+        caption: 'Order management',
+        note: 'Order management tracks status and supports filtering across cafe operations.',
+        visual: {
+          kind: 'brief',
+          items: ['React / TypeScript', 'Node.js API', 'SQLite'],
         },
       },
     ],

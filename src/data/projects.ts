@@ -62,4 +62,34 @@ export const projects = [
     description:
       'A Python MCP bridge for Codex and Chat On Steroids, with owner-bound task approval, durable SQLite state, session monitoring and evidence-based review.',
   },
+  {
+    slug: 'pishro-cafe',
+    title: 'Pishro Cafe',
+    category: 'Cafe ERP / POS · React / TypeScript / SQLite',
+    images: [
+      {
+        src: '/portfolio/images/projects/pishro-cafe/overview.svg',
+        width: 1200,
+        height: 720,
+        alt: 'Staff devices connect to the local order server and kitchen.',
+        altFa: 'اتصال دستگاه‌های پرسنل به سرور سفارش و آشپزخانه.',
+      },
+      {
+        src: '/portfolio/images/projects/pishro-cafe/pos.webp',
+        width: 1440,
+        height: 900,
+        alt: 'Persian POS menu and order cart with demo data.',
+        altFa: 'صندوق فارسی و سبد سفارش با داده نمونه.',
+      },
+      {
+        src: '/portfolio/images/projects/pishro-cafe/orders.webp',
+        width: 1440,
+        height: 900,
+        alt: 'Order management with statuses and filters in the demo.',
+        altFa: 'مدیریت سفارش‌ها با وضعیت و فیلتر در نسخه دمو.',
+      },
+    ],
+    description:
+      'A local cafe POS and ERP connecting staff devices, orders, kitchen and bar. Recipe costing recalculates from ingredient purchase costs.',
+  },
 ] as const

@@ -27,6 +27,13 @@ const projects = [
     category: 'Developer tooling · Python / MCP / SQLite',
     imageCount: 3,
   },
+  {
+    title: 'Pishro Cafe',
+    slug: 'pishro-cafe',
+    description: 'A local cafe POS and ERP connecting staff devices, orders, kitchen and bar. Recipe costing recalculates from ingredient purchase costs.',
+    category: 'Cafe ERP / POS · React / TypeScript / SQLite',
+    imageCount: 3,
+  },
 ]
 const evidence =
   process.env.PORTFOLIO_ACCEPTANCE_EVIDENCE_DIR ??

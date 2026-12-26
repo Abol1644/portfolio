@@ -66,7 +66,7 @@ describe('selected projects', () => {
         document.querySelectorAll('[data-project-panel]:not([inert])'),
       ).toHaveLength(1)
     }
-    fireEvent.click(screen.getByRole('button', { name: /Codex CoS Team/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Pishro Cafe/ }))
     expect(screen.queryAllByRole('button', { expanded: true })).toHaveLength(0)
   })
 })

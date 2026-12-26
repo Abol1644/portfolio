@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<title>Pishro Cafe local operations</title>
+<rect width="1200" height="720" fill="#102622"/>
+<g fill="none" stroke="#61c9a7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M265 356H450M750 356H935"/>
+<rect x="110" y="235" width="105" height="180" rx="18"/>
+<path d="M145 254h35m-30 139h25"/>
+<rect x="445" y="235" width="310" height="210" rx="22" fill="#173c33"/>
+<path d="M480 272h240M480 404h240"/>
+<rect x="935" y="254" width="150" height="125" rx="12"/>
+<path d="M960 285h100m-100 28h65m-65 28h85"/>
+</g>
+<g fill="#e1fff2" font-family="Arial,sans-serif" text-anchor="middle" font-size="30">
+<text x="163" y="484">Staff devices</text><text x="600" y="337">Local server</text>
+<text x="600" y="380" font-size="22" fill="#8ad9bf">Order management</text><text x="1010" y="484">Kitchen / Bar</text>
+</g>
+<g fill="#91ebc9"><circle cx="350" cy="356" r="8"/><circle cx="840" cy="356" r="8"/></g>
+<text x="600" y="550" text-anchor="middle" fill="#8ad9bf" font-family="Arial,sans-serif" font-size="24">Recipe costing · Ingredient purchase costs</text>
+</svg>

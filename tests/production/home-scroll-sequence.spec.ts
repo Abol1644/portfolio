@@ -4,6 +4,7 @@ const projects = [
   'orbit-store',
   'tisheh-manager',
   'codex-cos-team',
+  'pishro-cafe',
 ]
 
 for (const settings of [
