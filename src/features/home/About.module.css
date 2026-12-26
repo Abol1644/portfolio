@@ -1,18 +1,54 @@
+.description {
+  color: var(--text-secondary);
+  max-width: 38rem;
+  line-height: 1.7;
+}
 .contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  margin: 1.75rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  max-width: 76rem;
+  margin: 2rem 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9rem;
 }
-.contacts a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+.contacts li > :is(a, div) {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 5rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line, #45554f);
+  border-radius: 0.65rem;
+  background: #101c20;
+  color: var(--text-primary, #f5f6f4);
+  text-decoration: none;
 }
 .contacts a:hover,
 .contacts a:focus-visible {
-  color: var(--accent);
+  border-color: var(--accent);
+  outline-offset: 3px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #17362f;
+  color: #55dbb6;
+}
+.icon svg {
+  font-size: 1.25rem;
+}
+.text {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+.label {
+  color: var(--text-secondary, #b9c9c3);
+  font-size: 0.75rem;
 }
