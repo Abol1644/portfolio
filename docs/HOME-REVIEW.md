@@ -20,8 +20,7 @@ These are references from the final static export, not proof of motion quality. 
 - [Settled baseline](../output/playwright/home-review-2026-12-03/baseline-settled.png)
 - [Liquid separation](../output/playwright/home-review-2026-12-03/liquid-separation.png); the settled header is in the baseline capture.
 - [Previous generated-ASCII hover](../output/playwright/home-review-2026-12-03/ascii-hover.png)
-- Light transition: [0%](../output/playwright/home-review-2026-12-03/light-0.png), [25%](../output/playwright/home-review-2026-12-03/light-25.png), [50%](../output/playwright/home-review-2026-12-03/light-50.png), [75%](../output/playwright/home-review-2026-12-03/light-75.png), [100%](../output/playwright/home-review-2026-12-03/light-100.png).
-- [100% diagnostic at 1440 × 900 CSS pixels, DPR 1](../output/playwright/home-review-2026-12-03/diagnostic-dpr1.png).
+- Light transition: [0%](../output/playwright/home-review-2026-12-03/light-0.png), [25%](../output/playwright/home-review-2026-12-03/light-25.png), [50%](../output/playwright/home-review-2026-12-03/light-50.png).
 
 The separation capture shows the moving Selected work action overlapping the About label at that instant. Some DPR 0.9 scrolled captures show a dark strip at the bottom; it did not appear in the separate DPR 1 diagnostic. The cause of that discrepancy has not been established. Please review the animation in a browser as well as the stills.
 

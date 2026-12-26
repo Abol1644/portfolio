@@ -31,17 +31,14 @@ Earlier Phase 02 working-tree changes and its original captures were preserved. 
 
 All captures use the same viewport and scripted positions/actions. Timing captures request the same elapsed delay; they are browser recordings rather than frame-locked perceptual experiments. The review videos include initial loading, whose timing varies between runs.
 
-| Evidence                                            | Before                                                                   | After                                                                   |
-| --------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| Scroll cue over the glow                            | [Frame](../output/playwright/phase03/before/glow.png)                    | [Frame](../output/playwright/phase03/after/glow.png)                    |
-| Accordion at approximately 150 ms                   | [Frame](../output/playwright/phase03/before/accordion-150ms.png)         | [Frame](../output/playwright/phase03/after/accordion-150ms.png)         |
-| Carousel at project-panel dimensions — test imagery | [Frame](../output/playwright/phase03/before/carousel-project-size.png)   | [Frame](../output/playwright/phase03/after/carousel-project-size.png)   |
-| Carousel transition — test imagery                  | [Frame](../output/playwright/phase03/before/carousel-150ms.png)          | [Frame](../output/playwright/phase03/after/carousel-150ms.png)          |
-| Full sequence recordings                            | [WebM](../output/playwright/phase03/before/continuous-sequence.webm)     | [WebM](../output/playwright/phase03/after/continuous-sequence.webm)     |
-| Recording contact sheets                            | [Frames](../output/playwright/phase03/before/sequence-contact-sheet.png) | [Frames](../output/playwright/phase03/after/sequence-contact-sheet.png) |
-| Contrast samples                                    | [JSON](../output/playwright/phase03/contrast-before.json)                | [JSON](../output/playwright/phase03/contrast-after.json)                |
+| Evidence                                            | Before                                                                 | After                                                                 |
+| --------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Scroll cue over the glow                            | [Frame](../output/playwright/phase03/before/glow.png)                  | [Frame](../output/playwright/phase03/after/glow.png)                  |
+| Carousel at project-panel dimensions — test imagery | [Frame](../output/playwright/phase03/before/carousel-project-size.png) | [Frame](../output/playwright/phase03/after/carousel-project-size.png) |
+| Carousel transition — test imagery                  | [Frame](../output/playwright/phase03/before/carousel-150ms.png)        | [Frame](../output/playwright/phase03/after/carousel-150ms.png)        |
+| Contrast samples                                    | [JSON](../output/playwright/phase03/contrast-before.json)              | [JSON](../output/playwright/phase03/contrast-after.json)              |
 
-The `before/` and `after/` directories also contain settled Hero, handoff, rows, segment-boundary, first/last project, release and exit captures. The recorded sequence was reviewed through sampled frames alongside transient screenshots. No fixture-based capture constitutes final project-media acceptance.
+The remaining captures show the Hero, handoff and carousel fixture.
 
 ## Verification
 

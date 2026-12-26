@@ -30,6 +30,7 @@ export type StudyVisual = {
 }
 
 export type Topic = {
+  diagram?: import('@/data/projects').ProjectImage
   title: string
   caption: string
   note: string

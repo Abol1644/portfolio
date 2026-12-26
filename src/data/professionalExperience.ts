@@ -93,9 +93,9 @@ export const professionalExperience: readonly (Record<
     en: {
       company: 'Eskan Tisheh',
       role: 'Senior Front-End Designer & Developer',
-      period: 'July 2024 – Present',
+      period: 'July 2024 – December 26, 2026',
       summary:
-        'Designing and developing enterprise-grade digital experiences, combining UI/UX design, front-end engineering, and AI-assisted workflows to solve complex business challenges.',
+        'Designed and developed enterprise-grade digital experiences, combining UI/UX design, front-end engineering, and AI-assisted workflows to solve complex business challenges.',
       highlights: [
         'Design and development of enterprise CRM and ERP applications.',
         'Full front-end migration from Blazor to React in under two weeks.',
@@ -106,9 +106,9 @@ export const professionalExperience: readonly (Record<
     fa: {
       company: 'اسکان تیشه',
       role: 'طراح و توسعه‌دهندهٔ ارشد فرانت‌اند',
-      period: 'ژوئیهٔ ۲۰۲۴ تا کنون',
+      period: 'ژوئیهٔ ۲۰۲۴ تا ۵ دی ۱۴۰۵',
       summary:
-        'برای حل مسائل پیچیدهٔ کسب‌وکار، تجربه‌های دیجیتال سازمانی را با ترکیب طراحی رابط و تجربهٔ کاربری، مهندسی فرانت‌اند و فرایندهای کاری مبتنی بر هوش مصنوعی طراحی و توسعه می‌دهم.',
+        'برای حل مسائل پیچیدهٔ کسب‌وکار، تجربه‌های دیجیتال سازمانی را با ترکیب طراحی رابط و تجربهٔ کاربری، مهندسی فرانت‌اند و فرایندهای کاری مبتنی بر هوش مصنوعی طراحی و توسعه دادم.',
       highlights: [
         'طراحی و توسعهٔ نرم‌افزارهای سازمانی مدیریت ارتباط با مشتری (CRM) و برنامه‌ریزی منابع سازمان (ERP).',
         'مهاجرت کامل فرانت‌اند از Blazor به React در کمتر از دو هفته.',

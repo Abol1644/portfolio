@@ -1,4 +1,8 @@
+const basePath = process.env.NODE_ENV === 'production' ? '/portfolio' : ''
+
 export const homeLinks = {
-  // Replace with the published GitHub URL when the résumé moves there.
-  resume: `${process.env.NODE_ENV === 'production' ? '/portfolio' : ''}/downloads/Resume.pdf`,
+  resumes: {
+    en: `${basePath}/downloads/Resume.pdf`,
+    fa: `${basePath}/downloads/Resume-FA.pdf`,
+  },
 } as const

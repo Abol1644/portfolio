@@ -108,3 +108,11 @@
     height: 220px;
   }
 }
+@media (max-width: 360px) {
+  .controls {
+    gap: 4px;
+  }
+  .indicators:has(button:nth-child(7)) button {
+    min-width: 24px;
+  }
+}

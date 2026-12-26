@@ -840,3 +840,13 @@
     transform: none;
   }
 }
+
+.diagramDetails summary {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding-block: 0.9rem;
+}
+.diagramDetails :is(.engineering, .brief) {
+  height: auto;
+}

@@ -27,7 +27,7 @@ test('shared scroll selection, repeated row clicks, interruption and fixed pin m
   await expect(page.getByRole('button', { expanded: true })).toHaveCount(0)
   await page.screenshot({ path: `${evidence}/collapsed.png` })
   for (const [index, project] of projects.entries()) {
-    await scroll(before.start + ((index + 0.5) * before.duration) / 4)
+    await scroll(before.start + ((index + 0.5) * before.duration) / projects.length)
     const button = page.getByRole('button', { name: new RegExp(project.title) })
     await expect(button).toHaveAttribute('aria-expanded', 'true')
     await expect(page.getByRole('button', { expanded: true })).toHaveCount(1)
@@ -52,12 +52,11 @@ test('shared scroll selection, repeated row clicks, interruption and fixed pin m
   await expect(section).toHaveAttribute('data-active-project', 'orbit-store')
   await expect
     .poll(() => page.evaluate(() => scrollY))
-    .toBe(Math.round(before.start + before.duration / 8))
+    .toBe(Math.round(before.start + before.duration / (2 * projects.length)))
   // Repeated clicks while a previous command is still animating must replace it.
   for (const name of [
     'Codex CoS Team',
     'Tisheh Manager',
-    'Janatahrir',
     'Orbit Store',
     'Codex CoS Team',
   ]) {
@@ -68,7 +67,7 @@ test('shared scroll selection, repeated row clicks, interruption and fixed pin m
   await expect(section).toHaveAttribute('data-active-project', 'codex-cos-team')
   await expect
     .poll(() => page.evaluate(() => scrollY))
-    .toBe(Math.round(before.start + before.duration * 0.875))
+    .toBe(Math.round(before.start + before.duration * (1 - 0.5 / projects.length)))
   await page.getByRole('button', { name: /Orbit Store/ }).click()
   await page.mouse.wheel(0, 100)
   await page.waitForTimeout(100)
@@ -83,8 +82,8 @@ test('shared scroll selection, repeated row clicks, interruption and fixed pin m
   await page.waitForTimeout(800)
   expect(await page.evaluate(() => scrollY)).toBe(jumped)
   // A native scrollbar jump also continues the existing controller's selection.
-  for (const index of [0, 3, 1, 2, 0]) {
-    await scroll(before.start + ((index + 0.5) * before.duration) / 4)
+  for (const index of [0, 2, 1, 0]) {
+    await scroll(before.start + ((index + 0.5) * before.duration) / projects.length)
     await expect(page.getByRole('button', { expanded: true })).toHaveCount(1)
     await expect(section).toHaveAttribute(
       'data-active-project',
@@ -150,7 +149,7 @@ for (const mode of ['mobile', 'short', 'reduced'] as const) {
   })
 }
 
-test('project links and direct loads preserve all four static routes', async ({
+test('project links and direct loads preserve all listed static routes', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })

@@ -1,9 +1,13 @@
+import { cosDiagrams } from './cosDiagrams'
+import { tishehImages } from './tishehImages'
+
 export type ProjectImage = {
   /** Public asset URL, including the configured base path. */
   src: string
   alt: string
   width: number
   height: number
+  diagram?: 'animated' | 'static'
   altFa?: string
 }
 
@@ -43,24 +47,17 @@ export const projects = [
   },
   {
     slug: 'tisheh-manager',
+    endDate: '2026-12-26',
     category: 'Enterprise CRM · React / TypeScript / MUI',
-    images: [] as readonly ProjectImage[],
+    images: Object.values(tishehImages),
     title: 'Tisheh Manager',
     description:
       'An RTL construction materials CRM with multi-shipment sales, warehouse transfers, fleet operations, geofencing and role-based access. I worked on its React frontend and API integration.',
   },
   {
-    slug: 'janatahrir',
-    category: 'Commerce tooling · Catalog / Bale bot',
-    images: [] as readonly ProjectImage[],
-    title: 'Janatahrir',
-    description:
-      'Catalog operations for a stationery store, including price review work and a Bale bot for browsing products, searching discounts and scheduling channel posts.',
-  },
-  {
     slug: 'codex-cos-team',
     category: 'Developer tooling · Python / MCP / SQLite',
-    images: [] as readonly ProjectImage[],
+    images: Object.values(cosDiagrams),
     title: 'Codex CoS Team',
     description:
       'A Python MCP bridge for Codex and Chat On Steroids, with owner-bound task approval, durable SQLite state, session monitoring and evidence-based review.',

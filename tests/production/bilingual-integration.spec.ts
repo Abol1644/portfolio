@@ -3,7 +3,6 @@ import { expect, test, type Page } from '@playwright/test'
 const projectSlugs = [
   'orbit-store',
   'tisheh-manager',
-  'janatahrir',
   'codex-cos-team',
   'motion-agency',
 ] as const

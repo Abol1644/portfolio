@@ -9,7 +9,7 @@ const projects = [
     description:
       'An in-development AI API and CS2 commerce platform. I designed the bilingual storefront and built its responsive React interface, authentication, and catalog foundations.',
     category: 'Digital commerce · Next.js / React / Supabase',
-    hasMedia: true,
+    imageCount: 3,
   },
   {
     title: 'Tisheh Manager',
@@ -17,15 +17,7 @@ const projects = [
     description:
       'An RTL construction materials CRM with multi-shipment sales, warehouse transfers, fleet operations, geofencing and role-based access. I worked on its React frontend and API integration.',
     category: 'Enterprise CRM · React / TypeScript / MUI',
-    hasMedia: false,
-  },
-  {
-    title: 'Janatahrir',
-    slug: 'janatahrir',
-    description:
-      'Catalog operations for a stationery store, including price review work and a Bale bot for browsing products, searching discounts and scheduling channel posts.',
-    category: 'Commerce tooling · Catalog / Bale bot',
-    hasMedia: false,
+    imageCount: 7,
   },
   {
     title: 'Codex CoS Team',
@@ -33,7 +25,7 @@ const projects = [
     description:
       'A Python MCP bridge for Codex and Chat On Steroids, with owner-bound task approval, durable SQLite state, session monitoring and evidence-based review.',
     category: 'Developer tooling · Python / MCP / SQLite',
-    hasMedia: false,
+    imageCount: 3,
   },
 ]
 const evidence =
@@ -50,7 +42,9 @@ async function waitForHome(page: Page) {
   })
   await expect(page.locator('[data-loading-overlay]')).toHaveCount(0)
   await expect(page.getByAltText('Portrait of Abolfazl Bagheri')).toBeVisible()
-  await expect(page.locator('#projects img')).toHaveCount(3)
+  await expect(page.locator('#projects img')).toHaveCount(
+    projects.reduce((sum, item) => sum + item.imageCount, 0),
+  )
 }
 
 async function visibleProject(page: Page, index: number, pinned: boolean) {
@@ -68,8 +62,10 @@ async function visibleProject(page: Page, index: number, pinned: boolean) {
     panel.getByText(project.description, { exact: true }),
   ).toBeVisible()
   await expect(panel.getByText(project.category, { exact: true })).toBeVisible()
-  if (project.hasMedia) {
-    await expect(panel.locator('[data-project-carousel] img')).toHaveCount(3)
+  if (project.imageCount) {
+    await expect(panel.locator('[data-project-carousel] img')).toHaveCount(
+      project.imageCount,
+    )
     await expect(
       panel.locator('[data-carousel-slide][aria-hidden="false"] img'),
     ).toBeVisible()
@@ -96,7 +92,7 @@ async function visibleProject(page: Page, index: number, pinned: boolean) {
     for (const node of [
       panel.getByText(project.description, { exact: true }),
       panel.getByText(project.category, { exact: true }),
-      ...(project.hasMedia
+      ...(project.imageCount
         ? [panel.locator('[data-carousel-slide][aria-hidden="false"] img')]
         : [
             panel.getByText('Project screenshots are not available yet.', {
@@ -133,7 +129,7 @@ async function wheelToProject(page: Page, index: number, direction: 1 | -1) {
   )
 }
 
-test('production wheel scrolling, reverse scrolling, real Orbit media and CTA navigation', async ({
+test('production wheel scrolling, reverse scrolling, project galleries and CTA navigation', async ({
   browser,
   baseURL,
 }) => {
@@ -193,13 +189,17 @@ test('production wheel scrolling, reverse scrolling, real Orbit media and CTA na
       await capture(`reverse-${projects[index].slug}`)
     }
     // Number, whitespace and arrow end are all inside the row button's hit area.
-    for (const index of [3, 2, 1, 0]) {
+    for (const index of projects.map((_, index) => index).reverse()) {
       const row = page.getByRole('button', {
         name: new RegExp(projects[index].title),
       })
       const box = (await row.boundingBox())!
       const x =
-        index === 3 ? 8 : index === 2 ? box.width * 0.65 : box.width - 12
+        index === projects.length - 1
+          ? 8
+          : index === 1
+            ? box.width * 0.65
+            : box.width - 12
       await row.click({ position: { x, y: box.height / 2 } })
       await visibleProject(page, index, true)
       await expect(page).toHaveURL(homeURL)
@@ -244,13 +244,13 @@ test('production wheel scrolling, reverse scrolling, real Orbit media and CTA na
 })
 
 for (const mode of ['mobile', 'short', 'reduced'] as const) {
-  test(`production ${mode} fallback keeps descriptions, metadata, empty state and CTA accessible`, async ({
+  test(`production ${mode} fallback keeps descriptions, metadata, galleries and CTA accessible`, async ({
     page,
   }) => {
     await page.setViewportSize(
       mode === 'mobile'
         ? { width: 390, height: 844 }
-        : { width: 1440, height: mode === 'short' ? 800 : 900 },
+        : { width: 1440, height: mode === 'short' ? 599 : 900 },
     )
     if (mode === 'reduced') await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('./')
@@ -288,3 +288,60 @@ for (const mode of ['mobile', 'short', 'reduced'] as const) {
     await page.screenshot({ path: join(evidence, `${mode}.png`) })
   })
 }
+
+test('Tisheh opens the selected topic in the full gallery and cycles through all screenshots', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./projects/tisheh-manager/')
+  await page.getByRole('button', { name: /Inspect Order book/ }).click()
+  const viewer = page.getByRole('dialog')
+  const image = viewer.locator('img')
+  await expect(image).toHaveAttribute('src', /03-orders\.webp$/)
+  const sources = new Set()
+  for (let i = 0; i < 7; i++) {
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBe(2160)
+    const source = await image.getAttribute('src')
+    sources.add(source)
+    await viewer.getByRole('button', { name: 'Next image' }).click()
+    await expect(image).not.toHaveAttribute('src', source!)
+  }
+  expect(sources.size).toBe(7)
+  await expect(image).toHaveAttribute('src', /03-orders\.webp$/)
+})
+
+test('CoS diagrams follow language and motion preferences in the viewer', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('./projects/codex-cos-team/')
+  const preview = page.locator('button[aria-haspopup="dialog"] img')
+  await expect(preview).toHaveAttribute('src', /01-overview\.svg$/)
+  await page.getByRole('button', { name: 'Show static diagram' }).click()
+  await page.locator('.language-switch').click()
+  await expect(preview).toHaveAttribute('src', /#fa-still$/)
+  await preview.click()
+  const viewer = page.getByRole('dialog')
+  await viewer.getByRole('button', { name: 'اجرای حرکت' }).click()
+  await expect(viewer.locator('img')).toHaveAttribute(
+    'src',
+    /01-overview\.svg#fa$/,
+  )
+  const next = viewer.getByRole('button', { name: 'تصویر بعدی' })
+  await next.click()
+  await expect(viewer.locator('img')).toHaveAttribute(
+    'src',
+    /02-approval\.svg#fa$/,
+  )
+  await next.click()
+  await expect(viewer.locator('img')).toHaveAttribute(
+    'src',
+    /03-architecture\.svg#fa$/,
+  )
+  await expect(viewer.getByTitle('نمایش ثابت')).toHaveCount(0)
+  await next.click()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(viewer.getByTitle('نمایش ثابت')).toBeHidden()
+})

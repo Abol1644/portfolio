@@ -1,3 +1,6 @@
+import { cosDiagrams } from '@/data/cosDiagrams'
+import { tishehImages } from '@/data/tishehImages'
+
 import type { Presentation, Project } from './presentation'
 
 export const projectPresentations: Record<
@@ -31,11 +34,11 @@ export const projectPresentations: Record<
             },
           ],
           media: {
-            src: null,
-            alt: 'Orders dashboard in Tisheh Manager',
-            caption: 'Desktop view of order management.',
+            src: tishehImages.orders.src,
+            alt: tishehImages.orders.alt,
+            caption: 'Order book with sample data.',
             aspectRatio: 16 / 10,
-            placeholderLabel: 'Orders Dashboard Placeholder',
+            placeholderLabel: 'Image unavailable',
             placeholderType: 'desktop',
           },
         },
@@ -63,12 +66,12 @@ export const projectPresentations: Record<
             },
           ],
           media: {
-            src: null,
-            alt: 'Order workflow in Tisheh Manager',
-            caption: 'Multi-shipment cart and sales wizard.',
+            src: tishehImages.sales.src,
+            alt: tishehImages.sales.alt,
+            caption: 'Sales and pricing with sample data.',
             aspectRatio: 16 / 10,
-            placeholderLabel: 'Workflow Screen Placeholder',
-            placeholderType: 'diagram',
+            placeholderLabel: 'Image unavailable',
+            placeholderType: 'desktop',
           },
         },
       },
@@ -91,11 +94,11 @@ export const projectPresentations: Record<
             },
           ],
           media: {
-            src: null,
-            alt: 'Warehouse inventory view in Tisheh Manager',
-            caption: 'Desktop view of warehouse operations.',
+            src: tishehImages.projectMap.src,
+            alt: tishehImages.projectMap.alt,
+            caption: 'Delivery location for a sample project.',
             aspectRatio: 16 / 10,
-            placeholderLabel: 'Inventory Management Placeholder',
+            placeholderLabel: 'Image unavailable',
             placeholderType: 'desktop',
           },
         },
@@ -119,12 +122,12 @@ export const projectPresentations: Record<
             },
           ],
           media: {
-            src: null,
-            alt: 'Diagram of Tisheh Manager’s business management scope',
-            caption: 'Map of enterprise product areas.',
+            src: tishehImages.warehouse.src,
+            alt: tishehImages.warehouse.alt,
+            caption: 'Sample receipts and Jalali date filter.',
             aspectRatio: 16 / 10,
-            placeholderLabel: 'ERP / CRM Scope Diagram Placeholder',
-            placeholderType: 'diagram',
+            placeholderLabel: 'Image unavailable',
+            placeholderType: 'desktop',
           },
         },
       },
@@ -151,12 +154,12 @@ export const projectPresentations: Record<
             },
           ],
           media: {
-            src: null,
-            alt: 'Frontend architecture for the Tisheh Manager application',
-            caption: 'Frontend architecture and application boundaries.',
+            src: tishehImages.signIn.src,
+            alt: tishehImages.signIn.alt,
+            caption: 'Sign-in in dark and light modes.',
             aspectRatio: 16 / 10,
-            placeholderLabel: 'Frontend Architecture Placeholder',
-            placeholderType: 'diagram',
+            placeholderLabel: 'Image unavailable',
+            placeholderType: 'desktop',
           },
         },
       },
@@ -327,152 +330,6 @@ export const projectPresentations: Record<
       },
     ],
   },
-  janatahrir: {
-    category: 'Commerce operations inspector',
-    scope: 'Retail catalog · Python / Bale integration',
-    topics: [
-      {
-        title: 'Overview',
-        caption: 'Retail tooling and catalog',
-        note: 'My documented work around Jana Tahrir includes product-price review and a Python Bale bot integrated with the store catalog. The bot helps customers discover products and lets administrators publish catalog posts to a channel.',
-        visual: {
-          kind: 'study',
-          layout: 'commerce',
-          heading: 'Store catalog, product discovery and publishing',
-          details: [
-            {
-              title: 'Retail catalog',
-              text: 'The existing store provides product details, prices and images.',
-            },
-            {
-              title: 'Supporting tools',
-              text: 'Product-price audits and a catalog-connected Bale bot.',
-            },
-          ],
-          media: {
-            src: null,
-            alt: 'Jana Tahrir storefront brand artwork',
-            caption: 'Jana Tahrir store identity (approved artwork pending).',
-            aspectRatio: 4 / 3,
-            placeholderLabel: 'Storefront Brand Placeholder',
-            placeholderType: 'brand',
-          },
-        },
-      },
-      {
-        title: 'Storefront',
-        caption: 'Source of product data',
-        note: 'The bot reads the existing store catalog through an authenticated integration. Its browsing and publishing flows depend on the catalog’s categories, brands, prices, discounts and image URLs. This showcase does not claim I built the original storefront.',
-        visual: {
-          kind: 'study',
-          layout: 'commerce',
-          heading: 'The store as a source of truth',
-          details: [
-            {
-              title: 'Product source',
-              text: 'Fetch names, prices, categories and product images.',
-            },
-            {
-              title: 'Integration',
-              text: 'Use the store API to power Bale discovery and posting.',
-            },
-          ],
-          media: {
-            src: null,
-            alt: 'Jana Tahrir desktop storefront',
-            caption: 'Existing store catalog (reference screenshot pending).',
-            aspectRatio: 4 / 3,
-            placeholderLabel: 'Storefront Placeholder',
-            placeholderType: 'desktop',
-          },
-        },
-      },
-      {
-        title: 'Product Discovery',
-        caption: 'Bale catalog browsing',
-        note: 'In Bale, visitors can browse by category or brand, search by name or product code, inspect discounts and select a product to receive a formatted message with its image and price.',
-        visual: {
-          kind: 'study',
-          layout: 'commerce',
-          heading: 'A searchable retail catalog inside Bale',
-          details: [
-            {
-              title: 'Search and filters',
-              text: 'Paginated categories, brands and discount views.',
-            },
-            {
-              title: 'Product message',
-              text: 'Image, title, price and catalog tags sent into the chat.',
-            },
-          ],
-          media: {
-            src: null,
-            alt: 'Bale bot category and product browsing interface for Jana Tahrir',
-            caption: 'Bale category browsing and product message.',
-            aspectRatio: 4 / 3,
-            placeholderLabel: 'Bale Product Browse Screenshot Needed',
-            placeholderType: 'mobile',
-          },
-        },
-      },
-      {
-        title: 'Scheduled Publishing',
-        caption: 'Catalog-to-channel automation',
-        note: 'An admin-controlled scheduler can select catalog products by category, brand, discount and image availability, then publish formatted posts to a configured Bale channel. Posting runs through explicit configuration and credentials.',
-        visual: {
-          kind: 'study',
-          layout: 'commerce',
-          heading: 'Product posts without repetitive copying',
-          details: [
-            {
-              title: 'Selection rules',
-              text: 'Choose products with filters, pagination and post-count limits.',
-            },
-            {
-              title: 'Publishing',
-              text: 'Send a product photo and caption or a text-only fallback.',
-            },
-          ],
-          media: {
-            src: null,
-            alt: 'Jana Tahrir Bale channel with a scheduled product post',
-            caption: 'Example scheduled Bale product post.',
-            aspectRatio: 9 / 16,
-            placeholderLabel: 'Bale Channel Post Screenshot Needed',
-            placeholderType: 'mobile',
-          },
-        },
-      },
-      {
-        title: 'Contribution',
-        caption: 'Retail data and automation',
-        note: 'The available code documents the Bale catalog bot and scheduled posting workflow. Separate pricing-review work is part of the project record; results and ownership of the original store frontend are not claimed here.',
-        visual: {
-          kind: 'study',
-          layout: 'commerce',
-          heading: 'Supporting day-to-day retail operations',
-          details: [
-            {
-              title: 'Bale integration',
-              text: 'Product search, category navigation and channel publishing.',
-            },
-            {
-              title: 'Price review',
-              text: 'Manual product matching and competitor price checks.',
-            },
-          ],
-          media: {
-            src: null,
-            alt: 'Evidence of Jana Tahrir catalog integration and product-price review',
-            caption: 'Code and review evidence (approved capture pending).',
-            aspectRatio: 4 / 3,
-            placeholderLabel: 'Contribution Detail Placeholder',
-            placeholderType: 'diagram',
-          },
-        },
-      },
-    ],
-  },
   'codex-cos-team': {
     category: 'Developer tooling inspector',
     scope: 'Local MCP server · Python / SQLite',
@@ -480,6 +337,7 @@ export const projectPresentations: Record<
       {
         title: 'Overview',
         caption: 'Local MCP server',
+        diagram: cosDiagrams.overview,
         note: 'Codex CoS Team is a local Python MCP bridge. It helps Codex supervise coding work executed in Chat On Steroids while keeping the human owner in control of task scope and destination.',
         visual: {
           kind: 'brief',
@@ -493,6 +351,7 @@ export const projectPresentations: Record<
       {
         title: 'Task Lifecycle',
         caption: 'Approval and scope',
+        diagram: cosDiagrams.approval,
         note: 'Codex proposes an objective, affected paths and acceptance criteria. The selected CoS session and the approved scope are bound to a durable task record before dispatch.',
         visual: {
           kind: 'brief',
@@ -506,6 +365,7 @@ export const projectPresentations: Record<
       {
         title: 'Architecture',
         caption: 'MCP and persistence',
+        diagram: cosDiagrams.architecture,
         note: 'The STDIO MCP adapter calls a typed workflow, which records task state in SQLite and communicates with CoS over its local control API.',
         visual: {
           kind: 'engineering',

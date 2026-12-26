@@ -6,7 +6,6 @@ const originalBackground = [7, 16, 23]
 const projects = [
   'orbit-store',
   'tisheh-manager',
-  'janatahrir',
   'codex-cos-team',
 ]
 const trackSelector = '[data-projects-track]'
@@ -147,7 +146,7 @@ test('the glow hands off to viewport green and the heading and rows reveal in or
   await expect(page.locator('[data-home-header]')).toBeInViewport()
 })
 
-test('four equal segments pin and release continuously in either direction', async ({
+test('equal segments pin and release continuously in either direction', async ({
   page,
 }) => {
   const { start, duration } = await openDesktopProjects(page)
@@ -229,7 +228,7 @@ test('motion changes remove and rebuild the pin without leaving stale styles', a
   const { start, duration } = await openDesktopProjects(page)
   const section = page.locator('#projects')
   await scrollTo(page, start + duration / 2)
-  await expect(section).toHaveAttribute('data-active-project', 'janatahrir')
+  await expect(section).toHaveAttribute('data-active-project', 'tisheh-manager')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.locator(trackSelector)).not.toHaveClass(/pin-spacer/)
   await expect(section).not.toHaveAttribute('data-active-project', /.*/)

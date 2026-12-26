@@ -42,21 +42,13 @@ The first integration run exposed stale navigation assertions and fixture expect
 
 ## Visual evidence
 
-All captures are in `output/playwright/phase02/`. The collapsed, expanded and mobile project captures are from the production static export; the layered carousel captures are from the isolated fixture:
+The retained captures in `output/playwright/phase02/` show the isolated carousel fixture.
 
 | Capture                                                                                 | Content                                                       |
 | --------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [collapsed.png](../output/playwright/phase02/collapsed.png)                             | Fully collapsed rows immediately before the pin               |
-| [orbit-store.png](../output/playwright/phase02/orbit-store.png)                         | First expanded project                                        |
-| [tisheh-manager.png](../output/playwright/phase02/tisheh-manager.png)                   | Second expanded project                                       |
-| [janatahrir.png](../output/playwright/phase02/janatahrir.png)                           | Third expanded project                                        |
-| [codex-cos-team.png](../output/playwright/phase02/codex-cos-team.png)                   | Final expanded project                                        |
-| [mobile.png](../output/playwright/phase02/mobile.png)                                   | Natural mobile accordion layout                               |
 | [carousel-fixture-first.png](../output/playwright/phase02/carousel-fixture-first.png)   | Layered carousel at first test image                          |
 | [carousel-fixture-last.png](../output/playwright/phase02/carousel-fixture-last.png)     | Layered carousel after rapid controls and keyboard navigation |
 | [carousel-fixture-mobile.png](../output/playwright/phase02/carousel-fixture-mobile.png) | Touch/drag test state                                         |
-
-Carousel fixture captures demonstrate component behavior, not real project imagery. Production project captures deliberately show empty-media messages.
 
 ## Preview and rerun
 
@@ -68,7 +60,7 @@ Run `PORTFOLIO_TEST_BROWSER_PATH=/usr/bin/chromium npm run test:e2e -- --workers
 
 ## Missing content and limits
 
-- Orbit Store, Tisheh Manager, Janatahrir and Codex CoS Team each need approved real screenshots and image-specific alt text/dimensions. No media was fabricated or duplicated. All existing project descriptions and routes remain usable.
+- Tisheh Manager and Codex CoS Team still need approved gallery images, dimensions and localized alt text.
 - The current app has no localization layer. Existing English copy is retained; carousel labels accept a copy object and layout/controls inherit direction. This does not claim Persian translation or locale-route completion.
 - Browser checks use headless Chromium and emulated mobile/touch/reduced motion. Physical devices and other engines are not verified in this phase. The shared Cloud browser could not initialize (`the gaas-browser node_repl sandbox cannot be disabled`); the installed Chromium and project runner were used successfully instead.
 - The existing missing favicon still generates a browser console 404; application and project-prefetch requests succeeded.

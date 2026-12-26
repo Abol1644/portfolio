@@ -19,13 +19,6 @@
     },
     {
       "position": "fixed",
-      "active": "janatahrir",
-      "panels": 4,
-      "buttons": 1,
-      "url": "http://localhost:3001/portfolio/"
-    },
-    {
-      "position": "fixed",
       "active": "codex-cos-team",
       "panels": 4,
       "buttons": 1,

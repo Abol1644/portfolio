@@ -455,7 +455,7 @@
       "sev": "FAIL",
       "sel": "section#projects > ul.ProjectList-module__Ix7hvq__list > li:nth-of-type(2) > a.ProjectList-module__Ix7hvq__link",
       "text": "02Tisheh Manager",
-      "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (and 1 more like it: \"03Janatahrir\") (SR-3)",
+      "msg": "a bottom border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
       "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
       "rule": "SR-3 T-dividers"
     },

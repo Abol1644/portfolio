@@ -1,6 +1,8 @@
 'use client'
 
 import Image from 'next/image'
+import { diagramUrl } from '@/data/cosDiagrams'
+import { DiagramToggle } from '@/features/projects/DiagramToggle'
 import { useLocale, useWorkspaceLabels } from '@/i18n/Locale'
 import { projectsFa } from '@/i18n/projects.fa'
 import { localizePresentation } from '@/i18n/localizeProjects'
@@ -23,20 +25,27 @@ import styles from './ProjectShowcase.module.css'
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type ViewerImage = {
+  animated?: boolean
   src: string | Media['image']
   caption: string
   alt: string
 }
 type ViewerSelection =
-  { kind: 'screens'; index: number } | { kind: 'study'; topicIndex: number }
+  | { kind: 'screens'; index: number }
+  | { kind: 'diagram'; index: number }
+  | { kind: 'study'; topicIndex: number }
 
 function Viewer({
   images,
   index,
+  still,
+  toggle,
   onDismiss,
 }: {
   images: ViewerImage[]
   index: number
+  still: boolean
+  toggle: () => void
   onDismiss: () => void
 }) {
   const labels = useWorkspaceLabels()
@@ -101,6 +110,7 @@ function Viewer({
     >
       <header>
         <h2 id="viewer-title">{selected.caption}</h2>
+        {selected.animated && <DiagramToggle still={still} toggle={toggle} />}
         <button aria-label={labels.close} onClick={dismiss}>
           <Close />
         </button>
@@ -261,33 +271,48 @@ export function ProjectShowcase({
   const pendingTopic = useRef<number | null>(null)
   const opener = useRef<HTMLButtonElement>(null)
   const topic = topics[active]
+  const [still, setStill] = useState(false)
+  const diagram = topic.diagram
+  const diagrams = topics.filter((item) => item.diagram)
   const [category, scope] = projectCopy.category.split(' · ')
-  const viewerImages: ViewerImage[] =
-    selected === null
-      ? []
-      : selected.kind === 'screens'
-        ? media.map(({ image, label, alt }) => ({
-            src: image,
-            caption: label,
-            alt,
-          }))
-        : (() => {
-            const visual = topics[selected.topicIndex]?.visual
-            if (
-              visual?.kind !== 'study' ||
-              !visual.media.src ||
-              visual.media.format === 'video'
-            )
-              return []
-            return [
-              {
-                src: visual.media.src,
-                caption: visual.media.caption,
-                alt: visual.media.alt,
-              },
-            ]
-          })()
-  const viewerIndex = selected?.kind === 'screens' ? selected.index : 0
+  let viewerImages: ViewerImage[] = []
+  let viewerIndex = 0
+  if (selected?.kind === 'screens') {
+    viewerImages = media.map(({ image, label, alt }) => ({
+      src: image,
+      caption: label,
+      alt,
+    }))
+    viewerIndex = selected.index
+  } else if (selected?.kind === 'diagram') {
+    viewerImages = diagrams.map(({ diagram, caption }) => ({
+      src: diagramUrl(diagram!, locale, still),
+      caption,
+      alt: locale === 'fa' ? (diagram!.altFa ?? diagram!.alt) : diagram!.alt,
+      animated: diagram!.diagram === 'animated',
+    }))
+    viewerIndex = selected.index
+  } else if (selected?.kind === 'study') {
+    const visual = topics[selected.topicIndex]?.visual
+    if (
+      visual?.kind === 'study' &&
+      visual.media.format !== 'video' &&
+      visual.media.src
+    ) {
+      const { src, caption, alt } = visual.media
+      const gallery = 'images' in project ? project.images : []
+      const index = gallery.findIndex((image) => image.src === src)
+      if (index < 0) {
+        viewerImages = [{ src, caption, alt }]
+      } else {
+        viewerIndex = index
+        viewerImages = gallery.map((image) => {
+          const label = locale === 'fa' ? (image.altFa ?? image.alt) : image.alt
+          return { src: image.src, caption: label, alt: label }
+        })
+      }
+    }
+  }
 
   function updateTopic(index: number) {
     setSelection({ index, animated: true })
@@ -378,6 +403,18 @@ export function ProjectShowcase({
     }
   }
 
+  const topicVisual = (
+    <Visual
+      visual={topic.visual}
+      media={media}
+      description={projectCopy.description}
+      topicIndex={active}
+      inspect={(mediaSelection, button) => {
+        opener.current = button
+        setSelected(mediaSelection)
+      }}
+    />
+  )
   return (
     <article
       className={styles.project}
@@ -401,7 +438,20 @@ export function ProjectShowcase({
             </h1>
           </div>
         </div>
-        <p className={styles.scope}>{localized.scope ?? scope}</p>
+        <div className={styles.scope}>
+          <p>{localized.scope ?? scope}</p>
+          {'endDate' in project && (
+            <p>
+              {locale === 'fa' ? 'تاریخ پایان' : 'Completed'}{' '}
+              <time dateTime={project.endDate}>
+                {new Intl.DateTimeFormat(
+                  locale === 'fa' ? 'fa-IR-u-ca-persian' : 'en-US',
+                  { dateStyle: 'long', timeZone: 'UTC' },
+                ).format(new Date(project.endDate))}
+              </time>
+            </p>
+          )}
+        </div>
       </header>
       <div className={styles.content}>
         <section
@@ -435,27 +485,61 @@ export function ProjectShowcase({
           <div className={styles.caption}>
             <h2 id="inspector-title">{labels.inspector}</h2>
             <span>{topic.caption}</span>
+            {diagram?.diagram === 'animated' && (
+              <DiagramToggle still={still} toggle={() => setStill(!still)} />
+            )}
           </div>
           <div
             className={styles.frame}
             ref={frame}
-            data-study-frame={topic.visual.kind === 'study' || undefined}
+            data-study-frame={
+              !!diagram || topic.visual.kind === 'study' || undefined
+            }
           >
             <div
               className={styles.visual}
               key={active}
               data-visual={topic.visual.kind}
             >
-              <Visual
-                visual={topic.visual}
-                media={media}
-                description={projectCopy.description}
-                topicIndex={active}
-                inspect={(mediaSelection, button) => {
-                  opener.current = button
-                  setSelected(mediaSelection)
-                }}
-              />
+              {diagram && (
+                <button
+                  type="button"
+                  className={styles.preview}
+                  aria-label={labels.inspect(topic.caption)}
+                  aria-haspopup="dialog"
+                  onClick={(event) => {
+                    opener.current = event.currentTarget
+                    setSelected({
+                      kind: 'diagram',
+                      index: diagrams.indexOf(topic),
+                    })
+                  }}
+                >
+                  <Image
+                    src={diagramUrl(diagram, locale, still || !!selected)}
+                    width={diagram.width}
+                    height={diagram.height}
+                    alt={
+                      locale === 'fa'
+                        ? (diagram.altFa ?? diagram.alt)
+                        : diagram.alt
+                    }
+                  />
+                  <span>
+                    <OpenInFull />
+                  </span>
+                </button>
+              )}
+              {diagram ? (
+                <details className={styles.diagramDetails}>
+                  <summary>
+                    {locale === 'fa' ? 'جزئیات فنی' : 'Technical details'}
+                  </summary>
+                  {topicVisual}
+                </details>
+              ) : (
+                topicVisual
+              )}
             </div>
           </div>
         </section>
@@ -473,6 +557,8 @@ export function ProjectShowcase({
       {selected !== null && viewerImages.length > 0 && (
         <Viewer
           images={viewerImages}
+          still={still}
+          toggle={() => setStill(!still)}
           index={viewerIndex}
           onDismiss={() => {
             setSelected(null)

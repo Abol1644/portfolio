@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test'
 const projects = [
   'orbit-store',
   'tisheh-manager',
-  'janatahrir',
   'codex-cos-team',
 ]
 
@@ -53,7 +52,8 @@ for (const settings of [
         start: node.getBoundingClientRect().top + scrollY,
         duration: parseFloat(getComputedStyle(node).paddingBottom),
       }))
-    expect(duration).toBeGreaterThan(settings.height * 3)
+    const expectedDuration = settings.height * 0.85 * projects.length
+    expect(Math.abs(duration - expectedDuration)).toBeLessThanOrEqual(1)
     await expect(section).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     await expect(surface).toHaveCSS('opacity', '0')
     await expect(page.locator('[data-projects-reveal]').first()).toHaveCSS(

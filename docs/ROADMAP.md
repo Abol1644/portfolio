@@ -70,7 +70,6 @@ V1 is a bilingual English/Persian static portfolio on GitHub Pages, preserving a
 | `/portfolio/`                         | Home, selected work, About, contact (proposed integrated structure) |
 | `/portfolio/projects/orbit-store/`    | Orbit Store case study                                              |
 | `/portfolio/projects/tisheh-manager/` | Tisheh Manager case study                                           |
-| `/portfolio/projects/janatahrir/`     | Jana Tahrir case study                                              |
 | `/portfolio/projects/codex-cos-team/` | Codex COS Team case study                                           |
 | `/portfolio/projects/motion-agency/`  | Motion Agency engineering showcase                                  |
 
@@ -185,7 +184,7 @@ Compare existing native, Lenis, light-transition-only and combined previews on t
 - Four equal pinned segments follow the existing project order, each spanning 0.85 viewport heights. Clicking a row navigates to its segment center through an interruptible GSAP tween, including the existing Lenis preview. Wheel, touch, pointer, scroll keys, native external scroll changes, refresh and disposal cancel navigation. The final project remains open through the original exit sequence.
 - Pinned outer geometry and the expansion area have stable dimensions. Panel changes do not refresh ScrollTrigger. A local ResizeObserver handles intrinsic content-size changes without observing animated panel heights. Short, narrow, touch-capable and reduced-motion layouts scroll naturally.
 - The reusable carousel supports zero/one/two/many images, controls, indicators, keyboard, RTL, pointer drag and touch swipe. It does not autoplay, clone images or capture vertical scrolling. Mounted instances retain their selected slide across accordion changes during a Home visit.
-- **Media gap:** no actual project screenshots were found for Orbit Store, Tisheh Manager, Janatahrir or Codex CoS Team. Their data arrays remain empty and their panels show an honest missing-media message. Carousel captures use an isolated, visibly labeled test fixture outside the exported app. Real-media visual verification is pending.
+- **Media gap:** no actual project screenshots were found for Orbit Store, Tisheh Manager or Codex CoS Team. Their data arrays remain empty and their panels show an honest missing-media message. Carousel captures use an isolated, visibly labeled test fixture outside the exported app. Real-media visual verification is pending.
 - Evidence and changed-file details: [Selected Projects Phase 02 report](SELECTED-PROJECTS-PHASE-02.md). Owner visual acceptance is not claimed. The subsequent bounded Selected Projects Phase 03 refinement is recorded below.
 
 #### Selected Projects Phase 03 — final integration and motion polish
@@ -283,9 +282,9 @@ Design and implement approved work cards and a reusable, visually led detail lay
 
 #### Dedicated Project Pages — Stage 02 Project Rollout (2026-12-09)
 
-- Implemented five-topic presentations for Tisheh Manager, Motion Agency and Jana Tahrir in the persistent workspace. Motion Agency has a dedicated route in the Project Explorer. The original four routes and Home roster are preserved.
+- Implemented five-topic presentations for Tisheh Manager and Motion Agency in the persistent workspace. Motion Agency has a dedicated route in the Project Explorer.
 - No approved media for the three Stage 02 projects was found in the repository. The artboards reserve aspect ratios and explicitly label temporary desktop, mobile, diagram, brand and demo slots. The Orbit Store artboard continues to use its supplied screenshots and brand artwork.
-- Tisheh Manager needs dashboard, warehouse and workflow/architecture media. Motion Agency needs agent, pipeline and runtime diagrams and demo/output files. Jana Tahrir needs brand, storefront, product catalog and mobile imagery as well as approved contribution details and supporting material.
+- Tisheh Manager needs dashboard, warehouse and workflow/architecture media. Motion Agency needs agent, pipeline and runtime diagrams and demo/output files.
 - Replace a slot through `src/features/project-showcase/projectPresentations.ts`. Set its `src` to an approved static import or a public URL prefixed with `/portfolio/`, and update the alternative text and caption for that asset. Keep the slot's aspect ratio for stable layout. Demo slots accept video URLs.
 - Stage 02 owner visual and content acceptance is pending. Publication and bilingual rollout remain separate.
 
@@ -299,7 +298,6 @@ One project per worker task. Order after pilot is provisional and may change wit
 | -------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Tisheh Manager | Construction materials ERP/CRM; complex workflows, frontend architecture and operational UI   | Approved role/scope, anonymized UI, workflow diagram, stack and measured outcomes where available      |
 | Orbit Store    | AI API / digital-item storefront; brand, product UX, frontend architecture and commerce flows | Current development/launch status, real screenshots, owner role and what is implemented versus planned |
-| Jana Tahrir    | Owner-confirmed product/design/data workflow; exact showcase scope to be supplied             | Actual responsibilities, screenshots, permissions, verified before/after or outcomes if applicable     |
 | Codex COS Team | Owner-confirmed developer tooling / agent orchestration project                               | Repository or approved architecture evidence, actual features, demo and limitations                    |
 
 ### Per-project acceptance checklist
@@ -534,7 +532,7 @@ Selected Projects Phase 01 also passed 18 checks across Chromium, Firefox, and W
 
 ## 19. Bilingual integration (2026-12-09)
 
-The owner accepted Dedicated Project Pages Stage 02. English and Persian copy has been integrated into Home, navigation, the Technology Core, the existing experience chapters, and all five workspace routes and their topics. Project slugs, the static export, base path, media placeholders, and unverified Janatahrir contribution boundary remain unchanged.
+The owner accepted Dedicated Project Pages Stage 02. English and Persian copy has been integrated into Home, navigation, the Technology Core, the existing experience chapters, and all four workspace routes and their topics. Project slugs, the static export, base path and media placeholders remain unchanged.
 
 Persian uses the system Tahoma/Arial fallback: the repository has no approved Persian font. Static exported SEO metadata and no-JavaScript fallback content remain English. The continuation restores saved Persian direction before hydration and switches content in a layout effect without hiding the page; a brief English-content flash is still possible before JavaScript loads. Client title and description are synchronized with the active locale. These limitations remain open.
 

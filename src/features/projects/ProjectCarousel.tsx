@@ -3,6 +3,8 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useLocale } from '@/i18n/Locale'
+import { DiagramToggle } from './DiagramToggle'
+import { diagramUrl } from '@/data/cosDiagrams'
 import type { ProjectImage } from '@/data/projects'
 import styles from './ProjectCarousel.module.css'
 
@@ -39,6 +41,7 @@ export function ProjectCarousel({
   const numberFormat = new Intl.NumberFormat(locale)
   // The accordion keeps each instance mounted, preserving its selection this visit.
   const [selected, setSelected] = useState(0)
+  const [still, setStill] = useState(false)
   const active = Math.min(selected, Math.max(0, images.length - 1))
   const root = useRef<HTMLDivElement>(null)
   const gesture = useRef<{
@@ -178,7 +181,11 @@ export function ProjectCarousel({
               {/* Native lazy images preserve static export and supplied screenshot dimensions. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={image.src}
+                src={diagramUrl(
+                  image,
+                  locale,
+                  still || !enabled || index !== active,
+                )}
                 alt={locale === 'fa' ? (image.altFa ?? image.alt) : image.alt}
                 width={image.width}
                 height={image.height}
@@ -192,6 +199,9 @@ export function ProjectCarousel({
       </div>
       {images.length > 1 && (
         <div className={styles.controls}>
+          {images[active]?.diagram === 'animated' && (
+            <DiagramToggle still={still} toggle={() => setStill(!still)} />
+          )}
           <button
             type="button"
             aria-label={copy.previous}

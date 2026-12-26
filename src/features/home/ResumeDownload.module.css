@@ -1,0 +1,103 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(26rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid rgb(160 201 188 / 0.3);
+  border-radius: 1.5rem;
+  background: #12201e;
+  color: #f1f6f3;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.4);
+  overflow: auto;
+}
+
+.dialog[open] {
+  animation: squash-in 420ms both;
+}
+
+.dialog::backdrop {
+  background: rgb(3 10 12 / 0.66);
+  backdrop-filter: blur(5px);
+}
+
+.dialog[open][data-closing] {
+  animation: squash-out 190ms ease-in both;
+}
+
+.panel {
+  position: relative;
+  padding: 2rem;
+}
+
+.panel h2 {
+  margin: 0;
+  padding-inline-end: 2rem;
+  font-size: 1.5rem;
+}
+
+.panel p {
+  margin: 0.5rem 0 1.5rem;
+  color: #b6c6c0;
+}
+
+.close {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-end: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.08);
+  color: inherit;
+  cursor: pointer;
+}
+
+.options {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.options a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(160 201 188 / 0.25);
+  border-radius: 0.85rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.options a:hover,
+.close:hover {
+  background: rgb(3 195 154 / 0.14);
+}
+
+.options a:hover {
+  border-color: #03c39a;
+}
+
+@keyframes squash-in {
+  0% { opacity: 0; transform: translateY(14px) scale(0.94, 0.86); }
+  55% { opacity: 1; transform: translateY(-3px) scale(1.015, 1.025); }
+  78% { transform: translateY(1px) scale(0.995, 0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes squash-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(0.96, 0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open], .dialog[open][data-closing] { animation: none; }
+  .options a { transition: none; }
+}

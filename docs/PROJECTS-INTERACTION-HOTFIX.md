@@ -63,20 +63,12 @@ An initial comparison attempt used a shared Playwright output directory and inte
 
 ## Visual evidence
 
-| Evidence                          | Path                                                                                          |
-| --------------------------------- | --------------------------------------------------------------------------------------------- |
-| Old pin-only section              | [Screenshot](../output/playwright/projects-hotfix/before/scroll-tisheh-manager.png)           |
-| Old row click navigates           | [Screenshot](../output/playwright/projects-hotfix/before/after-row-click.png)                 |
-| Old full reproduction             | [Recording](../output/playwright/projects-hotfix/before/reproduction.webm)                    |
-| Current scroll/click recording    | [Recording](../output/playwright/projects-hotfix/acceptance/continuous-scroll-and-click.webm) |
-| Recording contact sheet           | [Frames](../output/playwright/projects-hotfix/acceptance/contact-sheet.png)                   |
-| Actual URL at every captured step | [URL log](../output/playwright/projects-hotfix/acceptance/urls.json)                          |
-| Orbit Store expanded              | [Screenshot](../output/playwright/projects-hotfix/acceptance/forward-orbit-store.png)         |
-| Tisheh Manager expanded           | [Screenshot](../output/playwright/projects-hotfix/acceptance/forward-tisheh-manager.png)      |
-| Janatahrir expanded               | [Screenshot](../output/playwright/projects-hotfix/acceptance/forward-janatahrir.png)          |
-| Codex CoS Team expanded           | [Screenshot](../output/playwright/projects-hotfix/acceptance/forward-codex-cos-team.png)      |
+| Evidence                          | Path                                                                          |
+| --------------------------------- | ----------------------------------------------------------------------------- |
+| Old row click navigates           | [Screenshot](../output/playwright/projects-hotfix/before/after-row-click.png) |
+| Actual URL at every captured step | [URL log](../output/playwright/projects-hotfix/acceptance/urls.json)          |
 
-The acceptance directory also contains reverse-scroll, each direct row selection, each CTA destination and fallback captures. The recordings are browser-viewport captures; the companion JSON records the URL, which is outside the viewport recording's address-bar area.
+The URL log retains navigation results. Some historical screenshots and recordings have been removed.
 
 ## Review the completed implementation
 

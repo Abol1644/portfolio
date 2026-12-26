@@ -4,8 +4,7 @@ import { useLayoutEffect } from 'react'
 import { LanguageSwitch, useLocale } from '@/i18n/Locale'
 import { homeFa } from '@/i18n/home.fa'
 import { syncDocumentMetadata } from '@/i18n/syncDocumentMetadata'
-import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined'
-import { homeLinks } from './homeLinks'
+import { ResumeDownload } from './ResumeDownload'
 import styles from './Hero.module.css'
 import { PortraitReveal } from './PortraitReveal'
 
@@ -51,17 +50,7 @@ export function HeroContent({ artwork }: { artwork: string }) {
           <a href="#about">{fa ? homeFa.navigation.about : 'About'}</a>
           <LanguageSwitch />
         </nav>
-        <a
-          className={styles.headerLink}
-          href={homeLinks.resume}
-          download="Abolfazl-Bagheri-Resume.pdf"
-          aria-label={fa ? homeFa.navigation.downloadResume : 'Download résumé'}
-        >
-          <span className={styles.downloadLabel}>
-            {fa ? homeFa.navigation.downloadResume : 'Download'}
-          </span>
-          <DownloadOutlinedIcon fontSize="inherit" aria-hidden="true" />
-        </a>
+        <ResumeDownload />
       </header>
       <PortraitReveal artwork={artwork} />
       <div className={styles.content} data-light-departure>

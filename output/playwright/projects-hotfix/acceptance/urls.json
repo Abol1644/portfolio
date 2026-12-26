@@ -6,23 +6,15 @@
   },
   {
     "step": "forward-orbit-store",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "forward-orbit-store.png"
+    "url": "http://127.0.0.1:3300/portfolio/"
   },
   {
     "step": "forward-tisheh-manager",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "forward-tisheh-manager.png"
-  },
-  {
-    "step": "forward-janatahrir",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "forward-janatahrir.png"
+    "url": "http://127.0.0.1:3300/portfolio/"
   },
   {
     "step": "forward-codex-cos-team",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "forward-codex-cos-team.png"
+    "url": "http://127.0.0.1:3300/portfolio/"
   },
   {
     "step": "released",
@@ -31,42 +23,26 @@
   },
   {
     "step": "reverse-codex-cos-team",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "reverse-codex-cos-team.png"
-  },
-  {
-    "step": "reverse-janatahrir",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "reverse-janatahrir.png"
+    "url": "http://127.0.0.1:3300/portfolio/"
   },
   {
     "step": "reverse-tisheh-manager",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "reverse-tisheh-manager.png"
+    "url": "http://127.0.0.1:3300/portfolio/"
   },
   {
     "step": "reverse-orbit-store",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "reverse-orbit-store.png"
+    "url": "http://127.0.0.1:3300/portfolio/"
   },
   {
     "step": "click-codex-cos-team",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "click-codex-cos-team.png"
-  },
-  {
-    "step": "click-janatahrir",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "click-janatahrir.png"
+    "url": "http://127.0.0.1:3300/portfolio/"
   },
   {
     "step": "click-tisheh-manager",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "click-tisheh-manager.png"
+    "url": "http://127.0.0.1:3300/portfolio/"
   },
   {
     "step": "click-orbit-store",
-    "url": "http://127.0.0.1:3300/portfolio/",
-    "screenshot": "click-orbit-store.png"
+    "url": "http://127.0.0.1:3300/portfolio/"
   }
 ]

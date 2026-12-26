@@ -195,6 +195,12 @@
     padding: 0.5rem 0 2rem;
     padding-inline-start: 3rem;
   }
+  .panelContent:has([data-carousel-slide]:nth-child(7)) {
+    padding-inline-start: 0;
+  }
+  .panelContent:has([data-carousel-slide]:nth-child(7)) .details {
+    padding-inline-start: 3rem;
+  }
   .description {
     font-size: 0.95rem;
   }
